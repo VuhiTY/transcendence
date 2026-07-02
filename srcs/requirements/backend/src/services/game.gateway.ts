@@ -156,13 +156,6 @@ export class GameGateway {
 		@ConnectedSocket() socket: any,
 		@MessageBody() data: { mode: string }) {
 		if (!socket.data.roomId) return ;
-		/*this.server.to(socket.data.roomId).emit('message', {
-			type: 'notification',
-			payload: {
-				title: 'test',
-				text: `You definitely belong to this room: ${socket.data.roomId}`
-			}
-		});*/
 		const room = this.roomService.findOne(socket.data.roomId);
 		if (room === undefined) return ;
         if (room.gameInterval) return; // déjà lancé

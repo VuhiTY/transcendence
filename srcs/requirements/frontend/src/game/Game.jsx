@@ -88,7 +88,7 @@ function Game({ gameMode, onGameOver }) {
 			render(ctx, ball, leftPaddle, rightPaddle, score, gameMode, isPausedRef.current, gameStarted);
 		});
 
-		socket.on('gameOver', (data) => {
+		function hitGameOver() {
 			sessionStorage.removeItem('gameStarted');
 			sessionStorage.removeItem('gameMode');
 			
@@ -98,6 +98,10 @@ function Game({ gameMode, onGameOver }) {
 			score.current = data.score;
 			score.current.leftPlayer = 0; // on garde le score final
 			score.current.rightPlayer = 0; // on garde le score final
+		}
+
+		socket.on('gameOver', (data) => {
+			hitGameOver();
 		});
 
 		return () => {
@@ -113,10 +117,9 @@ function Game({ gameMode, onGameOver }) {
 	};
 
 	function handleEnd() {
-		sessionStorage.removeItem('gameStarted');
-		setGameStarted(false);
-		onGameOver();
+		hitGameOver();
 		socket.emit('endGame')
+		onGameOver();
 	}
 
 	const handlePause = () => { socket.emit('pause'); }
@@ -135,6 +138,7 @@ function Game({ gameMode, onGameOver }) {
 							{isPaused == true ? "Resume" : "Pause"}
 						</button>
 						<button onClick={() => handleEnd()}>End Game</button>
+						<button onClick={() => handleLeave()}>Leave R</button>
 					</div>
 				) : (
 					null

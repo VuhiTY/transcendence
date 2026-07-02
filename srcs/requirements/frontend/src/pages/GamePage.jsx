@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Game from '../game/Game.jsx'
 import { useRoom } from '../room/useRoom.js'
-import '../styles/pages.css'
+import '../styles/tmpHome.css'
 import { socket } from '../backend_communication/socket.js'
 
 // GamePage —> wraps Game component in a full page
@@ -29,21 +29,52 @@ function GamePage()
 	}
 
 	return (
-	<>
 		<div className="page">
-			<Link to="/">← Back to menu</Link>
 			{!gameMode ? (
 				<div>
-					<button onClick={() => handleMode("solo_bot")}>PPPB Mode</button>
-					<button onClick={() => handleMode("solo_training")}>Training Mode</button>
-					<button onClick={() => handleMode("local")}>Local Mode</button>
-					<button onClick={() => handleMode("online")}>Online Mode</button>
+					<table className="blockDark">
+					<thead></thead>
+					<tbody>
+						<tr className="blocklight"><th>
+							<input type="button" id="gamemode_solo_training" 
+							onClick={() => handleMode("solo_training")} hidden
+							/><label for="gamemode_solo_training" className="shiny-btn"
+							style={{ "--base": "var(--color1)" }}>
+								Training Mode
+							</label>
+						</th></tr>
+						<tr className="blocklight"><th>
+							<input type="button" id="gamemode_solo_bot" 
+							onClick={() => handleMode("solo_bot")} hidden
+							/><label for="gamemode_solo_bot" className="shiny-btn"
+							style={{ "--base": "var(--color2)" }}>
+								PPPB Mode
+							</label>
+						</th></tr>
+						<tr className="blocklight"><th>
+							<input type="button" id="gamemode_local" 
+							onClick={() => handleMode("local")} hidden
+							/><label for="gamemode_local" className="shiny-btn"
+							style={{ "--base": "var(--color3)" }}>
+								Local Mode
+							</label>
+						</th></tr>
+						<tr className="blocklight"><th>
+							<input type="button" id="gamemode_online" 
+							onClick={() => handleMode("online")} hidden
+							/><label for="gamemode_online" className="shiny-btn"
+							style={{ "--base": "var(--color4)" }}>
+								Online Mode
+							</label>
+						</th></tr>
+					</tbody>
+					</table>
 				</div>
 			) : (
 				<div>
 					{!roomId ? (
 						<div>
-							<button onClick={() => setGameMode(null)}>Game Mode</button>
+							<button onClick={() => (setGameMode(null) || sessionStorage.removeItem('gameMode'))}>Game Mode</button>
 							<button onClick={() => onCreate()}>Create</button>
 							{rooms && rooms.map(room => (
 								<div>
@@ -66,7 +97,6 @@ function GamePage()
 				</div>
 			)}
 		</div>
-	</>
 	);
 }
 
