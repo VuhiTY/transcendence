@@ -19,7 +19,7 @@ export class RoomController {
 		if (!user) throw new NotFoundException(`Can't find requesting user`);
 		console.log(user);
 		//const groupId = this.groupService.new(user.id, null)?.id;
-		return this.roomService.new(user.id);
+		return this.roomService.new(user.id, 2);
 	}
 	@Get('join/:id')
 	@UseGuards(AuthGuard)

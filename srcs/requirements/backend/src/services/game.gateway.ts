@@ -33,20 +33,26 @@ export class GameGateway {
 	createRoom(
 		@ConnectedSocket() socket: any,
 		@MessageBody() data: {
-			userId: string
+			userId: string,
+			mode: string,
+			settings: Settings
 		}
 	) {
 		console.log(data.userId, ' attempts to create room');
 		if (!data.userId) return ;
-		const roomId = this.roomService.new(data.userId)?.id;
-		socket.data.roomId = roomId;
-		socket.join(roomId);
-		this.server.to(socket.data.roomId).emit('message', {
+		const max = (data.mode === 'online') ? 2 : 1;
+		const room = this.roomService.new(data.userId, max);
+		if (room === undefined) return ;
+		room.gameMode = data.mode;
+		room.settings = data.settings;
+		socket.data.roomId = room.id;
+		socket.join(room.id);
+		this.server.to(room.id).emit('message', {
 			type: 'notification',
 			payload: {
 				title: 'roomMsg',
-				text: `1/2: ${socket.data.roomId}`,
-				roomId: roomId
+				text: `1/${room.getMaxPlayers()}: ${room.id}`,
+				roomId: room.id
 			}
 		});
 	}
@@ -152,28 +158,18 @@ export class GameGateway {
 
     @SubscribeMessage('startGame')
     handleStartGame(
-		@ConnectedSocket() socket: any,
-		@MessageBody() data: { mode: string, settings: Settings }) {
+		@ConnectedSocket() socket: any) {
 		if (!socket.data.roomId) return ;
-		/*this.server.to(socket.data.roomId).emit('message', {
-			type: 'notification',
-			payload: {
-				title: 'test',
-				text: `You definitely belong to this room: ${socket.data.roomId}`
-			}
-		});*/
 		const room = this.roomService.findOne(socket.data.roomId);
 		if (room === undefined) return ;
         if (room.gameInterval) return; // déjà lancé
 
-		room.settings = data.settings;
-		room.gameMode = data.mode;
 		room.ball = { 
 			x: CANVAS_WIDTH / 2, 
 			y: CANVAS_HEIGHT / 2, 
 			vx: Math.random() > 0.5 ? 3 : -3,
 			vy: (Math.random() > 0.5 ? 1 : -1) * (Math.floor(Math.random() * 3) + 1),
-			speed: data.settings.ballSpeed,
+			speed: room.settings.ballSpeed,
 		};
 		room.leftPaddle = { y: CANVAS_HEIGHT / 2 - PADDLE_HEIGHT / 2 };
 		room.rightPaddle = { y: CANVAS_HEIGHT / 2 - PADDLE_HEIGHT / 2 };
@@ -214,13 +210,13 @@ export class GameGateway {
 					
 			// vérification après update, pas dans un else
 			if ((!room.settings.endlessMode && (room.score.leftPlayer >= room.settings.scoreToWin || room.score.rightPlayer >= room.settings.scoreToWin)) || (room.endGame && room.gameMode != "online")) {
-				this.server.to(socket.data.roomId).emit('gameOver', { score: room.score });
+				this.server.to(room.id).emit('gameOver', { score: room.score });
 				clearInterval(room.gameInterval);
 				room.gameInterval = null;
 				return;
 			}
 			
-			this.server.to(socket.data.roomId).emit('gameState', {
+			this.server.to(room.id).emit('gameState', {
 				ball: room.ball,
 				leftPaddle: room.leftPaddle,
 				rightPaddle: room.rightPaddle,

@@ -2,7 +2,7 @@ import { useRef, useEffect, useState } from 'react'
 import { io } from 'socket.io-client'
 import { socket } from '../backend_communication/socket'
 import { PADDLE_HEIGHT, CANVAS_HEIGHT, CANVAS_WIDTH, BALL_SPEED, FRAMERATE } from './game_config.js'
-import { render } from "./game_render.js"
+import { render } from "./game_render2.js"
 import { useAuth } from '../AuthContext.jsx';
 import Message from '../Message.jsx';
 // import { useRoom } from '../room/useRoom.js'
@@ -16,9 +16,6 @@ function Game({ gameMode, onScoreUpdate, settings, onLeave }) {
 	const keysBE = useRef({ w: false, s: false, up: false, down: false });
 	const score = useRef({ leftPlayer: 0, rightPlayer: 0 });
 	const { user } = useAuth();
-	// const [gameStarted, setGameStarted] = useState(false);
-	// const socket = useRef(null);
-	//const [gameStarted, setGameStarted] = useState(false);
 	const [gameStarted, setGameStarted] = useState(sessionStorage.getItem('gameStarted') === 'true');
 	const [isPaused, setIsPaused] = useState(false);
 	const isPausedRef = useRef(false);

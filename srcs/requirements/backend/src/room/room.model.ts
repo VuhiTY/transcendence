@@ -40,14 +40,17 @@ export class Room {
 	public resetPending: boolean = false;
 	public endGame: boolean = false;
 
-	private players: Group = new Group(2);
-	private spectators: Group = new Group(null);
-	public readonly id = this.players.id;
+	private players!: Group;
+	private spectators: Group = new Group(10);
+	public readonly id!: string;
 
 	constructor(
 		//public groupService: GroupService,
-		host: string
+		host: string,
+		max: number
 	) {
+		this.players = new Group(max);
+		this.id = this.players.id;
 		this.players.addPlayers([ host ]);
 	}
 
@@ -61,7 +64,7 @@ export class Room {
 		return this.spectators.getPlayers();
 	}
 	addPlayers(players: string[]) {
-		this.spectators.addPlayers(
+		return this.spectators.addPlayers(
 			this.players.addPlayers(players)
 		);
 	}

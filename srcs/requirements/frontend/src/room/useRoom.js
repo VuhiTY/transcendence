@@ -48,9 +48,13 @@ export function useRoom() {
         socket.emit('getRoom');
     };
 
-    const onCreate = () => {
+    const onCreate = (gameMode, settings) => {
         console.log('emitting createRoom');
-        socket.emit('createRoom', { userId: user.id });
+        socket.emit('createRoom', { 
+			userId: user.id,
+			mode: gameMode,
+			settings: settings
+		});
         // le roomId sera mis à jour via l'événement message du backend
     };
 

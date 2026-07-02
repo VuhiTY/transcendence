@@ -1,28 +1,35 @@
 import { PADDLE_HEIGHT, PADDLE_WIDTH, PADDLE_SPACING, CANVAS_HEIGHT, CANVAS_WIDTH, SCORE_HEIGHT, BALL_SIZE, BALL_IDK } from './game_config.js'
 
-export function render(ctx, ball, leftPaddle, rightPaddle, score, gameMode, isPaused, gameStarted) {
-	const color = (isPaused || !gameStarted) ? "grey" : "white";
+export function render(ctx, ball, leftPaddle, rightPaddle) {
+	//const color = (isPaused || !gameStarted) ? "grey" : "white";
+	const color = "white";
 	ctx.fillStyle = "black";
 	ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
 	ctx.fillStyle = color;
 	ctx.fillRect(PADDLE_SPACING, leftPaddle.current.y, PADDLE_WIDTH, PADDLE_HEIGHT);
 
-	if (gameMode == "solo_training") { ctx.fillStyle = color; ctx.fillRect(CANVAS_WIDTH - (PADDLE_WIDTH + PADDLE_SPACING), 0, PADDLE_WIDTH, CANVAS_HEIGHT); }
-	else { ctx.fillStyle = color; ctx.fillRect(CANVAS_WIDTH - (PADDLE_WIDTH + PADDLE_SPACING), rightPaddle.current.y, PADDLE_WIDTH, PADDLE_HEIGHT); }
+	//training wall
+	/*if (gameMode == "solo_training") { 
+		ctx.fillStyle = color; ctx.fillRect(CANVAS_WIDTH - (PADDLE_WIDTH + PADDLE_SPACING), 0, PADDLE_WIDTH, CANVAS_HEIGHT); 
+	}
+	else { */
+		ctx.fillStyle = color; ctx.fillRect(CANVAS_WIDTH - (PADDLE_WIDTH + PADDLE_SPACING), rightPaddle.current.y, PADDLE_WIDTH, PADDLE_HEIGHT);
+	//}
 	
 	ctx.fillStyle = color;
 	ctx.beginPath();
 	ctx.arc(ball.current.x, ball.current.y, BALL_SIZE, BALL_IDK, Math.PI * 2);
 	ctx.fill();
 
-	ctx.font = "30px Comic Sans MS";
+	//score
+	/*ctx.font = "30px Comic Sans MS";
 	ctx.fillStyle = "white";
 	ctx.fillText(score.current.leftPlayer, (CANVAS_WIDTH / 4), SCORE_HEIGHT);
-	ctx.fillText(score.current.rightPlayer, (CANVAS_WIDTH / 2 * 1.5), SCORE_HEIGHT);
-	// ctx.fillText(username, CANVAS_WIDTH / 2, ((CANVAS_HEIGHT / 2) * 1.25));
+	ctx.fillText(score.current.rightPlayer, (CANVAS_WIDTH / 2 * 1.5), SCORE_HEIGHT);*/
 
-	if (isPaused) {
+	//pause drawing
+	/*if (isPaused) {
 
 		if (gameStarted)
 		{
@@ -60,5 +67,5 @@ export function render(ctx, ball, leftPaddle, rightPaddle, score, gameMode, isPa
 		ctx.fillStyle = "white";
 		ctx.fillRect(CANVAS_WIDTH / 2 - (20 + PADDLE_WIDTH), CANVAS_HEIGHT / 2 - (PADDLE_HEIGHT / 2), PADDLE_WIDTH, PADDLE_HEIGHT);
 		ctx.fillRect(CANVAS_WIDTH / 2 + 20, CANVAS_HEIGHT / 2 - (PADDLE_HEIGHT / 2), PADDLE_WIDTH, PADDLE_HEIGHT);
-	}
+	}*/
 }

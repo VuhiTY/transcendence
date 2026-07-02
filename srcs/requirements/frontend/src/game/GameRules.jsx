@@ -1,6 +1,6 @@
 import "../styles/GamePage.css"
 
-function GameRules ({ settings, setSettings }) {
+function GameRules ({ settings, setSettings, validate }) {
 
 	return (
 		<div className="game-wrapper">
@@ -128,7 +128,7 @@ function GameRules ({ settings, setSettings }) {
 			) : (
 				null
 			)}
-			<button className='btn-game' onClick={() => setSettings({...settings, set: true})}>Validate</button>
+			<button className='btn-game' onClick={() => validate()}>Validate</button>
 		</div>
 	);
 }
