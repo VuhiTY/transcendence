@@ -55,8 +55,11 @@ export class RoomService {
 	}
 	findAll() {
 		return [...this.rooms.values()].map(r => ({
-		id: r.id,
-		players: r.getPlayers()
+			id: r.id,
+			gameMode: r.gameMode,
+			status: `${r.getPlayers().length}/${r.getMaxPlayers()}`,
+			players: r.getPlayers(),
+			spectators: r.getSpectators()
 	}));
 	}
 }

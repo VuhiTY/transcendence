@@ -95,7 +95,7 @@ function Game({ gameMode, onScoreUpdate, settings, onLeave }) {
 
 		socket.on('gameOver', (data) => {
 			sessionStorage.removeItem('gameStarted');
-			sessionStorage.removeItem('gameMode');
+			//sessionStorage.removeItem('gameMode');
 			
 			console.log('game is over');
 			setIsPaused(false);
@@ -130,6 +130,14 @@ function Game({ gameMode, onScoreUpdate, settings, onLeave }) {
 	function handleLeave () {
 		sessionStorage.removeItem('gameStarted');
 		setGameStarted(false);
+		sessionStorage.removeItem('gameStarted');
+		console.log('game is over');
+		setIsPaused(false);
+		setGameStarted(false);
+		clearInterval(inputInterval);
+		socket.off('gameState');
+		socket.off('gameOver');
+		console.log('Leave Game button was pressed');
 		onLeave();
 
 		// // sessionStorage.removeItem('gameStarted');

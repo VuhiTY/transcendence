@@ -44,7 +44,7 @@ export class GameGateway {
 		this.server.to(socket.data.roomId).emit('message', {
 			type: 'notification',
 			payload: {
-				title: 'test',
+				title: 'roomMsg',
 				text: `1/2: ${socket.data.roomId}`,
 				roomId: roomId
 			}
@@ -71,7 +71,7 @@ export class GameGateway {
 		this.server.to(socket.data.roomId).emit('message', {
 			type: 'notification',
 			payload: {
-				title: 'test',
+				title: 'roomMsg',
 				text: `${room.getPlayers().length}/${(max < 0) ? '?' : max}: ${socket.data.roomId}`,
 				roomId: roomId
 			}
@@ -89,11 +89,11 @@ export class GameGateway {
 		const roomId = socket.data.roomId;
 		const room = this.roomService.findOne(roomId);
 		if (room !== undefined) {
-			this.server.to(socket.data.roomId).emit('message', {
+			this.server.to(roomId).emit('message', {
 				type: 'notification',
 				payload: {
-					title: 'test',
-					text: `${room.getPlayers.length - 1}/${room.getMaxPlayers}: ${socket.data.roomId}`,
+					title: 'roomMsg',
+					text: `${room.getPlayers().length - 1}/${room.getMaxPlayers()}: ${roomId}`,
 				}
 			});
 		}

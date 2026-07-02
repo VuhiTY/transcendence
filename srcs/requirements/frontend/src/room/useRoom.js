@@ -4,7 +4,7 @@ import { useAuth } from '../AuthContext.jsx'
 
 export function useRoom() {
     const [rooms, setRooms] = useState([]);
-    const [roomId, setRoomId] = useState(null);
+    const [roomId, setRoomId] = useState(sessionStorage.getItem('roomId') || null);
 	const [roomMsg, setRoomMsg] = useState(null);
     const { user } = useAuth();
 
@@ -23,9 +23,14 @@ export function useRoom() {
         // recevoir les notifications de room (création, join, leave)
         socket.on('message', (msg) => {
             if (msg.type === 'notification') {
-				if (msg.payload.roomId) setRoomId(msg.payload.roomId);
-                console.log('room notification:', msg.payload.text);
-				setRoomMsg(msg.payload.text);
+				if (msg.payload.title === 'roomMsg') {
+					if (msg.payload.roomId) {
+						setRoomId(msg.payload.roomId);
+						sessionStorage.setItem('roomId', msg.payload.roomId);
+					}
+					console.log('room notification:', msg.payload.text);
+					setRoomMsg(msg.payload.text);
+				}
             }
         });
 
@@ -60,6 +65,8 @@ export function useRoom() {
         console.log('emitting leaveRoom');
         socket.emit('leaveRoom', { userId: user.id });
         setRoomId(null); // on remet roomId à null
+		sessionStorage.removeItem('roomId');
+		setRoomMsg('No active room');
     };
 
     return { rooms, roomId, roomMsg, onRefresh, onCreate, onJoin, onLeave };
