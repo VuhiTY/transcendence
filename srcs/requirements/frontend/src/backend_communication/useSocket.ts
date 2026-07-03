@@ -11,10 +11,6 @@ export function useSocket() {
 		/*const socket = io('/', {
 		path: '/backend/socket.io',
 		});*/
-		if (!socket.connected) socket.connect();
-		socket.on('connect', () => {
-		console.log('Connected!', socket.id);
-		});
 		socket.on('disconnect', () => {
 		console.log('Disconnected');
 		});
