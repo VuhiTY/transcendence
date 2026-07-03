@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useRoom } from '../room/useRoom.js'
 import { Link } from 'react-router-dom'
+import { useAuth } from '../AuthContext.jsx';
 import GameMenu2 from './GameMenu2.jsx'
 import GameRules from './GameRules.jsx'
 import GameDisplay from './GameDisplay.jsx'
@@ -11,6 +12,7 @@ import { socket } from '../backend_communication/socket'
 import GameControls from './GameControls.jsx'
 
 function GameMenu() {
+	const { user } = useAuth();
 	const [roomStatus, setRoomStatus] = useState(sessionStorage.getItem('roomStatus') || null);
 	const { rooms, roomId, roomMsg, onRefresh, onCreate, onJoin, onLeave } = useRoom();
 	const [gameMode, setGameMode] = useState(null);
@@ -75,33 +77,39 @@ function GameMenu() {
 	}
 
 	return (
-		<div>
-			<GameControls />
-			<Link to="/">← Back to menu</Link>
-			<h3>-{roomStatus}-</h3>
-			<p>I am in '{roomId}'</p>
-			<p>{roomMsg}</p>
-			<div> {(roomId === null) ? <div>
-				<div> {(roomStatus === null) ? (<div>
+		<div> {/* gotta add smt to check if the user is logged!!! */}
+		{user ? (
+			<div>
+				<GameControls />
+				<Link to="/">← Back to menu</Link>
+				<h3>-{roomStatus}-</h3>
+				<p>I am in '{roomId}'</p>
+				<p>{roomMsg}</p>
+				<div> {(roomId === null) ? <div>
+					<div> {(roomStatus === null) ? (<div>
 
-					<button onClick={() => handleRoomStatus('hosting')}>Create</button>
-					<button onClick={() => handleRoomStatus('joining')}>Join</button>
+						<button onClick={() => handleRoomStatus('hosting')}>Create</button>
+						<button onClick={() => handleRoomStatus('joining')}>Join</button>
 
-				</div>) : (<div>
-
-					<div> {(roomStatus === 'hosting') ? (<div>
-							<CreateRoom />
 					</div>) : (<div>
-							<button onClick={() => handleRoomStatus(null)}>Back</button>
-							<JoinRoom />
-					</div>)} </div>
 
-				</div>)} </div>
-			</div> : (<div>
-				<button onClick={() => onLeave()}>Leave</button>
-				<button onClick={() => startGame()}>Start Game</button>
-				<GamePage gameMode={gameMode}/>
-			</div> )} </div>
+						<div> {(roomStatus === 'hosting') ? (<div>
+								<CreateRoom />
+						</div>) : (<div>
+								<button onClick={() => handleRoomStatus(null)}>Back</button>
+								<JoinRoom />
+						</div>)} </div>
+
+					</div>)} </div>
+				</div> : (<div>
+					<button onClick={() => onLeave()}>Leave</button>
+					<button onClick={() => startGame()}>Start Game</button>
+					<GamePage gameMode={gameMode}/>
+				</div> )} </div>
+			</div>
+		) : (
+			<h3>Please log in before playing</h3>
+		)}
 		</div>
 	);
 }
