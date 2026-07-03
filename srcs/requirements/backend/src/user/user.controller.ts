@@ -8,7 +8,7 @@ import path from 'path';
 @Controller('user')
 export class UserController {
 	constructor(public userService: UserService) {}
-	
+
 	// GET
 	@Get('/img')
 	getAvatarDefault(@Res() res: Response) {
