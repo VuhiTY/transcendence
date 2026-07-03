@@ -132,7 +132,7 @@ export class GameGateway {
 			room.keys.w = data.keys.w || data.keys.up;
 			room.keys.s = data.keys.s || data.keys.down;
 		}
-		if (players[1] === data.id) {
+		if (players.length > 1 && players[1] === data.id) {
 			room.keys.up = data.keys.w || data.keys.up;
 			room.keys.down = data.keys.s || data.keys.down;
 		}
@@ -140,11 +140,17 @@ export class GameGateway {
 
 	@SubscribeMessage('pause')
 	handlePause(
+		@MessageBody() data: { 
+			id: string },
 		@ConnectedSocket() socket: any) {
 		if (!socket.data.roomId) return ;
 		const room = this.roomService.findOne(socket.data.roomId);
 		if (room === undefined) return ;
-		room.gameState.paused = !room.gameState.paused;
+		const players = room.getPlayers();
+		console.log("yay", players.length);
+		if (players[0] === data.id || (players.length > 1 && players[1] === data.id)) {
+			room.gameState.paused = !room.gameState.paused;
+		}
 	}
 
 	@SubscribeMessage('endGame')
@@ -221,7 +227,8 @@ export class GameGateway {
 				leftPaddle: room.leftPaddle,
 				rightPaddle: room.rightPaddle,
 				score: room.score,
-				gameState: room.gameState
+				gameState: room.gameState,
+				gameMode: room.gameMode
 			});
 		}, 1000 / FRAMERATE);
     }

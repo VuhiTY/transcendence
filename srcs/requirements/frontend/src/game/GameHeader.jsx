@@ -7,6 +7,7 @@ import GameHeaderSoloBot from "./GameHeader_GameModes/GameHeaderSoloBot"
 import GameHeaderLocal from "./GameHeader_GameModes/GameHeaderLocal"
 
 function GameHeader({ score, gameMode }) {
+	// const { rooms, roomId, roomMsg, onRefresh, onCreate, onJoin, onLeave } = useRoom();
 	const p1 = useRef({ name: "SALAMI" }); // to update later so its the actual players names/scores
 	const p2 = useRef({ name: "AAAAA" }); // to update later so its the actual players names/scores
 
@@ -16,6 +17,7 @@ function GameHeader({ score, gameMode }) {
 				<div className="avatar avatar-p1">
 					<img src={freddyGoat} alt="player 1 " />
 				</div>
+				{/* <span className='p-name p1-name'>{p1.current.name}</span> */}
 				<span className='p-name p1-name'>{p1.current.name}</span>
 			</div>
 			<div className="game-header-score">

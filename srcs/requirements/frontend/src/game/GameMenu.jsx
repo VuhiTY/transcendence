@@ -4,9 +4,11 @@ import { Link } from 'react-router-dom'
 import GameMenu2 from './GameMenu2.jsx'
 import GameRules from './GameRules.jsx'
 import GameDisplay from './GameDisplay.jsx'
+import GamePage from './GamePage.jsx'
 import '../styles/GamePage.css'
 
 import { socket } from '../backend_communication/socket'
+import GameControls from './GameControls.jsx'
 
 function GameMenu() {
 	const [roomStatus, setRoomStatus] = useState(sessionStorage.getItem('roomStatus') || null);
@@ -38,7 +40,7 @@ function GameMenu() {
 				<div>{(rooms) ? (rooms.map(room => (
 
 					<div key={room.id}>
-					<button onClick={() => onJoin(room.id)}>
+					<button onClick={() => (onJoin(room.id) || setGameMode(room.gameMode))}>
 						{room.id} - {room.gameMode}: {room.status}
 					</button>
 					</div> )))
@@ -72,12 +74,9 @@ function GameMenu() {
 		socket.emit("startGame");
 	}
 
-	function handlePause() {
-		socket.emit('pause');
-	}
-
 	return (
 		<div>
+			<GameControls />
 			<Link to="/">← Back to menu</Link>
 			<h3>-{roomStatus}-</h3>
 			<p>I am in '{roomId}'</p>
@@ -101,8 +100,7 @@ function GameMenu() {
 			</div> : (<div>
 				<button onClick={() => onLeave()}>Leave</button>
 				<button onClick={() => startGame()}>Start Game</button>
-				<button onClick={() => handlePause()}>Pause</button>
-				<GameDisplay />
+				<GamePage gameMode={gameMode}/>
 			</div> )} </div>
 		</div>
 	);

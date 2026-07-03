@@ -5,15 +5,17 @@ import '../styles/GamePage.css'
 import GameBleachers from './GameBleachers'
 import GameChat from './GameChat'
 import GameHeader from './GameHeader'
+import GameDisplay from './GameDisplay'
 
-function GamePage({ gameMode, settings, onLeave }) {
+function GamePage({ gameMode }) {
 	const [score, setScore] = useState({ leftPlayer: 0, rightPlayer: 0 });
 
 	return (
 		<div className="game-page">
 			<GameHeader score={score} gameMode={gameMode} />
 			<div className="game-canvas-wrapper">
-				<Game gameMode={gameMode} onScoreUpdate={setScore} settings={settings} onLeave={onLeave} />
+				<GameDisplay onScoreUpdate={setScore} gameModeRO={gameMode} />
+				{/* <Game gameMode={gameMode} onScoreUpdate={setScore} settings={settings} onLeave={onLeave} /> */}
 			</div>
 			<GameBleachers />
 			<GameChat />

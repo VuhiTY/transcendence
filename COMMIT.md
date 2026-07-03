@@ -1,5 +1,13 @@
 ### Commit extension for more description after each commit
 
+03.7.26 16h28
+# Refactored the Game functionning
+Includes:
+A new version of the frontend for the game and bug fixes, not finished yet but pretty much functionnal
+Next Step:
+- Add usernames to the game layout
+- Finish the game refacto
+
 30.6.26 21h23
 # Game Rules added
 Includes:
