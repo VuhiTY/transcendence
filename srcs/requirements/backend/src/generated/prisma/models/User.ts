@@ -30,12 +30,14 @@ export type UserAvgAggregateOutputType = {
   id: number | null
   gamesPlayed: number | null
   gamesWon: number | null
+  totalScore: number | null
 }
 
 export type UserSumAggregateOutputType = {
   id: number | null
   gamesPlayed: number | null
   gamesWon: number | null
+  totalScore: number | null
 }
 
 export type UserMinAggregateOutputType = {
@@ -48,6 +50,7 @@ export type UserMinAggregateOutputType = {
   avatarPath: string | null
   gamesPlayed: number | null
   gamesWon: number | null
+  totalScore: number | null
 }
 
 export type UserMaxAggregateOutputType = {
@@ -60,6 +63,7 @@ export type UserMaxAggregateOutputType = {
   avatarPath: string | null
   gamesPlayed: number | null
   gamesWon: number | null
+  totalScore: number | null
 }
 
 export type UserCountAggregateOutputType = {
@@ -72,6 +76,7 @@ export type UserCountAggregateOutputType = {
   avatarPath: number
   gamesPlayed: number
   gamesWon: number
+  totalScore: number
   _all: number
 }
 
@@ -80,12 +85,14 @@ export type UserAvgAggregateInputType = {
   id?: true
   gamesPlayed?: true
   gamesWon?: true
+  totalScore?: true
 }
 
 export type UserSumAggregateInputType = {
   id?: true
   gamesPlayed?: true
   gamesWon?: true
+  totalScore?: true
 }
 
 export type UserMinAggregateInputType = {
@@ -98,6 +105,7 @@ export type UserMinAggregateInputType = {
   avatarPath?: true
   gamesPlayed?: true
   gamesWon?: true
+  totalScore?: true
 }
 
 export type UserMaxAggregateInputType = {
@@ -110,6 +118,7 @@ export type UserMaxAggregateInputType = {
   avatarPath?: true
   gamesPlayed?: true
   gamesWon?: true
+  totalScore?: true
 }
 
 export type UserCountAggregateInputType = {
@@ -122,6 +131,7 @@ export type UserCountAggregateInputType = {
   avatarPath?: true
   gamesPlayed?: true
   gamesWon?: true
+  totalScore?: true
   _all?: true
 }
 
@@ -221,6 +231,7 @@ export type UserGroupByOutputType = {
   avatarPath: string | null
   gamesPlayed: number
   gamesWon: number
+  totalScore: number
   _count: UserCountAggregateOutputType | null
   _avg: UserAvgAggregateOutputType | null
   _sum: UserSumAggregateOutputType | null
@@ -256,8 +267,12 @@ export type UserWhereInput = {
   avatarPath?: Prisma.StringNullableFilter<"User"> | string | null
   gamesPlayed?: Prisma.IntFilter<"User"> | number
   gamesWon?: Prisma.IntFilter<"User"> | number
+  totalScore?: Prisma.IntFilter<"User"> | number
   sentFriendships?: Prisma.FriendshipListRelationFilter
   receivedFriendships?: Prisma.FriendshipListRelationFilter
+  matchesAsPlayer1?: Prisma.MatchListRelationFilter
+  matchesAsPlayer2?: Prisma.MatchListRelationFilter
+  matchesWon?: Prisma.MatchListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -270,8 +285,12 @@ export type UserOrderByWithRelationInput = {
   avatarPath?: Prisma.SortOrderInput | Prisma.SortOrder
   gamesPlayed?: Prisma.SortOrder
   gamesWon?: Prisma.SortOrder
+  totalScore?: Prisma.SortOrder
   sentFriendships?: Prisma.FriendshipOrderByRelationAggregateInput
   receivedFriendships?: Prisma.FriendshipOrderByRelationAggregateInput
+  matchesAsPlayer1?: Prisma.MatchOrderByRelationAggregateInput
+  matchesAsPlayer2?: Prisma.MatchOrderByRelationAggregateInput
+  matchesWon?: Prisma.MatchOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -287,8 +306,12 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   avatarPath?: Prisma.StringNullableFilter<"User"> | string | null
   gamesPlayed?: Prisma.IntFilter<"User"> | number
   gamesWon?: Prisma.IntFilter<"User"> | number
+  totalScore?: Prisma.IntFilter<"User"> | number
   sentFriendships?: Prisma.FriendshipListRelationFilter
   receivedFriendships?: Prisma.FriendshipListRelationFilter
+  matchesAsPlayer1?: Prisma.MatchListRelationFilter
+  matchesAsPlayer2?: Prisma.MatchListRelationFilter
+  matchesWon?: Prisma.MatchListRelationFilter
 }, "id" | "username" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -301,6 +324,7 @@ export type UserOrderByWithAggregationInput = {
   avatarPath?: Prisma.SortOrderInput | Prisma.SortOrder
   gamesPlayed?: Prisma.SortOrder
   gamesWon?: Prisma.SortOrder
+  totalScore?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
   _avg?: Prisma.UserAvgOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
@@ -321,6 +345,7 @@ export type UserScalarWhereWithAggregatesInput = {
   avatarPath?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   gamesPlayed?: Prisma.IntWithAggregatesFilter<"User"> | number
   gamesWon?: Prisma.IntWithAggregatesFilter<"User"> | number
+  totalScore?: Prisma.IntWithAggregatesFilter<"User"> | number
 }
 
 export type UserCreateInput = {
@@ -332,8 +357,12 @@ export type UserCreateInput = {
   avatarPath?: string | null
   gamesPlayed?: number
   gamesWon?: number
+  totalScore?: number
   sentFriendships?: Prisma.FriendshipCreateNestedManyWithoutSenderInput
   receivedFriendships?: Prisma.FriendshipCreateNestedManyWithoutReceiverInput
+  matchesAsPlayer1?: Prisma.MatchCreateNestedManyWithoutPlayer1Input
+  matchesAsPlayer2?: Prisma.MatchCreateNestedManyWithoutPlayer2Input
+  matchesWon?: Prisma.MatchCreateNestedManyWithoutWinnerInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -346,8 +375,12 @@ export type UserUncheckedCreateInput = {
   avatarPath?: string | null
   gamesPlayed?: number
   gamesWon?: number
+  totalScore?: number
   sentFriendships?: Prisma.FriendshipUncheckedCreateNestedManyWithoutSenderInput
   receivedFriendships?: Prisma.FriendshipUncheckedCreateNestedManyWithoutReceiverInput
+  matchesAsPlayer1?: Prisma.MatchUncheckedCreateNestedManyWithoutPlayer1Input
+  matchesAsPlayer2?: Prisma.MatchUncheckedCreateNestedManyWithoutPlayer2Input
+  matchesWon?: Prisma.MatchUncheckedCreateNestedManyWithoutWinnerInput
 }
 
 export type UserUpdateInput = {
@@ -359,8 +392,12 @@ export type UserUpdateInput = {
   avatarPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gamesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
   gamesWon?: Prisma.IntFieldUpdateOperationsInput | number
+  totalScore?: Prisma.IntFieldUpdateOperationsInput | number
   sentFriendships?: Prisma.FriendshipUpdateManyWithoutSenderNestedInput
   receivedFriendships?: Prisma.FriendshipUpdateManyWithoutReceiverNestedInput
+  matchesAsPlayer1?: Prisma.MatchUpdateManyWithoutPlayer1NestedInput
+  matchesAsPlayer2?: Prisma.MatchUpdateManyWithoutPlayer2NestedInput
+  matchesWon?: Prisma.MatchUpdateManyWithoutWinnerNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -373,8 +410,12 @@ export type UserUncheckedUpdateInput = {
   avatarPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gamesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
   gamesWon?: Prisma.IntFieldUpdateOperationsInput | number
+  totalScore?: Prisma.IntFieldUpdateOperationsInput | number
   sentFriendships?: Prisma.FriendshipUncheckedUpdateManyWithoutSenderNestedInput
   receivedFriendships?: Prisma.FriendshipUncheckedUpdateManyWithoutReceiverNestedInput
+  matchesAsPlayer1?: Prisma.MatchUncheckedUpdateManyWithoutPlayer1NestedInput
+  matchesAsPlayer2?: Prisma.MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+  matchesWon?: Prisma.MatchUncheckedUpdateManyWithoutWinnerNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -387,6 +428,7 @@ export type UserCreateManyInput = {
   avatarPath?: string | null
   gamesPlayed?: number
   gamesWon?: number
+  totalScore?: number
 }
 
 export type UserUpdateManyMutationInput = {
@@ -398,6 +440,7 @@ export type UserUpdateManyMutationInput = {
   avatarPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gamesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
   gamesWon?: Prisma.IntFieldUpdateOperationsInput | number
+  totalScore?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type UserUncheckedUpdateManyInput = {
@@ -410,6 +453,7 @@ export type UserUncheckedUpdateManyInput = {
   avatarPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gamesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
   gamesWon?: Prisma.IntFieldUpdateOperationsInput | number
+  totalScore?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type UserCountOrderByAggregateInput = {
@@ -422,12 +466,14 @@ export type UserCountOrderByAggregateInput = {
   avatarPath?: Prisma.SortOrder
   gamesPlayed?: Prisma.SortOrder
   gamesWon?: Prisma.SortOrder
+  totalScore?: Prisma.SortOrder
 }
 
 export type UserAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   gamesPlayed?: Prisma.SortOrder
   gamesWon?: Prisma.SortOrder
+  totalScore?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -440,6 +486,7 @@ export type UserMaxOrderByAggregateInput = {
   avatarPath?: Prisma.SortOrder
   gamesPlayed?: Prisma.SortOrder
   gamesWon?: Prisma.SortOrder
+  totalScore?: Prisma.SortOrder
 }
 
 export type UserMinOrderByAggregateInput = {
@@ -452,12 +499,14 @@ export type UserMinOrderByAggregateInput = {
   avatarPath?: Prisma.SortOrder
   gamesPlayed?: Prisma.SortOrder
   gamesWon?: Prisma.SortOrder
+  totalScore?: Prisma.SortOrder
 }
 
 export type UserSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   gamesPlayed?: Prisma.SortOrder
   gamesWon?: Prisma.SortOrder
+  totalScore?: Prisma.SortOrder
 }
 
 export type UserScalarRelationFilter = {
@@ -513,6 +562,48 @@ export type UserUpdateOneRequiredWithoutReceivedFriendshipsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReceivedFriendshipsInput, Prisma.UserUpdateWithoutReceivedFriendshipsInput>, Prisma.UserUncheckedUpdateWithoutReceivedFriendshipsInput>
 }
 
+export type UserCreateNestedOneWithoutMatchesAsPlayer1Input = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMatchesAsPlayer1Input, Prisma.UserUncheckedCreateWithoutMatchesAsPlayer1Input>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMatchesAsPlayer1Input
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutMatchesAsPlayer2Input = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMatchesAsPlayer2Input, Prisma.UserUncheckedCreateWithoutMatchesAsPlayer2Input>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMatchesAsPlayer2Input
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutMatchesWonInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMatchesWonInput, Prisma.UserUncheckedCreateWithoutMatchesWonInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMatchesWonInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutMatchesAsPlayer1NestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMatchesAsPlayer1Input, Prisma.UserUncheckedCreateWithoutMatchesAsPlayer1Input>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMatchesAsPlayer1Input
+  upsert?: Prisma.UserUpsertWithoutMatchesAsPlayer1Input
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMatchesAsPlayer1Input, Prisma.UserUpdateWithoutMatchesAsPlayer1Input>, Prisma.UserUncheckedUpdateWithoutMatchesAsPlayer1Input>
+}
+
+export type UserUpdateOneRequiredWithoutMatchesAsPlayer2NestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMatchesAsPlayer2Input, Prisma.UserUncheckedCreateWithoutMatchesAsPlayer2Input>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMatchesAsPlayer2Input
+  upsert?: Prisma.UserUpsertWithoutMatchesAsPlayer2Input
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMatchesAsPlayer2Input, Prisma.UserUpdateWithoutMatchesAsPlayer2Input>, Prisma.UserUncheckedUpdateWithoutMatchesAsPlayer2Input>
+}
+
+export type UserUpdateOneRequiredWithoutMatchesWonNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMatchesWonInput, Prisma.UserUncheckedCreateWithoutMatchesWonInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMatchesWonInput
+  upsert?: Prisma.UserUpsertWithoutMatchesWonInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMatchesWonInput, Prisma.UserUpdateWithoutMatchesWonInput>, Prisma.UserUncheckedUpdateWithoutMatchesWonInput>
+}
+
 export type UserCreateWithoutSentFriendshipsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -522,7 +613,11 @@ export type UserCreateWithoutSentFriendshipsInput = {
   avatarPath?: string | null
   gamesPlayed?: number
   gamesWon?: number
+  totalScore?: number
   receivedFriendships?: Prisma.FriendshipCreateNestedManyWithoutReceiverInput
+  matchesAsPlayer1?: Prisma.MatchCreateNestedManyWithoutPlayer1Input
+  matchesAsPlayer2?: Prisma.MatchCreateNestedManyWithoutPlayer2Input
+  matchesWon?: Prisma.MatchCreateNestedManyWithoutWinnerInput
 }
 
 export type UserUncheckedCreateWithoutSentFriendshipsInput = {
@@ -535,7 +630,11 @@ export type UserUncheckedCreateWithoutSentFriendshipsInput = {
   avatarPath?: string | null
   gamesPlayed?: number
   gamesWon?: number
+  totalScore?: number
   receivedFriendships?: Prisma.FriendshipUncheckedCreateNestedManyWithoutReceiverInput
+  matchesAsPlayer1?: Prisma.MatchUncheckedCreateNestedManyWithoutPlayer1Input
+  matchesAsPlayer2?: Prisma.MatchUncheckedCreateNestedManyWithoutPlayer2Input
+  matchesWon?: Prisma.MatchUncheckedCreateNestedManyWithoutWinnerInput
 }
 
 export type UserCreateOrConnectWithoutSentFriendshipsInput = {
@@ -552,7 +651,11 @@ export type UserCreateWithoutReceivedFriendshipsInput = {
   avatarPath?: string | null
   gamesPlayed?: number
   gamesWon?: number
+  totalScore?: number
   sentFriendships?: Prisma.FriendshipCreateNestedManyWithoutSenderInput
+  matchesAsPlayer1?: Prisma.MatchCreateNestedManyWithoutPlayer1Input
+  matchesAsPlayer2?: Prisma.MatchCreateNestedManyWithoutPlayer2Input
+  matchesWon?: Prisma.MatchCreateNestedManyWithoutWinnerInput
 }
 
 export type UserUncheckedCreateWithoutReceivedFriendshipsInput = {
@@ -565,7 +668,11 @@ export type UserUncheckedCreateWithoutReceivedFriendshipsInput = {
   avatarPath?: string | null
   gamesPlayed?: number
   gamesWon?: number
+  totalScore?: number
   sentFriendships?: Prisma.FriendshipUncheckedCreateNestedManyWithoutSenderInput
+  matchesAsPlayer1?: Prisma.MatchUncheckedCreateNestedManyWithoutPlayer1Input
+  matchesAsPlayer2?: Prisma.MatchUncheckedCreateNestedManyWithoutPlayer2Input
+  matchesWon?: Prisma.MatchUncheckedCreateNestedManyWithoutWinnerInput
 }
 
 export type UserCreateOrConnectWithoutReceivedFriendshipsInput = {
@@ -593,7 +700,11 @@ export type UserUpdateWithoutSentFriendshipsInput = {
   avatarPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gamesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
   gamesWon?: Prisma.IntFieldUpdateOperationsInput | number
+  totalScore?: Prisma.IntFieldUpdateOperationsInput | number
   receivedFriendships?: Prisma.FriendshipUpdateManyWithoutReceiverNestedInput
+  matchesAsPlayer1?: Prisma.MatchUpdateManyWithoutPlayer1NestedInput
+  matchesAsPlayer2?: Prisma.MatchUpdateManyWithoutPlayer2NestedInput
+  matchesWon?: Prisma.MatchUpdateManyWithoutWinnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSentFriendshipsInput = {
@@ -606,7 +717,11 @@ export type UserUncheckedUpdateWithoutSentFriendshipsInput = {
   avatarPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gamesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
   gamesWon?: Prisma.IntFieldUpdateOperationsInput | number
+  totalScore?: Prisma.IntFieldUpdateOperationsInput | number
   receivedFriendships?: Prisma.FriendshipUncheckedUpdateManyWithoutReceiverNestedInput
+  matchesAsPlayer1?: Prisma.MatchUncheckedUpdateManyWithoutPlayer1NestedInput
+  matchesAsPlayer2?: Prisma.MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+  matchesWon?: Prisma.MatchUncheckedUpdateManyWithoutWinnerNestedInput
 }
 
 export type UserUpsertWithoutReceivedFriendshipsInput = {
@@ -629,7 +744,11 @@ export type UserUpdateWithoutReceivedFriendshipsInput = {
   avatarPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gamesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
   gamesWon?: Prisma.IntFieldUpdateOperationsInput | number
+  totalScore?: Prisma.IntFieldUpdateOperationsInput | number
   sentFriendships?: Prisma.FriendshipUpdateManyWithoutSenderNestedInput
+  matchesAsPlayer1?: Prisma.MatchUpdateManyWithoutPlayer1NestedInput
+  matchesAsPlayer2?: Prisma.MatchUpdateManyWithoutPlayer2NestedInput
+  matchesWon?: Prisma.MatchUpdateManyWithoutWinnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReceivedFriendshipsInput = {
@@ -642,7 +761,257 @@ export type UserUncheckedUpdateWithoutReceivedFriendshipsInput = {
   avatarPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gamesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
   gamesWon?: Prisma.IntFieldUpdateOperationsInput | number
+  totalScore?: Prisma.IntFieldUpdateOperationsInput | number
   sentFriendships?: Prisma.FriendshipUncheckedUpdateManyWithoutSenderNestedInput
+  matchesAsPlayer1?: Prisma.MatchUncheckedUpdateManyWithoutPlayer1NestedInput
+  matchesAsPlayer2?: Prisma.MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+  matchesWon?: Prisma.MatchUncheckedUpdateManyWithoutWinnerNestedInput
+}
+
+export type UserCreateWithoutMatchesAsPlayer1Input = {
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  username: string
+  email: string
+  password: string
+  avatarPath?: string | null
+  gamesPlayed?: number
+  gamesWon?: number
+  totalScore?: number
+  sentFriendships?: Prisma.FriendshipCreateNestedManyWithoutSenderInput
+  receivedFriendships?: Prisma.FriendshipCreateNestedManyWithoutReceiverInput
+  matchesAsPlayer2?: Prisma.MatchCreateNestedManyWithoutPlayer2Input
+  matchesWon?: Prisma.MatchCreateNestedManyWithoutWinnerInput
+}
+
+export type UserUncheckedCreateWithoutMatchesAsPlayer1Input = {
+  id?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  username: string
+  email: string
+  password: string
+  avatarPath?: string | null
+  gamesPlayed?: number
+  gamesWon?: number
+  totalScore?: number
+  sentFriendships?: Prisma.FriendshipUncheckedCreateNestedManyWithoutSenderInput
+  receivedFriendships?: Prisma.FriendshipUncheckedCreateNestedManyWithoutReceiverInput
+  matchesAsPlayer2?: Prisma.MatchUncheckedCreateNestedManyWithoutPlayer2Input
+  matchesWon?: Prisma.MatchUncheckedCreateNestedManyWithoutWinnerInput
+}
+
+export type UserCreateOrConnectWithoutMatchesAsPlayer1Input = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMatchesAsPlayer1Input, Prisma.UserUncheckedCreateWithoutMatchesAsPlayer1Input>
+}
+
+export type UserCreateWithoutMatchesAsPlayer2Input = {
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  username: string
+  email: string
+  password: string
+  avatarPath?: string | null
+  gamesPlayed?: number
+  gamesWon?: number
+  totalScore?: number
+  sentFriendships?: Prisma.FriendshipCreateNestedManyWithoutSenderInput
+  receivedFriendships?: Prisma.FriendshipCreateNestedManyWithoutReceiverInput
+  matchesAsPlayer1?: Prisma.MatchCreateNestedManyWithoutPlayer1Input
+  matchesWon?: Prisma.MatchCreateNestedManyWithoutWinnerInput
+}
+
+export type UserUncheckedCreateWithoutMatchesAsPlayer2Input = {
+  id?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  username: string
+  email: string
+  password: string
+  avatarPath?: string | null
+  gamesPlayed?: number
+  gamesWon?: number
+  totalScore?: number
+  sentFriendships?: Prisma.FriendshipUncheckedCreateNestedManyWithoutSenderInput
+  receivedFriendships?: Prisma.FriendshipUncheckedCreateNestedManyWithoutReceiverInput
+  matchesAsPlayer1?: Prisma.MatchUncheckedCreateNestedManyWithoutPlayer1Input
+  matchesWon?: Prisma.MatchUncheckedCreateNestedManyWithoutWinnerInput
+}
+
+export type UserCreateOrConnectWithoutMatchesAsPlayer2Input = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMatchesAsPlayer2Input, Prisma.UserUncheckedCreateWithoutMatchesAsPlayer2Input>
+}
+
+export type UserCreateWithoutMatchesWonInput = {
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  username: string
+  email: string
+  password: string
+  avatarPath?: string | null
+  gamesPlayed?: number
+  gamesWon?: number
+  totalScore?: number
+  sentFriendships?: Prisma.FriendshipCreateNestedManyWithoutSenderInput
+  receivedFriendships?: Prisma.FriendshipCreateNestedManyWithoutReceiverInput
+  matchesAsPlayer1?: Prisma.MatchCreateNestedManyWithoutPlayer1Input
+  matchesAsPlayer2?: Prisma.MatchCreateNestedManyWithoutPlayer2Input
+}
+
+export type UserUncheckedCreateWithoutMatchesWonInput = {
+  id?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  username: string
+  email: string
+  password: string
+  avatarPath?: string | null
+  gamesPlayed?: number
+  gamesWon?: number
+  totalScore?: number
+  sentFriendships?: Prisma.FriendshipUncheckedCreateNestedManyWithoutSenderInput
+  receivedFriendships?: Prisma.FriendshipUncheckedCreateNestedManyWithoutReceiverInput
+  matchesAsPlayer1?: Prisma.MatchUncheckedCreateNestedManyWithoutPlayer1Input
+  matchesAsPlayer2?: Prisma.MatchUncheckedCreateNestedManyWithoutPlayer2Input
+}
+
+export type UserCreateOrConnectWithoutMatchesWonInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMatchesWonInput, Prisma.UserUncheckedCreateWithoutMatchesWonInput>
+}
+
+export type UserUpsertWithoutMatchesAsPlayer1Input = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMatchesAsPlayer1Input, Prisma.UserUncheckedUpdateWithoutMatchesAsPlayer1Input>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMatchesAsPlayer1Input, Prisma.UserUncheckedCreateWithoutMatchesAsPlayer1Input>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMatchesAsPlayer1Input = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMatchesAsPlayer1Input, Prisma.UserUncheckedUpdateWithoutMatchesAsPlayer1Input>
+}
+
+export type UserUpdateWithoutMatchesAsPlayer1Input = {
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gamesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
+  gamesWon?: Prisma.IntFieldUpdateOperationsInput | number
+  totalScore?: Prisma.IntFieldUpdateOperationsInput | number
+  sentFriendships?: Prisma.FriendshipUpdateManyWithoutSenderNestedInput
+  receivedFriendships?: Prisma.FriendshipUpdateManyWithoutReceiverNestedInput
+  matchesAsPlayer2?: Prisma.MatchUpdateManyWithoutPlayer2NestedInput
+  matchesWon?: Prisma.MatchUpdateManyWithoutWinnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMatchesAsPlayer1Input = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gamesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
+  gamesWon?: Prisma.IntFieldUpdateOperationsInput | number
+  totalScore?: Prisma.IntFieldUpdateOperationsInput | number
+  sentFriendships?: Prisma.FriendshipUncheckedUpdateManyWithoutSenderNestedInput
+  receivedFriendships?: Prisma.FriendshipUncheckedUpdateManyWithoutReceiverNestedInput
+  matchesAsPlayer2?: Prisma.MatchUncheckedUpdateManyWithoutPlayer2NestedInput
+  matchesWon?: Prisma.MatchUncheckedUpdateManyWithoutWinnerNestedInput
+}
+
+export type UserUpsertWithoutMatchesAsPlayer2Input = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMatchesAsPlayer2Input, Prisma.UserUncheckedUpdateWithoutMatchesAsPlayer2Input>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMatchesAsPlayer2Input, Prisma.UserUncheckedCreateWithoutMatchesAsPlayer2Input>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMatchesAsPlayer2Input = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMatchesAsPlayer2Input, Prisma.UserUncheckedUpdateWithoutMatchesAsPlayer2Input>
+}
+
+export type UserUpdateWithoutMatchesAsPlayer2Input = {
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gamesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
+  gamesWon?: Prisma.IntFieldUpdateOperationsInput | number
+  totalScore?: Prisma.IntFieldUpdateOperationsInput | number
+  sentFriendships?: Prisma.FriendshipUpdateManyWithoutSenderNestedInput
+  receivedFriendships?: Prisma.FriendshipUpdateManyWithoutReceiverNestedInput
+  matchesAsPlayer1?: Prisma.MatchUpdateManyWithoutPlayer1NestedInput
+  matchesWon?: Prisma.MatchUpdateManyWithoutWinnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMatchesAsPlayer2Input = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gamesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
+  gamesWon?: Prisma.IntFieldUpdateOperationsInput | number
+  totalScore?: Prisma.IntFieldUpdateOperationsInput | number
+  sentFriendships?: Prisma.FriendshipUncheckedUpdateManyWithoutSenderNestedInput
+  receivedFriendships?: Prisma.FriendshipUncheckedUpdateManyWithoutReceiverNestedInput
+  matchesAsPlayer1?: Prisma.MatchUncheckedUpdateManyWithoutPlayer1NestedInput
+  matchesWon?: Prisma.MatchUncheckedUpdateManyWithoutWinnerNestedInput
+}
+
+export type UserUpsertWithoutMatchesWonInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMatchesWonInput, Prisma.UserUncheckedUpdateWithoutMatchesWonInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMatchesWonInput, Prisma.UserUncheckedCreateWithoutMatchesWonInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMatchesWonInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMatchesWonInput, Prisma.UserUncheckedUpdateWithoutMatchesWonInput>
+}
+
+export type UserUpdateWithoutMatchesWonInput = {
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gamesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
+  gamesWon?: Prisma.IntFieldUpdateOperationsInput | number
+  totalScore?: Prisma.IntFieldUpdateOperationsInput | number
+  sentFriendships?: Prisma.FriendshipUpdateManyWithoutSenderNestedInput
+  receivedFriendships?: Prisma.FriendshipUpdateManyWithoutReceiverNestedInput
+  matchesAsPlayer1?: Prisma.MatchUpdateManyWithoutPlayer1NestedInput
+  matchesAsPlayer2?: Prisma.MatchUpdateManyWithoutPlayer2NestedInput
+}
+
+export type UserUncheckedUpdateWithoutMatchesWonInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gamesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
+  gamesWon?: Prisma.IntFieldUpdateOperationsInput | number
+  totalScore?: Prisma.IntFieldUpdateOperationsInput | number
+  sentFriendships?: Prisma.FriendshipUncheckedUpdateManyWithoutSenderNestedInput
+  receivedFriendships?: Prisma.FriendshipUncheckedUpdateManyWithoutReceiverNestedInput
+  matchesAsPlayer1?: Prisma.MatchUncheckedUpdateManyWithoutPlayer1NestedInput
+  matchesAsPlayer2?: Prisma.MatchUncheckedUpdateManyWithoutPlayer2NestedInput
 }
 
 
@@ -653,11 +1022,17 @@ export type UserUncheckedUpdateWithoutReceivedFriendshipsInput = {
 export type UserCountOutputType = {
   sentFriendships: number
   receivedFriendships: number
+  matchesAsPlayer1: number
+  matchesAsPlayer2: number
+  matchesWon: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sentFriendships?: boolean | UserCountOutputTypeCountSentFriendshipsArgs
   receivedFriendships?: boolean | UserCountOutputTypeCountReceivedFriendshipsArgs
+  matchesAsPlayer1?: boolean | UserCountOutputTypeCountMatchesAsPlayer1Args
+  matchesAsPlayer2?: boolean | UserCountOutputTypeCountMatchesAsPlayer2Args
+  matchesWon?: boolean | UserCountOutputTypeCountMatchesWonArgs
 }
 
 /**
@@ -684,6 +1059,27 @@ export type UserCountOutputTypeCountReceivedFriendshipsArgs<ExtArgs extends runt
   where?: Prisma.FriendshipWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountMatchesAsPlayer1Args<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MatchWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountMatchesAsPlayer2Args<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MatchWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountMatchesWonArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MatchWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -695,8 +1091,12 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   avatarPath?: boolean
   gamesPlayed?: boolean
   gamesWon?: boolean
+  totalScore?: boolean
   sentFriendships?: boolean | Prisma.User$sentFriendshipsArgs<ExtArgs>
   receivedFriendships?: boolean | Prisma.User$receivedFriendshipsArgs<ExtArgs>
+  matchesAsPlayer1?: boolean | Prisma.User$matchesAsPlayer1Args<ExtArgs>
+  matchesAsPlayer2?: boolean | Prisma.User$matchesAsPlayer2Args<ExtArgs>
+  matchesWon?: boolean | Prisma.User$matchesWonArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -710,6 +1110,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   avatarPath?: boolean
   gamesPlayed?: boolean
   gamesWon?: boolean
+  totalScore?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -722,6 +1123,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   avatarPath?: boolean
   gamesPlayed?: boolean
   gamesWon?: boolean
+  totalScore?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
@@ -734,12 +1136,16 @@ export type UserSelectScalar = {
   avatarPath?: boolean
   gamesPlayed?: boolean
   gamesWon?: boolean
+  totalScore?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "username" | "email" | "password" | "avatarPath" | "gamesPlayed" | "gamesWon", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "username" | "email" | "password" | "avatarPath" | "gamesPlayed" | "gamesWon" | "totalScore", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sentFriendships?: boolean | Prisma.User$sentFriendshipsArgs<ExtArgs>
   receivedFriendships?: boolean | Prisma.User$receivedFriendshipsArgs<ExtArgs>
+  matchesAsPlayer1?: boolean | Prisma.User$matchesAsPlayer1Args<ExtArgs>
+  matchesAsPlayer2?: boolean | Prisma.User$matchesAsPlayer2Args<ExtArgs>
+  matchesWon?: boolean | Prisma.User$matchesWonArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -750,6 +1156,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     sentFriendships: Prisma.$FriendshipPayload<ExtArgs>[]
     receivedFriendships: Prisma.$FriendshipPayload<ExtArgs>[]
+    matchesAsPlayer1: Prisma.$MatchPayload<ExtArgs>[]
+    matchesAsPlayer2: Prisma.$MatchPayload<ExtArgs>[]
+    matchesWon: Prisma.$MatchPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -761,6 +1170,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     avatarPath: string | null
     gamesPlayed: number
     gamesWon: number
+    totalScore: number
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -1157,6 +1567,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   sentFriendships<T extends Prisma.User$sentFriendshipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sentFriendshipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FriendshipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   receivedFriendships<T extends Prisma.User$receivedFriendshipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$receivedFriendshipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FriendshipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  matchesAsPlayer1<T extends Prisma.User$matchesAsPlayer1Args<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$matchesAsPlayer1Args<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  matchesAsPlayer2<T extends Prisma.User$matchesAsPlayer2Args<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$matchesAsPlayer2Args<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  matchesWon<T extends Prisma.User$matchesWonArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$matchesWonArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1195,6 +1608,7 @@ export interface UserFieldRefs {
   readonly avatarPath: Prisma.FieldRef<"User", 'String'>
   readonly gamesPlayed: Prisma.FieldRef<"User", 'Int'>
   readonly gamesWon: Prisma.FieldRef<"User", 'Int'>
+  readonly totalScore: Prisma.FieldRef<"User", 'Int'>
 }
     
 
@@ -1633,6 +2047,78 @@ export type User$receivedFriendshipsArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.FriendshipScalarFieldEnum | Prisma.FriendshipScalarFieldEnum[]
+}
+
+/**
+ * User.matchesAsPlayer1
+ */
+export type User$matchesAsPlayer1Args<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Match
+   */
+  select?: Prisma.MatchSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Match
+   */
+  omit?: Prisma.MatchOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MatchInclude<ExtArgs> | null
+  where?: Prisma.MatchWhereInput
+  orderBy?: Prisma.MatchOrderByWithRelationInput | Prisma.MatchOrderByWithRelationInput[]
+  cursor?: Prisma.MatchWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MatchScalarFieldEnum | Prisma.MatchScalarFieldEnum[]
+}
+
+/**
+ * User.matchesAsPlayer2
+ */
+export type User$matchesAsPlayer2Args<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Match
+   */
+  select?: Prisma.MatchSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Match
+   */
+  omit?: Prisma.MatchOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MatchInclude<ExtArgs> | null
+  where?: Prisma.MatchWhereInput
+  orderBy?: Prisma.MatchOrderByWithRelationInput | Prisma.MatchOrderByWithRelationInput[]
+  cursor?: Prisma.MatchWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MatchScalarFieldEnum | Prisma.MatchScalarFieldEnum[]
+}
+
+/**
+ * User.matchesWon
+ */
+export type User$matchesWonArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Match
+   */
+  select?: Prisma.MatchSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Match
+   */
+  omit?: Prisma.MatchOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MatchInclude<ExtArgs> | null
+  where?: Prisma.MatchWhereInput
+  orderBy?: Prisma.MatchOrderByWithRelationInput | Prisma.MatchOrderByWithRelationInput[]
+  cursor?: Prisma.MatchWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MatchScalarFieldEnum | Prisma.MatchScalarFieldEnum[]
 }
 
 /**

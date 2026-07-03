@@ -25,7 +25,6 @@ export class dbUserController {
 		return this.dbUserService.getMyUser(Number(req['user'].id));
 	}
 
-
 	@Post('myUser/avatar')
 	@UseGuards(AuthGuard)
 	@UseInterceptors(FileInterceptor('avatar', {
@@ -43,6 +42,7 @@ export class dbUserController {
 			cb(null, true);
 		}
 	}))
+
 	async uploadAvatar(@UploadedFile() file: any, @Req() req) {
 		if (!file) return { error: 'invalid file' };
 		const userId = Number(req['user'].id);

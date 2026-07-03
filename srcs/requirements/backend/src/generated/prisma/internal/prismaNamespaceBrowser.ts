@@ -53,7 +53,7 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   User: 'User',
   Friendship: 'Friendship',
-  TestConfig: 'TestConfig'
+  Match: 'Match'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -81,7 +81,8 @@ export const UserScalarFieldEnum = {
   password: 'password',
   avatarPath: 'avatarPath',
   gamesPlayed: 'gamesPlayed',
-  gamesWon: 'gamesWon'
+  gamesWon: 'gamesWon',
+  totalScore: 'totalScore'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -97,13 +98,18 @@ export const FriendshipScalarFieldEnum = {
 export type FriendshipScalarFieldEnum = (typeof FriendshipScalarFieldEnum)[keyof typeof FriendshipScalarFieldEnum]
 
 
-export const TestConfigScalarFieldEnum = {
+export const MatchScalarFieldEnum = {
   id: 'id',
-  back: 'back',
-  front: 'front'
+  overAt: 'overAt',
+  gameMode: 'gameMode',
+  player1Id: 'player1Id',
+  player2Id: 'player2Id',
+  player1Score: 'player1Score',
+  player2Score: 'player2Score',
+  winnerId: 'winnerId'
 } as const
 
-export type TestConfigScalarFieldEnum = (typeof TestConfigScalarFieldEnum)[keyof typeof TestConfigScalarFieldEnum]
+export type MatchScalarFieldEnum = (typeof MatchScalarFieldEnum)[keyof typeof MatchScalarFieldEnum]
 
 
 export const SortOrder = {

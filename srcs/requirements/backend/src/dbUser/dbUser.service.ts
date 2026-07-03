@@ -38,6 +38,19 @@ export class dbUserService {
 		return rest;
 	}
 
+	async getLeaderboard(limit = 20) {
+		return this.prisma.user.findMany({
+			orderBy: { matchesWon: { _count: 'desc' } },
+			take: limit,
+			select: {
+				username: true,
+				avatarPath: true,
+				gamesPlayed: true,
+				gamesWon: true
+			}
+		})
+	}
+
 	// create or modify user
 	async create(username: string, email: string, password: string) {
 		const hash = await bcrypt.hash(password, 10);
@@ -56,10 +69,10 @@ export class dbUserService {
 		return update;
 	}
 
-	async playedGame(id: number) {
+	async playedGame(id: number, score: number) {
 		return this.prisma.user.update({
 			where: { id },
-			data: {	gamesPlayed: { increment: 1 } }
+			data: {	gamesPlayed: { increment: 1 }, totalScore: { increment: score } }
 		})
 	}
 
@@ -69,7 +82,6 @@ export class dbUserService {
 			data: {	gamesWon: { increment: 1 } }
 		})
 	}
-
 
 	// friendship <3
 	async getFriends(myId: number) { // get friends for the public

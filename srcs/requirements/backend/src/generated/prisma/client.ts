@@ -50,7 +50,7 @@ export type User = Prisma.UserModel
  */
 export type Friendship = Prisma.FriendshipModel
 /**
- * Model TestConfig
+ * Model Match
  * 
  */
-export type TestConfig = Prisma.TestConfigModel
+export type Match = Prisma.MatchModel

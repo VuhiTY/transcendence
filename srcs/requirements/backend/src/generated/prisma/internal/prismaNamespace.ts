@@ -386,7 +386,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   User: 'User',
   Friendship: 'Friendship',
-  TestConfig: 'TestConfig'
+  Match: 'Match'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -402,7 +402,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "friendship" | "testConfig"
+    modelProps: "user" | "friendship" | "match"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -554,77 +554,77 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    TestConfig: {
-      payload: Prisma.$TestConfigPayload<ExtArgs>
-      fields: Prisma.TestConfigFieldRefs
+    Match: {
+      payload: Prisma.$MatchPayload<ExtArgs>
+      fields: Prisma.MatchFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.TestConfigFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TestConfigPayload> | null
+          args: Prisma.MatchFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.TestConfigFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TestConfigPayload>
+          args: Prisma.MatchFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchPayload>
         }
         findFirst: {
-          args: Prisma.TestConfigFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TestConfigPayload> | null
+          args: Prisma.MatchFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.TestConfigFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TestConfigPayload>
+          args: Prisma.MatchFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchPayload>
         }
         findMany: {
-          args: Prisma.TestConfigFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TestConfigPayload>[]
+          args: Prisma.MatchFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchPayload>[]
         }
         create: {
-          args: Prisma.TestConfigCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TestConfigPayload>
+          args: Prisma.MatchCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchPayload>
         }
         createMany: {
-          args: Prisma.TestConfigCreateManyArgs<ExtArgs>
+          args: Prisma.MatchCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.TestConfigCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TestConfigPayload>[]
+          args: Prisma.MatchCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchPayload>[]
         }
         delete: {
-          args: Prisma.TestConfigDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TestConfigPayload>
+          args: Prisma.MatchDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchPayload>
         }
         update: {
-          args: Prisma.TestConfigUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TestConfigPayload>
+          args: Prisma.MatchUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchPayload>
         }
         deleteMany: {
-          args: Prisma.TestConfigDeleteManyArgs<ExtArgs>
+          args: Prisma.MatchDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.TestConfigUpdateManyArgs<ExtArgs>
+          args: Prisma.MatchUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.TestConfigUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TestConfigPayload>[]
+          args: Prisma.MatchUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchPayload>[]
         }
         upsert: {
-          args: Prisma.TestConfigUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TestConfigPayload>
+          args: Prisma.MatchUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchPayload>
         }
         aggregate: {
-          args: Prisma.TestConfigAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateTestConfig>
+          args: Prisma.MatchAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMatch>
         }
         groupBy: {
-          args: Prisma.TestConfigGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.TestConfigGroupByOutputType>[]
+          args: Prisma.MatchGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MatchGroupByOutputType>[]
         }
         count: {
-          args: Prisma.TestConfigCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.TestConfigCountAggregateOutputType> | number
+          args: Prisma.MatchCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MatchCountAggregateOutputType> | number
         }
       }
     }
@@ -676,7 +676,8 @@ export const UserScalarFieldEnum = {
   password: 'password',
   avatarPath: 'avatarPath',
   gamesPlayed: 'gamesPlayed',
-  gamesWon: 'gamesWon'
+  gamesWon: 'gamesWon',
+  totalScore: 'totalScore'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -692,13 +693,18 @@ export const FriendshipScalarFieldEnum = {
 export type FriendshipScalarFieldEnum = (typeof FriendshipScalarFieldEnum)[keyof typeof FriendshipScalarFieldEnum]
 
 
-export const TestConfigScalarFieldEnum = {
+export const MatchScalarFieldEnum = {
   id: 'id',
-  back: 'back',
-  front: 'front'
+  overAt: 'overAt',
+  gameMode: 'gameMode',
+  player1Id: 'player1Id',
+  player2Id: 'player2Id',
+  player1Score: 'player1Score',
+  player2Score: 'player2Score',
+  winnerId: 'winnerId'
 } as const
 
-export type TestConfigScalarFieldEnum = (typeof TestConfigScalarFieldEnum)[keyof typeof TestConfigScalarFieldEnum]
+export type MatchScalarFieldEnum = (typeof MatchScalarFieldEnum)[keyof typeof MatchScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -898,7 +904,7 @@ export type PrismaClientOptions = ({
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   friendship?: Prisma.FriendshipOmit
-  testConfig?: Prisma.TestConfigOmit
+  match?: Prisma.MatchOmit
 }
 
 /* Types for Logging */
