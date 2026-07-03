@@ -7,6 +7,7 @@ A new version of the frontend for the game and bug fixes, not finished yet but p
 Next Step:
 - Add usernames to the game layout
 - Finish the game refacto
+- Finish fixing the page reloading problem 
 
 30.6.26 21h23
 # Game Rules added
