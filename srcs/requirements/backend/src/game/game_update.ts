@@ -14,13 +14,7 @@ export function update(ball: Ball, leftPaddle: Paddle, rightPaddle: Paddle, game
         leftPaddle.y -= settings.paddleSpeed * deltaTime;
     if (keys.s && leftPaddle.y + settings.paddleSpeed * deltaTime < CANVAS_HEIGHT - PADDLE_HEIGHT + settings.paddleSpeed * deltaTime)
         leftPaddle.y += settings.paddleSpeed * deltaTime;
-	if (gameMode == "local") {
-		if (keys.up && rightPaddle.y - settings.paddleSpeed * deltaTime > -settings.paddleSpeed * deltaTime)
-			rightPaddle.y -= settings.paddleSpeed * deltaTime;
-		if (keys.down && rightPaddle.y + settings.paddleSpeed * deltaTime < CANVAS_HEIGHT - PADDLE_HEIGHT + settings.paddleSpeed * deltaTime)
-			rightPaddle.y += settings.paddleSpeed * deltaTime;
-	}
-	else if (gameMode == "solo_bot") {
+	if (gameMode == "solo_bot") {
 		if (ball.x >= (CANVAS_WIDTH / 2) && ball.vx > 0)
 		{
 			if ((ball.y >= (rightPaddle.y + PADDLE_HEIGHT / 2)) && (rightPaddle.y + settings.paddleSpeed * deltaTime) < (CANVAS_HEIGHT - PADDLE_HEIGHT) + settings.paddleSpeed * deltaTime)
@@ -29,9 +23,11 @@ export function update(ball: Ball, leftPaddle: Paddle, rightPaddle: Paddle, game
 				rightPaddle.y -= settings.paddleSpeed * deltaTime;
 		}
 	}
-
-	else if (gameMode == "online") {
-		// later
+	else {
+		if (keys.up && rightPaddle.y - settings.paddleSpeed * deltaTime > -settings.paddleSpeed * deltaTime)
+			rightPaddle.y -= settings.paddleSpeed * deltaTime;
+		if (keys.down && rightPaddle.y + settings.paddleSpeed * deltaTime < CANVAS_HEIGHT - PADDLE_HEIGHT + settings.paddleSpeed * deltaTime)
+			rightPaddle.y += settings.paddleSpeed * deltaTime;
 	}
 	
 	//Annoying ass collisions test left
