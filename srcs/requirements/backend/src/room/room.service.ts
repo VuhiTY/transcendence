@@ -27,8 +27,8 @@ export class RoomService {
 		});
 	}
 
-	new(userId: string) {
-		const room = new Room(userId);
+	new(userId: string, max: number) {
+		const room = new Room(userId, max);
 		this.rooms.set(room.id, room);
 		return this.rooms.get(room.id);
 	}
@@ -37,7 +37,10 @@ export class RoomService {
 	}
 	join(id: string, guest: string | undefined) : Room | undefined {
 		if (guest === undefined) return undefined;
-		this.rooms.get(id)?.addPlayers([ guest ]);
+		const room = this.rooms.get(id);
+		if (room === undefined) return undefined;
+		const leftovers = room.addPlayers([ guest ]);
+		if (leftovers.length > 0) return undefined;
 		return this.rooms.get(id);
 	}
 	leave(id: string, guest: string | undefined) : Room | undefined {
@@ -55,8 +58,11 @@ export class RoomService {
 	}
 	findAll() {
 		return [...this.rooms.values()].map(r => ({
-		id: r.id,
-		players: r.getPlayers()
+			id: r.id,
+			gameMode: r.gameMode,
+			status: `${r.getPlayers().length}/${r.getMaxPlayers()}`,
+			players: r.getPlayers(),
+			spectators: r.getSpectators()
 	}));
 	}
 }

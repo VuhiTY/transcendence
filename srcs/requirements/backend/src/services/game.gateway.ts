@@ -5,7 +5,7 @@ import { AuthGuard } from '../auth/auth.guard';
 import { RoomService } from '../room/room.service';
 import { dbUserService } from '../dbUser/dbUser.service';
 import { update } from '../game/game_update';
-import { Ball, Paddle, Score, Keys, GameState } from '../game/game_types';
+import { Ball, Paddle, Score, Keys, GameState, Settings } from '../game/game_types';
 import { CANVAS_WIDTH, CANVAS_HEIGHT, PADDLE_HEIGHT, BALL_SPEED, FRAMERATE, SCORE_TO_WIN } from '../game/game_config';
 
 @WebSocketGateway({ 
@@ -37,20 +37,28 @@ export class GameGateway {
 	createRoom(
 		@ConnectedSocket() socket: any,
 		@MessageBody() data: {
-			userId: string
+			userId: string,
+			mode: string,
+			settings: Settings
 		}
 	) {
 		console.log(data.userId, ' attempts to create room');
 		if (!data.userId) return ;
-		const roomId = this.roomService.new(data.userId)?.id;
-		socket.data.roomId = roomId;
-		socket.join(roomId);
-		this.server.to(socket.data.roomId).emit('message', {
+		const max = (data.mode === 'online') ? 2 : 1;
+		const room = this.roomService.new(data.userId, max);
+		if (room === undefined) return ;
+		room.gameMode = data.mode;
+		room.settings = data.settings;
+		socket.data.roomId = room.id;
+		socket.join(room.id);
+		this.server.to(room.id).emit('message', {
 			type: 'notification',
 			payload: {
-				title: 'test',
-				text: `1/2: ${socket.data.roomId}`,
-				roomId: roomId
+				title: 'roomMsg',
+				text: `1/${room.getMaxPlayers()}: ${room.id}`,
+				roomId: room.id,
+				players: [data.userId],
+				spectators: []
 			}
 		});
 	}
@@ -75,9 +83,11 @@ export class GameGateway {
 		this.server.to(socket.data.roomId).emit('message', {
 			type: 'notification',
 			payload: {
-				title: 'test',
+				title: 'roomMsg',
 				text: `${room.getPlayers().length}/${(max < 0) ? '?' : max}: ${socket.data.roomId}`,
-				roomId: roomId
+				roomId: roomId,
+				players: room.getPlayers(),
+				spectators: room.getSpectators()
 			}
 		});
 	}
@@ -92,22 +102,23 @@ export class GameGateway {
 		if (!socket.data.roomId) return ;
 		const roomId = socket.data.roomId;
 		const room = this.roomService.findOne(roomId);
-		if (room) {
-			this.server.to(socket.data.roomId).emit('message', {
-				type: 'notification',
-				payload: {
-					title: 'test',
-					text: `${room.getPlayers.length - 1}/${room.getMaxPlayers}: ${socket.data.roomId}`,
-					roomId: roomId
-				}
-			});
+		if (room === undefined) return ;
+		if (data.userId !== null) {
+		this.roomService.leave(roomId, data.userId);
+		console.log(data.userId, ' left room ', roomId);
 		}
 		socket.leave(roomId);
 		socket.data.roomId = null;
-		console.log(data.userId, ' left socket room ', socket.data.roomId);
-		if (!data.userId) return ;
-		this.roomService.leave(roomId, data.userId);
-		console.log(data.userId, ' left room ', socket.data.roomId);
+		console.log(data.userId, ' left socket room ', roomId);
+		this.server.to(roomId).emit('message', {
+			type: 'notification',
+			payload: {
+				title: 'roomMsg',
+				text: `${room.getPlayers().length}/${room.getMaxPlayers()}: ${roomId}`,
+				players: room.getPlayers(),
+				spectators: room.getSpectators()
+			}
+		});
 	}
 
     @SubscribeMessage('inputs')
@@ -131,7 +142,7 @@ export class GameGateway {
 			room.keys.w = data.keys.w || data.keys.up;
 			room.keys.s = data.keys.s || data.keys.down;
 		}
-		if (players[1] === data.id) {
+		if (players.length > 1 && players[1] === data.id) {
 			room.keys.up = data.keys.w || data.keys.up;
 			room.keys.down = data.keys.s || data.keys.down;
 		}
@@ -139,11 +150,17 @@ export class GameGateway {
 
 	@SubscribeMessage('pause')
 	handlePause(
+		@MessageBody() data: { 
+			id: string },
 		@ConnectedSocket() socket: any) {
 		if (!socket.data.roomId) return ;
 		const room = this.roomService.findOne(socket.data.roomId);
 		if (room === undefined) return ;
-		room.gameState.paused = !room.gameState.paused;
+		const players = room.getPlayers();
+		console.log("yay", players.length);
+		if (players[0] === data.id || (players.length > 1 && players[1] === data.id)) {
+			room.gameState.paused = !room.gameState.paused;
+		}
 	}
 
 	@SubscribeMessage('endGame')
@@ -177,27 +194,18 @@ export class GameGateway {
 
     @SubscribeMessage('startGame')
     handleStartGame(
-		@ConnectedSocket() socket: any,
-		@MessageBody() data: { mode: string }) {
+		@ConnectedSocket() socket: any) {
 		if (!socket.data.roomId) return ;
-		/*this.server.to(socket.data.roomId).emit('message', {
-			type: 'notification',
-			payload: {
-				title: 'test',
-				text: `You definitely belong to this room: ${socket.data.roomId}`
-			}
-		});*/
 		const room = this.roomService.findOne(socket.data.roomId);
 		if (room === undefined) return ;
         if (room.gameInterval) return; // déjà lancé
 
-		room.gameMode = data.mode;
 		room.ball = { 
 			x: CANVAS_WIDTH / 2, 
 			y: CANVAS_HEIGHT / 2, 
 			vx: Math.random() > 0.5 ? 3 : -3,
 			vy: (Math.random() > 0.5 ? 1 : -1) * (Math.floor(Math.random() * 3) + 1),
-			speed: BALL_SPEED 
+			speed: room.settings.ballSpeed,
 		};
 		room.leftPaddle = { y: CANVAS_HEIGHT / 2 - PADDLE_HEIGHT / 2 };
 		room.rightPaddle = { y: CANVAS_HEIGHT / 2 - PADDLE_HEIGHT / 2 };
@@ -217,7 +225,7 @@ export class GameGateway {
 			room.lastTime = now;
 
 			if (!room.gameState.gameOver && !room.gameState.paused) {
-				update(room.ball, room.leftPaddle, room.rightPaddle, room.gameState, room.score, room.keys, deltaTime, room.gameMode);
+				update(room.ball, room.leftPaddle, room.rightPaddle, room.gameState, room.score, room.keys, deltaTime, room.gameMode, room.settings);
 			}
 			else if (room.gameState.gameOver && !room.gameState.paused) {
 				if (!room.resetPending) {
@@ -228,7 +236,7 @@ export class GameGateway {
 							y: CANVAS_HEIGHT / 2,
 							vx: Math.random() > 0.5 ? 3 : -3,
 							vy: (Math.random() > 0.5 ? 1 : -1) * (Math.floor(Math.random() * 3) + 1),
-							speed: BALL_SPEED
+							speed: room.settings.ballSpeed 
 						};
 						room.leftPaddle = { y: CANVAS_HEIGHT / 2 - PADDLE_HEIGHT / 2 };
 						room.rightPaddle = { y: CANVAS_HEIGHT / 2 - PADDLE_HEIGHT / 2 };
@@ -239,20 +247,20 @@ export class GameGateway {
 			}
 
 			// vérification après update, pas dans un else
-			if ((room.score.leftPlayer >= SCORE_TO_WIN || room.score.rightPlayer >= SCORE_TO_WIN) || (room.endGame && room.gameMode != "online")) {
+			if ((!room.settings.endlessMode && (room.score.leftPlayer >= room.settings.scoreToWin || room.score.rightPlayer >= room.settings.scoreToWin)) || (room.endGame && room.gameMode != "online")) {
 				if (room.gameEnded) return;
 				room.gameEnded = true;
 				clearInterval(room.gameInterval);
 				room.gameInterval = null;
-				this.server.to(roomId).emit('gameOver', { score: room.score });
+				this.server.to(room.id).emit('gameOver', { score: room.score });
 				const players = room.getPlayers();
-				const isNaturalWin = room.score.leftPlayer >= SCORE_TO_WIN || room.score.rightPlayer >= SCORE_TO_WIN;
+				const isNaturalWin = room.score.leftPlayer >= room.settings.scoreToWin || room.score.rightPlayer >= room.settings.scoreToWin;
 				players.forEach(id => {
 					const uid = parseInt(id, 10);
 					if (!isNaN(uid)) this.dbUser.playedGame(uid).catch(() => {});
 				});
 				if (isNaturalWin) {
-					const winnerIdx = room.score.leftPlayer >= SCORE_TO_WIN ? 0 : 1;
+					const winnerIdx = room.score.leftPlayer >= room.settings.scoreToWin ? 0 : 1;
 					const winnerId = players[winnerIdx] ?? players[0];
 					if (winnerId) {
 						const uid = parseInt(winnerId, 10);
@@ -261,13 +269,14 @@ export class GameGateway {
 				}
 				return;
 			}
-
-			this.server.to(roomId).emit('gameState', {
+			
+			this.server.to(room.id).emit('gameState', {
 				ball: room.ball,
 				leftPaddle: room.leftPaddle,
 				rightPaddle: room.rightPaddle,
 				score: room.score,
-				gameState: room.gameState
+				gameState: room.gameState,
+				gameMode: room.gameMode
 			});
 		}, 1000 / FRAMERATE);
     }
