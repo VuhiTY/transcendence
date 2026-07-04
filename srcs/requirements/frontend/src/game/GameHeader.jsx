@@ -1,15 +1,31 @@
 import '../styles/GamePage.css'
-import { useRef, useState } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import freddyGif from '../assets/blue-freddy-3601182423.gif'
 import freddyGoat from '../assets/freddy.png'
 import GameHeaderSoloTraining from "./GameHeader_GameModes/GameHeaderSoloTraining"
 import GameHeaderSoloBot from "./GameHeader_GameModes/GameHeaderSoloBot"
 import GameHeaderLocal from "./GameHeader_GameModes/GameHeaderLocal"
+import { useRoom } from '../room/useRoom'
+import getAny from '../backend_communication/Get'
 
-function GameHeader({ score, gameMode }) {
-	// const { rooms, roomId, roomMsg, onRefresh, onCreate, onJoin, onLeave } = useRoom();
+function GameHeader({ score, gameMode, players }) {
+	// const { players, spectators } = useRoom();
 	const p1 = useRef({ name: "SALAMI" }); // to update later so its the actual players names/scores
 	const p2 = useRef({ name: "AAAAA" }); // to update later so its the actual players names/scores
+	const [username1, setUsername1] = useState("...");
+	const [username2, setUsername2] = useState("...");
+
+	useEffect(() => {
+		if (players[0]) {
+			getAny(`/user/${players[0]}`).then(user => setUsername1(user.username));
+		}
+	}, [players[0]]);
+
+	useEffect(() => {
+		if (players[1]) {
+			getAny(`/user/${players[1]}`).then(user => setUsername2(user.username));
+		}
+	}, [players[1]]);
 
 	return (
 		<div className="game-header">
@@ -18,7 +34,7 @@ function GameHeader({ score, gameMode }) {
 					<img src={freddyGoat} alt="player 1 " />
 				</div>
 				{/* <span className='p-name p1-name'>{p1.current.name}</span> */}
-				<span className='p-name p1-name'>{p1.current.name}</span>
+				<span className='p-name p1-name'>{username1}</span>
 			</div>
 			<div className="game-header-score">
 				{/* <span>{p1.current.score}</span>
@@ -43,7 +59,8 @@ function GameHeader({ score, gameMode }) {
 							<GameHeaderLocal />
 						) : (
 							<div className="game-header-p2">
-								<span className='p-name p2-name'>{p2.current.name}</span>
+								{/* <span className='p-name p2-name'>{p2.current.name}</span> */}
+								<span className='p-name p2-name'>{username2}</span>
 								<div className="avatar avatar-p2">
 									<img src={freddyGif} alt="player 2 " />
 								</div>

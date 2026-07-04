@@ -7,12 +7,12 @@ import GameChat from './GameChat'
 import GameHeader from './GameHeader'
 import GameDisplay from './GameDisplay'
 
-function GamePage({ gameMode }) {
+function GamePage({ gameMode, players, spectators }) {
 	const [score, setScore] = useState({ leftPlayer: 0, rightPlayer: 0 });
 
 	return (
 		<div className="game-page">
-			<GameHeader score={score} gameMode={gameMode} />
+			<GameHeader score={score} gameMode={gameMode} players={players} />
 			<div className="game-canvas-wrapper">
 				<GameDisplay onScoreUpdate={setScore} gameModeRO={gameMode} />
 				{/* <Game gameMode={gameMode} onScoreUpdate={setScore} settings={settings} onLeave={onLeave} /> */}

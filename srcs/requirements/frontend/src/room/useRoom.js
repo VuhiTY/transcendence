@@ -9,8 +9,22 @@ export function useRoom() {
     const { user } = useAuth();
 	/*const currentRoom = rooms.find(r => r.id === roomId) || null;
     const playerIds = currentRoom?.players ?? [];*/
-	const [players, setPlayers] = useState(sessionStorage.getItem('players') || []);
-	const [spectators, setSpectators] = useState(sessionStorage.getItem('spectators') || []);
+	const [players, setPlayers] = useState(() => {
+		try {
+			const raw = sessionStorage.getItem('players');
+			return raw ? JSON.parse(raw) : [];
+		} catch {
+			return [];
+		}
+	});
+	const [spectators, setSpectators] = useState(() => {
+		try {
+			const raw = sessionStorage.getItem('spectators');
+			return raw ? JSON.parse(raw) : [];
+		} catch {
+			return [];
+		}
+	});
 
     // écoute des événements socket liés aux rooms
     useEffect(() => {
@@ -91,5 +105,5 @@ export function useRoom() {
 		setRoomMsg('No active room');
     };
 
-    return { rooms, roomId, roomMsg, onRefresh, onCreate, onJoin, onLeave };
+    return { rooms, roomId, roomMsg, onRefresh, onCreate, onJoin, onLeave, players, spectators };
 }

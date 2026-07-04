@@ -1,5 +1,14 @@
 ### Commit extension for more description after each commit
 
+04.7.26 17h59
+# Usernames added to the "online" game !!!!
+Includes:
+Usernames are added and functional !! (no more room explosion)
+Next Step:
+- Do the same thing for the bleachers
+- Finish the game refacto
+- Finish fixing the page reloading problem
+
 03.7.26 16h28
 # Refactored the Game functionning
 Includes:

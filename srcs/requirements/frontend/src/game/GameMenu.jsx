@@ -14,7 +14,7 @@ import GameControls from './GameControls.jsx'
 function GameMenu() {
 	const { user } = useAuth();
 	const [roomStatus, setRoomStatus] = useState(sessionStorage.getItem('roomStatus') || null);
-	const { rooms, roomId, roomMsg, onRefresh, onCreate, onJoin, onLeave } = useRoom();
+	const { rooms, roomId, roomMsg, onRefresh, onCreate, onJoin, onLeave, players, spectators } = useRoom();
 	const [gameMode, setGameMode] = useState(null);
 	const [settings, setSettings] = useState({
 		scoreToWin: 10,
@@ -104,7 +104,7 @@ function GameMenu() {
 				</div> : (<div>
 					<button onClick={() => onLeave()}>Leave</button>
 					<button onClick={() => startGame()}>Start Game</button>
-					<GamePage gameMode={gameMode}/>
+					<GamePage gameMode={gameMode} players={players}/>
 				</div> )} </div>
 			</div>
 		) : (
