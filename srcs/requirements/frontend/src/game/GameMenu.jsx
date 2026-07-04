@@ -78,10 +78,10 @@ function GameMenu() {
 
 	return (
 		<div> {/* gotta add smt to check if the user is logged!!! */}
+		<Link to="/">← Back to menu</Link>
 		{user ? (
 			<div>
 				<GameControls />
-				<Link to="/">← Back to menu</Link>
 				<h3>-{roomStatus}-</h3>
 				<p>I am in '{roomId}'</p>
 				<p>{roomMsg}</p>
