@@ -7,6 +7,10 @@ export function useRoom() {
     const [roomId, setRoomId] = useState(sessionStorage.getItem('roomId') || null);
 	const [roomMsg, setRoomMsg] = useState(null);
     const { user } = useAuth();
+	/*const currentRoom = rooms.find(r => r.id === roomId) || null;
+    const playerIds = currentRoom?.players ?? [];*/
+	const [players, setPlayers] = useState(sessionStorage.getItem('players') || []);
+	const [spectators, setSpectators] = useState(sessionStorage.getItem('spectators') || []);
 
     // écoute des événements socket liés aux rooms
     useEffect(() => {
@@ -28,7 +32,17 @@ export function useRoom() {
 						setRoomId(msg.payload.roomId);
 						sessionStorage.setItem('roomId', msg.payload.roomId);
 					}
+					if (msg.payload.players) {
+						setPlayers(msg.payload.players);
+						sessionStorage.setItem('players', msg.payload.players);
+					}
+					if (msg.payload.spectators) {
+						setSpectators(msg.payload.spectators);
+						sessionStorage.setItem('spectators', msg.payload.spectators);
+					}
 					console.log('room notification:', msg.payload.text);
+					console.log('players: ', msg.payload.players);
+					console.log('spectators: ', msg.payload.spectators);
 					setRoomMsg(msg.payload.text);
 				}
             }
@@ -70,6 +84,10 @@ export function useRoom() {
         socket.emit('leaveRoom', { userId: user.id });
         setRoomId(null); // on remet roomId à null
 		sessionStorage.removeItem('roomId');
+        setPlayers([]);
+		sessionStorage.removeItem('players');
+        setSpectators([]);
+		sessionStorage.removeItem('spectators');
 		setRoomMsg('No active room');
     };
 

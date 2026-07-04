@@ -52,7 +52,9 @@ export class GameGateway {
 			payload: {
 				title: 'roomMsg',
 				text: `1/${room.getMaxPlayers()}: ${room.id}`,
-				roomId: room.id
+				roomId: room.id,
+				players: [data.userId],
+				spectators: []
 			}
 		});
 	}
@@ -79,7 +81,9 @@ export class GameGateway {
 			payload: {
 				title: 'roomMsg',
 				text: `${room.getPlayers().length}/${(max < 0) ? '?' : max}: ${socket.data.roomId}`,
-				roomId: roomId
+				roomId: roomId,
+				players: room.getPlayers(),
+				spectators: room.getSpectators()
 			}
 		});
 	}
@@ -94,21 +98,23 @@ export class GameGateway {
 		if (!socket.data.roomId) return ;
 		const roomId = socket.data.roomId;
 		const room = this.roomService.findOne(roomId);
-		if (room !== undefined) {
-			this.server.to(roomId).emit('message', {
-				type: 'notification',
-				payload: {
-					title: 'roomMsg',
-					text: `${room.getPlayers().length - 1}/${room.getMaxPlayers()}: ${roomId}`,
-				}
-			});
+		if (room === undefined) return ;
+		if (data.userId !== null) {
+		this.roomService.leave(roomId, data.userId);
+		console.log(data.userId, ' left room ', roomId);
 		}
 		socket.leave(roomId);
 		socket.data.roomId = null;
 		console.log(data.userId, ' left socket room ', roomId);
-		if (!data.userId) return ;
-		this.roomService.leave(roomId, data.userId);
-		console.log(data.userId, ' left room ', roomId);
+		this.server.to(roomId).emit('message', {
+			type: 'notification',
+			payload: {
+				title: 'roomMsg',
+				text: `${room.getPlayers().length}/${room.getMaxPlayers()}: ${roomId}`,
+				players: room.getPlayers(),
+				spectators: room.getSpectators()
+			}
+		});
 	}
 
     @SubscribeMessage('inputs')
