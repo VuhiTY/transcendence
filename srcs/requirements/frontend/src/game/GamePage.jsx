@@ -17,7 +17,7 @@ function GamePage({ gameMode, players, spectators, roomId }) {
 				<GameDisplay onScoreUpdate={setScore} gameModeRO={gameMode} />
 				{/* <Game gameMode={gameMode} onScoreUpdate={setScore} settings={settings} onLeave={onLeave} /> */}
 			</div>
-			<GameBleachers />
+			<GameBleachers spectators={spectators} />
 			<GameChat roomId={roomId} />
 		</div>
 	);
