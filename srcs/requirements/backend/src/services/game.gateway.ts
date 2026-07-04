@@ -130,14 +130,16 @@ export class GameGateway {
 		if (!socket.data.roomId) return ;
 		const room = this.roomService.findOne(socket.data.roomId);
 		if (room === undefined) return ;
-		/*if (room.gameMode === 'local') {
+		const players = room.getPlayers();
+		if (room.gameMode === 'local') {
 			console.log('local settings detected');
 			// local means both ws and ud come from the same user and control the right player
-			room.keys = data.keys;
+			if (players[0] === data.id) {
+				room.keys = data.keys;
+			}
 			return ;
-		}*/
+		}
 		console.log('non local settings detected');
-		const players = room.getPlayers();
 		if (players[0] === data.id) {
 			room.keys.w = data.keys.w || data.keys.up;
 			room.keys.s = data.keys.s || data.keys.down;

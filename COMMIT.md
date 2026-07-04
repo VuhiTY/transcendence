@@ -1,5 +1,14 @@
 ### Commit extension for more description after each commit
 
+04.7.26 19h24
+# Bleachers are now dynamically updated and local mode works
+Includes: 
+The thing that the title says lmao and when you hover over the avatars in the bleachers, the username displays
+Next Step:
+- Finish the game refacto
+- Finish fixing the page reloading problem
+- Add html/css for the Title screen and Profile screen
+
 04.7.26 17h59
 # Usernames added to the "online" game !!!!
 Includes:

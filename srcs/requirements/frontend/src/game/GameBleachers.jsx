@@ -4,26 +4,27 @@ import freddyGoat from '../assets/freddy.png'
 import getAny from '../backend_communication/Get'
 import '../styles/GamePage.css'
 
-function GameBleachers({ spectators }) {
-	const spectamount = spectators.length;
+function GameBleachers({ spectators = [] }) {
+	const safeSpectators = Array.isArray(spectators) ? spectators : [];
+	const spectamount = safeSpectators.length;
 	const MAX_VISIBLE = 6;
 	const [usernames, setUsernames] = useState({});
 
 	// title={usernames[id] ?? '...'}
 
 	useEffect(() => {
-        spectators.forEach(id => {
+        safeSpectators.forEach(id => {
             if (id && !(id in usernames)) {
                 getAny(`/user/${id}`).then(user => {
                     setUsernames(prev => ({ ...prev, [id]: user.username }));
                 });
             }
         });
-    }, [spectators]);
+    }, [safeSpectators]);
 
 	return (
 		<div className="game-bleachers">
-			{spectators.slice(0, MAX_VISIBLE).map((id, i) => (
+			{safeSpectators.slice(0, MAX_VISIBLE).map((id, i) => (
 				<div key={id} className="seat" title={usernames[id] ?? '...'}>
 					{i % 2 == 0 ? (
 						<img src={freddyGif} alt={usernames[id] ?? 'spectator'} />
