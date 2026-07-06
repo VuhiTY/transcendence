@@ -94,7 +94,7 @@ function Game({ gameMode, onScoreUpdate, settings, onLeave }) {
 			render(ctx, ball, leftPaddle, rightPaddle, score, gameMode, isPausedRef.current, gameStarted);
 		});
 
-		socket.on('gameOver', (data) => {
+		function hitGameOver() {
 			sessionStorage.removeItem('gameStarted');
 			//sessionStorage.removeItem('gameMode');
 			
@@ -105,6 +105,10 @@ function Game({ gameMode, onScoreUpdate, settings, onLeave }) {
 			score.current = data.score;
 			score.current.leftPlayer = 0; // on garde le score final
 			score.current.rightPlayer = 0; // on garde le score final
+		}
+
+		socket.on('gameOver', (data) => {
+			hitGameOver();
 		});
 
 		return () => {
