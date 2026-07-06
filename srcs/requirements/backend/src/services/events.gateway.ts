@@ -29,12 +29,25 @@ export class EventsGateway implements OnGatewayInit, OnGatewayConnection, OnGate
 		}
 	}
 
-  	handleConnection(client: Socket) {
+  	async handleConnection(client: Socket) {
 		console.log('CLIENT CONNECTED', client.id);
 		const userId = this.getUserId(client);
 		if (userId !== null) {
+			client.join(`user:${userId}`);
+			console.log(`${userId} joined his socket`);
 			this.socketUsers.set(client.id, userId);
-			this.userService.addById(userId);
+			const user = await this.userService.addById(userId);
+			if (user !== null) {
+				console.log('emit online to friends');
+				for (const [friendId] of this.userService.findAll()) {
+					console.log(friendId);
+					this.server.to(`user:${friendId}`).emit("status", {
+						userId: user.id,
+						status: "online",
+					});
+				}
+				console.log('end of emit');
+			}
 
 			this.server.emit('message', {
 				type: 'notification',
@@ -46,11 +59,25 @@ export class EventsGateway implements OnGatewayInit, OnGatewayConnection, OnGate
 		}
 	}
 
-	handleDisconnect(client: any) {
+	handleDisconnect(client: Socket) {
 		console.log('CLIENT DISCONNECTED', client.id);
 		const userId = this.getUserId(client);
 		this.socketUsers.delete(client.id);
 		if (userId !== undefined) {
+			const user = this.userService.findOne(userId);
+			if (user !== undefined) {
+				console.log('emit offline to friends');
+				for (const [friendId] of this.userService.findAll()) {
+					console.log(friendId);
+					this.server.to(`user:${friendId}`).emit("status", {
+						userId: user.id,
+						status: "offline",
+					});
+				}
+				console.log('end of emit');
+			}
+			client.leave(`user:${userId}`);
+			console.log(`${userId} left his socket`);
 			const stillOnline = [...this.socketUsers.values()].some(id => id === userId);
 			if (!stillOnline)
 				this.userService.remove(userId);
