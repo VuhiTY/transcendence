@@ -11,21 +11,6 @@ export type RoomMode = 'local' | 'online' | 'solo_bot' | 'solo_training';
 */
 
 export class Room {
-	/*public ball: Ball = {
-        x: CANVAS_WIDTH / 2,
-        y: CANVAS_HEIGHT / 2,
-        vx: 3,
-        vy: 2,
-        speed: BALL_SPEED,
-    };
-	public leftPaddle: Paddle = { y: CANVAS_HEIGHT / 2 - PADDLE_HEIGHT / 2 };
-    public rightPaddle: Paddle = { y: CANVAS_HEIGHT / 2 - PADDLE_HEIGHT / 2 };
-    public score: Score = { leftPlayer: 0, rightPlayer: 0 };
-    public keys: Keys = { w: false, s: false, up: false, down: false };
-    public gameState: GameState = { gameOver: false };
-    public resetPending: boolean = false;
-    //public player1Id: number | null = null;
-    //public player2Id: number | null = null;*/
 
 	public ball: Ball = { x: CANVAS_WIDTH / 2, y: CANVAS_HEIGHT / 2, vx: 3, vy: 2, speed: BALL_SPEED };
     public leftPaddle: Paddle = { y: CANVAS_HEIGHT / 2 - PADDLE_HEIGHT / 2 };
@@ -71,6 +56,10 @@ export class Room {
 	}
 	rmPlayers(players: string[]) {
 		// slider system for now, later should keep non-leaving user with it's paddle (obv)
+		console.log(
+        'attempting to remove:', players.map(g => `${g}(${typeof g})`),
+        '\ncurrent players:', [...this.getPlayers()].map(p => `${p}(${typeof p})`)
+    	);
 		this.players.rmPlayers(players);
 		this.players.addPlayers(
 			this.spectators.rmPlayers(players)
@@ -78,6 +67,7 @@ export class Room {
 		this.spectators.rmPlayers(
 			this.players.getPlayers()
 		);
+		console.log('players after removal:', [...this.getPlayers()].map(p => `${p}(${typeof p})`));
 	}
 }
 /*export class Room {

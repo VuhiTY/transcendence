@@ -109,13 +109,13 @@ export class EventsGateway implements OnGatewayInit, OnGatewayConnection, OnGate
 							title: `User disconnected: ${client.id}`,
 							text: `${client.id}`
 					}});
-				}, 1000 * 60);
+				}, 1000 * 5);
 				this.disconnectTimers.set(userId!, timer);
 			}
 		}
 	}
 
-	@SubscribeMessage("subscribeToPresence")
+	/*@SubscribeMessage("subscribeToPresence")
 	handleSubscribe(@ConnectedSocket() client: Socket) {
 		const userId = this.getUserId(client);
 
@@ -127,7 +127,7 @@ export class EventsGateway implements OnGatewayInit, OnGatewayConnection, OnGate
 
 		// add this somewhere in the code to fix the page reloading problem yay
 		// if (user.roomId !=== null ) { client.join(user.roomId); client.data.roomId = user.roomId; }
-	}
+	}*/
 
 	afterInit() {
 		// Broadcast a message every 2 seconds

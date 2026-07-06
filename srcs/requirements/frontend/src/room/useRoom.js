@@ -63,7 +63,10 @@ export function useRoom() {
         });
 
         // demander la liste des rooms au démarrage
-        socket.emit('getRoom');
+        socket.emit('getRoom', {
+			userId: user?.id
+		}
+		);
 
         return () => {
             socket.off('list');
@@ -73,7 +76,10 @@ export function useRoom() {
 
     const onRefresh = () => {
         console.log('emitting getRoom');
-        socket.emit('getRoom');
+        socket.emit('getRoom', {
+			userId: user?.id
+		}
+		);
     };
 
     const onCreate = (gameMode, settings) => {

@@ -1,31 +1,12 @@
 // Pour GameGateway
 import { Injectable } from '@nestjs/common';
-/*import { Server } from 'socket.io';*/
-// creation / gestion  joueurs
-// RoomService gere joueurs avec GroupService
-//import { GroupService } from '../group/group.service';
-//import { User } from '../user/user.model';
-import { eventBus } from "../app.events";
-import { Room } from './room.model';/*
-// GameService : garde res partie en DB a la fin
-import { GameService } from '../game/game.service';
-import { Keys } from '../game/game_types';
-import { update } from '../game/game_update';
-import { FRAMERATE, SCORE_TO_WIN } from '../game/game_config';*/
+import { Room } from './room.model';
 
 // Dit a NestJS que ce service peut être injecte dans d'autres classes.
 @Injectable()
 export class RoomService {
 	private rooms = new Map<string, Room>();
-	/*constructor(public groupService: GroupService) {
-	}*/
-	constructor() {
-		eventBus.on("userDeleted", (userId: string) => {
-			for (const [roomId] of this.rooms) {
-				this.leave(roomId, userId);
-			}
-		});
-	}
+	constructor() {}
 
 	new(userId: string, max: number) {
 		const room = new Room(userId, max);
@@ -44,11 +25,19 @@ export class RoomService {
 		return this.rooms.get(id);
 	}
 	leave(id: string, guest: string | undefined) : Room | undefined {
-		if (guest === undefined) return undefined;
-		this.rooms.get(id)?.rmPlayers([ guest ]);
+		console.log(guest, "tried to leave:", id);
+		if (guest === undefined || this.rooms.get(id) === undefined) return undefined;
+		this.rooms.get(id)!.rmPlayers([ guest ]);
+		console.log(guest, "left", id, "'", this.rooms.get(id), "'");
 		return this.rooms.get(id);
 	}
-	findOne(roomId: string) {
+	leaveAll(userId: string) {
+		for (const [roomId] of this.rooms) {
+			this.leave(roomId, userId);
+		}
+	}
+	findOne(roomId: string | null) {
+		if (roomId === null) return ;
 		return this.rooms.get(roomId);
 	}
 	findAny() {

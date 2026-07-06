@@ -30,8 +30,13 @@ export class UserService {
   }
 
   remove(id: any): boolean {
+	const idStr = String(id);
+	const roomId = this.users.get(Number(id))?.roomId;
     const del = this.users.delete(Number(id));
-    del ? eventBus.emit("user deleted", id) : eventBus.emit("user not fount", id);
+    eventBus.emit("user deleted", {
+		userId: idStr,
+		roomId: roomId
+  	});
     return del; // false if id didn't exist
   }
 

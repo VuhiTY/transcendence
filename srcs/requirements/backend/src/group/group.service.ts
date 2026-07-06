@@ -6,11 +6,11 @@ import { eventBus } from "../app.events";
 export class GroupService {
 	private groups = new Map<string, Group>();
 	constructor() {
-		eventBus.on("userDeleted", (userId: string) => {
+		/*eventBus.on("user deleted", (userId: string) => {
 			for (const [groupId] of this.groups) {
 				this.leave(groupId, userId);
 			}
-		});
+		});*/
 	}
 
 	new(host: string | undefined, max: number | null) : Group | undefined {
