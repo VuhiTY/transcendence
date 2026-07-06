@@ -1,5 +1,18 @@
 ### Commit extension for more description after each commit
 
+06.7.26 20h36
+# Added a lot of smol thingies
+Includes:
+Fixed the scroll problem on the game page, a button to clap clap !! and the players can keep moving after scoring,
+and
+
+Egg ?
+
+Next Step:
+- Merge
+- use CSS Framework in the game page
+- All of the things left to do ig
+
 04.7.26 19h24
 # Bleachers are now dynamically updated and local mode works
 Includes: 

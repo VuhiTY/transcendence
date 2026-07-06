@@ -2,6 +2,7 @@ import { useRef, useEffect, useState } from 'react'
 import { FRAMERATE } from './game_config';
 import { socket } from '../backend_communication/socket'
 import { useAuth } from '../AuthContext.jsx';
+import { easter_egg } from './game_easteregg.js';
 
 function GameControls() {
 
@@ -10,10 +11,16 @@ function GameControls() {
 
 	useEffect(() => {
 		const handleKeyDown = (e) => {
+			if (e.key === "ArrowUp" || e.key === "ArrowDown" || e.key === " ") {
+				e.preventDefault();
+			}
 			if (e.key === "w" || e.key === "W") keysBE.current.w = true;
 			if (e.key === "s" || e.key === "S") keysBE.current.s = true;
 			if (e.key === "ArrowUp") keysBE.current.up = true;
 			if (e.key === "ArrowDown") keysBE.current.down = true;
+			if (e.key === " " && e.shiftKey) {socket.emit('SFX', { sound: 'SFX_LongClap' });}
+			else if (e.key === " ") socket.emit('SFX', { sound: 'SFX_Clap' });
+			easter_egg(e);
 		};
 		const handleKeyUp = (e) => {
 			if (e.key === "w" || e.key === "W") keysBE.current.w = false;

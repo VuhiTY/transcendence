@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import '../styles/pages.css'
+import "../styles/Dog.css"
 
 function NotFound()
 {
@@ -9,6 +10,7 @@ function NotFound()
 	return (
 		<div className="page">
 			<h1>{t('errors.not_found_title')}</h1>
+			<img class="dog" src="/dog-sleep.gif" alt="arf arf" title='How Annoying !' />
 			<p>{t('errors.not_found_message')}</p>
 			<Link to="/">{t('errors.back_home')}</Link>
 		</div>

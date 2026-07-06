@@ -28,8 +28,16 @@ function GameDisplay({ onScoreUpdate, gameModeRO }) {
 			console.log('connecté au backend', socket.id);
 		});
 
+		socket.on('SFX', (data) => {
+				const audio = new Audio(`/Audio/${data.sound}.mp3`);
+				console.log("playing audio : /Audio/", data.sound, ".mp3");
+				audio.volume = 0.1;	
+				audio.play();
+			});
+
 		return () => {
 			socket.off('connect');
+			socket.off('SFX');
 		};
 	}, []);
 
@@ -63,7 +71,10 @@ function GameDisplay({ onScoreUpdate, gameModeRO }) {
 	return (
 		<div>
 			<canvas ref={canvasRef} width={CANVAS_WIDTH} height={CANVAS_HEIGHT} />
-			<button onClick={() => socket.emit('pause', { id: user.id })}>{paused === true ? "Resume" : "Pause"}</button>
+			<div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+			<button className='btn-game btn-neutral' onClick={() => socket.emit('pause', { id: user.id })}>{paused === true ? "Resume" : "Pause"}</button>
+			<h3>Press "Space" to clap !</h3>
+			</div>
 		</div>
 	);
 }

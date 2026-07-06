@@ -150,6 +150,15 @@ export class GameGateway {
 		}
     }
 
+	@SubscribeMessage('SFX')
+	handleSoundEffect(
+		@ConnectedSocket() socket: any,
+		@MessageBody() data: { sound: string }
+	) {
+		if (!socket.data.roomId) return;
+		this.server.to(socket.data.roomId).emit('SFX', { sound: data.sound });
+	}
+
 	@SubscribeMessage('pause')
 	handlePause(
 		@MessageBody() data: { 
@@ -226,10 +235,10 @@ export class GameGateway {
 			const deltaTime = (now - room.lastTime) / 1000;
 			room.lastTime = now;
 
-			if (!room.gameState.gameOver && !room.gameState.paused) {
+			if (!room.gameState.paused) {
 				update(room.ball, room.leftPaddle, room.rightPaddle, room.gameState, room.score, room.keys, deltaTime, room.gameMode, room.settings);
 			}
-			else if (room.gameState.gameOver && !room.gameState.paused) {
+			if (room.gameState.gameOver && !room.gameState.paused) {
 				if (!room.resetPending) {
 					room.resetPending = true;
 					setTimeout(() => {
@@ -240,8 +249,8 @@ export class GameGateway {
 							vy: (Math.random() > 0.5 ? 1 : -1) * (Math.floor(Math.random() * 3) + 1),
 							speed: room.settings.ballSpeed 
 						};
-						room.leftPaddle = { y: CANVAS_HEIGHT / 2 - PADDLE_HEIGHT / 2 };
-						room.rightPaddle = { y: CANVAS_HEIGHT / 2 - PADDLE_HEIGHT / 2 };
+						// room.leftPaddle = { y: CANVAS_HEIGHT / 2 - PADDLE_HEIGHT / 2 };
+						// room.rightPaddle = { y: CANVAS_HEIGHT / 2 - PADDLE_HEIGHT / 2 };
 						room.gameState.gameOver = false;
 						room.resetPending = false;
 					}, 2000);

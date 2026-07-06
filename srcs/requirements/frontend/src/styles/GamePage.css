@@ -1,4 +1,5 @@
 .game-page {
+	box-sizing: border-box;
     margin: 0 auto;
 	display: flex;
 	flex-direction: column;
