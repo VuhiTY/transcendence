@@ -4,7 +4,7 @@
 # Added a lot of smol thingies
 Includes:
 Fixed the scroll problem on the game page, a button to clap clap !! and the players can keep moving after scoring,
-and
+and an
 
 Egg ?
 
