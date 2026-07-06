@@ -3,6 +3,7 @@ import { Server } from 'socket.io';
 import { Req, UseGuards } from '@nestjs/common';
 import { AuthGuard } from '../auth/auth.guard';
 import { RoomService } from '../room/room.service';
+import { UserService } from '../user/user.service';
 import { dbUserService } from '../dbUser/dbUser.service';
 import { update } from '../game/game_update';
 import { Ball, Paddle, Score, Keys, GameState, Settings } from '../game/game_types';
@@ -18,7 +19,8 @@ export class GameGateway {
 
     constructor(
         public roomService: RoomService,
-        public dbUser: dbUserService,
+		public userService: UserService,
+        public dbUser: dbUserService
     ) {
         console.log('GameGateway created');
     }
@@ -44,12 +46,15 @@ export class GameGateway {
 	) {
 		console.log(data.userId, ' attempts to create room');
 		if (!data.userId) return ;
+		const user = this.userService.findOne(data.userId);
+		if (user === undefined) return ;
 		const max = (data.mode === 'online') ? 2 : 1;
 		const room = this.roomService.new(data.userId, max);
 		if (room === undefined) return ;
 		room.gameMode = data.mode;
 		room.settings = data.settings;
 		socket.data.roomId = room.id;
+		user.roomId = room.id;
 		socket.join(room.id);
 		this.server.to(room.id).emit('message', {
 			type: 'notification',
@@ -74,11 +79,14 @@ export class GameGateway {
 		const roomId = data.roomId;
 		//if (!roomId) roomId = this.roomService.findAny();
 		console.log(data.userId, ' attempts to join ', roomId);
+		const user = this.userService.findOne(data.userId);
+		if (user === undefined) return ;
 		if (!roomId) return ;
 		const room = this.roomService.join(roomId, data.userId);
 		if (room === undefined) return ;
 		const max = room.getMaxPlayers();
 		socket.data.roomId = roomId;
+		user.roomId = room.id;
 		socket.join(roomId);
 		this.server.to(socket.data.roomId).emit('message', {
 			type: 'notification',
@@ -104,8 +112,11 @@ export class GameGateway {
 		const room = this.roomService.findOne(roomId);
 		if (room === undefined) return ;
 		if (data.userId !== null) {
-		this.roomService.leave(roomId, data.userId);
-		console.log(data.userId, ' left room ', roomId);
+			const user = this.userService.findOne(data.userId);
+			if (user === undefined) return ;
+			this.roomService.leave(roomId, data.userId);
+			user.roomId = null;
+			console.log(data.userId, ' left room ', roomId);
 		}
 		socket.leave(roomId);
 		socket.data.roomId = null;
@@ -130,13 +141,11 @@ export class GameGateway {
 		if (!socket.data.roomId) return ;
 		const room = this.roomService.findOne(socket.data.roomId);
 		if (room === undefined) return ;
-		/*if (room.gameMode === 'local') {
-			console.log('local settings detected');
+		if (room.gameMode === 'local') {
 			// local means both ws and ud come from the same user and control the right player
 			room.keys = data.keys;
 			return ;
-		}*/
-		console.log('non local settings detected');
+		}
 		const players = room.getPlayers();
 		if (players[0] === data.id) {
 			room.keys.w = data.keys.w || data.keys.up;

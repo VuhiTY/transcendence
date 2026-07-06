@@ -14,6 +14,7 @@ export class EventsGateway implements OnGatewayInit, OnGatewayConnection, OnGate
 	server!: Server;
 	constructor(private userService: UserService, private jwtService: JwtService) {}
 	private socketUsers = new Map<string, number>();
+	private disconnectTimers = new Map<number, ReturnType<typeof setTimeout>>();
 
 	private getUserId(client: Socket): number | null {
 	const cookieHeader = client.handshake.headers.cookie ?? '';
@@ -36,8 +37,18 @@ export class EventsGateway implements OnGatewayInit, OnGatewayConnection, OnGate
 			client.join(`user:${userId}`);
 			console.log(`${userId} joined his socket`);
 			this.socketUsers.set(client.id, userId);
+			const timer = this.disconnectTimers.get(userId);
+			if (timer) {
+				clearTimeout(timer);
+				this.disconnectTimers.delete(userId);
+			}
 			const user = await this.userService.addById(userId);
 			if (user !== null) {
+				console.log(user.id, " was in ", user.roomId);
+				if (user.roomId !== null) {
+					client.join(user.roomId);
+					client.data.roomId = user.roomId;
+				}
 				console.log('emit online to friends');
 				for (const [friendId] of this.userService.findAll()) {
 					console.log(friendId);
@@ -60,34 +71,48 @@ export class EventsGateway implements OnGatewayInit, OnGatewayConnection, OnGate
 	}
 
 	handleDisconnect(client: Socket) {
+
 		console.log('CLIENT DISCONNECTED', client.id);
 		const userId = this.getUserId(client);
 		this.socketUsers.delete(client.id);
 		if (userId !== undefined) {
-			const user = this.userService.findOne(userId);
-			if (user !== undefined) {
-				console.log('emit offline to friends');
-				for (const [friendId] of this.userService.findAll()) {
-					console.log(friendId);
-					this.server.to(`user:${friendId}`).emit("status", {
-						userId: user.id,
-						status: "offline",
-					});
-				}
-				console.log('end of emit');
-			}
 			client.leave(`user:${userId}`);
 			console.log(`${userId} left his socket`);
-			const stillOnline = [...this.socketUsers.values()].some(id => id === userId);
-			if (!stillOnline)
-				this.userService.remove(userId);
+			const user = this.userService.findOne(userId);
+			if (user !== undefined) {
+				console.log(user.id, " is in ", user.roomId);
+				if (user.roomId !== null) {
+					client.leave(user.roomId);
+					client.data.roomId = null;
+				}
+
+				const timer = setTimeout(() => {
+					console.log("killing user", userId);
+					console.log('emit offline to friends');
+					for (const [friendId] of this.userService.findAll()) {
+						console.log(friendId);
+						this.server.to(`user:${friendId}`).emit("status", {
+							userId: user.id,
+							status: "offline",
+						});
+					}
+					console.log('end of emit');
+					const stillOnline =
+						[...this.socketUsers.values()].some(id => id === userId);
+					if (!stillOnline) {
+						this.userService.remove(userId);
+					}
+					this.disconnectTimers.delete(userId!);
+					this.server.emit('message', {
+						type: 'notification',
+						payload: {
+							title: `User disconnected: ${client.id}`,
+							text: `${client.id}`
+					}});
+				}, 1000 * 60);
+				this.disconnectTimers.set(userId!, timer);
+			}
 		}
-		this.server.emit('message', {
-			type: 'notification',
-			payload: {
-				title: `User disconnected: ${client.id}`,
-				text: `${client.id}`
-		}});
 	}
 
 	@SubscribeMessage("subscribeToPresence")
