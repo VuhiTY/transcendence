@@ -21,9 +21,10 @@ model User {
   email       String   @unique
   password    String
   avatarPath  String?
-  gamesPlayed Int      @default(0)
-  gamesWon    Int      @default(0)
-  totalScore  Int      @default(0)
+  gamesPlayed Int       @default(0)
+  gamesWon    Int       @default(0)
+  totalScore  Int       @default(0)
+  achievements String[] @default([])
   sentFriendships     Friendship[] @relation("friendshipSender")
   receivedFriendships Friendship[] @relation("friendshipReceiver")
   matchesAsPlayer1    Match[]        @relation("matchesAsPlayer1")

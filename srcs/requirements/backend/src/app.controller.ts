@@ -15,13 +15,13 @@ export class AppController {
     return `Hello, ${name} !`;
   }
 
-  @Get('config')
-  getConfig() {
-    return this.appService.getConfig();
-  }
+  // @Get('config')
+  // getConfig() {
+  //   return this.appService.getConfig();
+  // }
 
-  @Post('increment-back')
-  incrementBack() {
-    return this.appService.incrementBack();
-  }
+  // @Post('increment-back')
+  // incrementBack() {
+  //   return this.appService.incrementBack();
+  // }
 }

@@ -27,7 +27,7 @@ export class UserController {
 	}
 	@Get(['/rm/:id', '/remove/:id'])
 	RemoveOne(@Param('id') id: string): string {
-	const found = this.userService.remove(id);
+	const found = this.userService.remove(Number(id));
 	if (!found) throw new NotFoundException(`User ${id} couldn't be removed`);
 	return 'User ' + id + ' was removed';
 	}

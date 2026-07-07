@@ -21,19 +21,27 @@ export class EventsGateway implements OnGatewayInit, OnGatewayConnection, OnGate
 		if (!match) return null;
 		try {
 			const payload = this.jwtService.verify<{ id: string }>(match[1]);
-			return Number(payload.id);
+			const id = Number(payload.id);
+			if (Number.isNaN(id))
+				return null;
+			return id;
 		}
 		catch {
 			return null;
 		}
 	}
 
-  	handleConnection(client: Socket) {
+  	async handleConnection(client: Socket) {
 		console.log('CLIENT CONNECTED', client.id);
 		const userId = this.getUserId(client);
 		if (userId !== null) {
 			this.socketUsers.set(client.id, userId);
-			this.userService.addById(userId);
+			try {
+				await this.userService.addById(userId);
+			} catch (e) {
+				console.error(`addById failed for user ${userId}`, e);
+				return;
+			}
 
 			this.server.emit('message', {
 				type: 'notification',
@@ -49,7 +57,7 @@ export class EventsGateway implements OnGatewayInit, OnGatewayConnection, OnGate
 		console.log('CLIENT DISCONNECTED', client.id);
 		const userId = this.getUserId(client);
 		this.socketUsers.delete(client.id);
-		if (userId !== undefined) {
+		if (userId !== null) {
 			const stillOnline = [...this.socketUsers.values()].some(id => id === userId);
 			if (!stillOnline)
 				this.userService.remove(userId);

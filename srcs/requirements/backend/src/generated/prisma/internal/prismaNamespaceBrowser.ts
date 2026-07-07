@@ -82,7 +82,8 @@ export const UserScalarFieldEnum = {
   avatarPath: 'avatarPath',
   gamesPlayed: 'gamesPlayed',
   gamesWon: 'gamesWon',
-  totalScore: 'totalScore'
+  totalScore: 'totalScore',
+  achievements: 'achievements'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]

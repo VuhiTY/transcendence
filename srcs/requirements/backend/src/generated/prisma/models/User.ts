@@ -77,6 +77,7 @@ export type UserCountAggregateOutputType = {
   gamesPlayed: number
   gamesWon: number
   totalScore: number
+  achievements: number
   _all: number
 }
 
@@ -132,6 +133,7 @@ export type UserCountAggregateInputType = {
   gamesPlayed?: true
   gamesWon?: true
   totalScore?: true
+  achievements?: true
   _all?: true
 }
 
@@ -232,6 +234,7 @@ export type UserGroupByOutputType = {
   gamesPlayed: number
   gamesWon: number
   totalScore: number
+  achievements: string[]
   _count: UserCountAggregateOutputType | null
   _avg: UserAvgAggregateOutputType | null
   _sum: UserSumAggregateOutputType | null
@@ -268,6 +271,7 @@ export type UserWhereInput = {
   gamesPlayed?: Prisma.IntFilter<"User"> | number
   gamesWon?: Prisma.IntFilter<"User"> | number
   totalScore?: Prisma.IntFilter<"User"> | number
+  achievements?: Prisma.StringNullableListFilter<"User">
   sentFriendships?: Prisma.FriendshipListRelationFilter
   receivedFriendships?: Prisma.FriendshipListRelationFilter
   matchesAsPlayer1?: Prisma.MatchListRelationFilter
@@ -286,6 +290,7 @@ export type UserOrderByWithRelationInput = {
   gamesPlayed?: Prisma.SortOrder
   gamesWon?: Prisma.SortOrder
   totalScore?: Prisma.SortOrder
+  achievements?: Prisma.SortOrder
   sentFriendships?: Prisma.FriendshipOrderByRelationAggregateInput
   receivedFriendships?: Prisma.FriendshipOrderByRelationAggregateInput
   matchesAsPlayer1?: Prisma.MatchOrderByRelationAggregateInput
@@ -307,6 +312,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   gamesPlayed?: Prisma.IntFilter<"User"> | number
   gamesWon?: Prisma.IntFilter<"User"> | number
   totalScore?: Prisma.IntFilter<"User"> | number
+  achievements?: Prisma.StringNullableListFilter<"User">
   sentFriendships?: Prisma.FriendshipListRelationFilter
   receivedFriendships?: Prisma.FriendshipListRelationFilter
   matchesAsPlayer1?: Prisma.MatchListRelationFilter
@@ -325,6 +331,7 @@ export type UserOrderByWithAggregationInput = {
   gamesPlayed?: Prisma.SortOrder
   gamesWon?: Prisma.SortOrder
   totalScore?: Prisma.SortOrder
+  achievements?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
   _avg?: Prisma.UserAvgOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
@@ -346,6 +353,7 @@ export type UserScalarWhereWithAggregatesInput = {
   gamesPlayed?: Prisma.IntWithAggregatesFilter<"User"> | number
   gamesWon?: Prisma.IntWithAggregatesFilter<"User"> | number
   totalScore?: Prisma.IntWithAggregatesFilter<"User"> | number
+  achievements?: Prisma.StringNullableListFilter<"User">
 }
 
 export type UserCreateInput = {
@@ -358,6 +366,7 @@ export type UserCreateInput = {
   gamesPlayed?: number
   gamesWon?: number
   totalScore?: number
+  achievements?: Prisma.UserCreateachievementsInput | string[]
   sentFriendships?: Prisma.FriendshipCreateNestedManyWithoutSenderInput
   receivedFriendships?: Prisma.FriendshipCreateNestedManyWithoutReceiverInput
   matchesAsPlayer1?: Prisma.MatchCreateNestedManyWithoutPlayer1Input
@@ -376,6 +385,7 @@ export type UserUncheckedCreateInput = {
   gamesPlayed?: number
   gamesWon?: number
   totalScore?: number
+  achievements?: Prisma.UserCreateachievementsInput | string[]
   sentFriendships?: Prisma.FriendshipUncheckedCreateNestedManyWithoutSenderInput
   receivedFriendships?: Prisma.FriendshipUncheckedCreateNestedManyWithoutReceiverInput
   matchesAsPlayer1?: Prisma.MatchUncheckedCreateNestedManyWithoutPlayer1Input
@@ -393,6 +403,7 @@ export type UserUpdateInput = {
   gamesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
   gamesWon?: Prisma.IntFieldUpdateOperationsInput | number
   totalScore?: Prisma.IntFieldUpdateOperationsInput | number
+  achievements?: Prisma.UserUpdateachievementsInput | string[]
   sentFriendships?: Prisma.FriendshipUpdateManyWithoutSenderNestedInput
   receivedFriendships?: Prisma.FriendshipUpdateManyWithoutReceiverNestedInput
   matchesAsPlayer1?: Prisma.MatchUpdateManyWithoutPlayer1NestedInput
@@ -411,6 +422,7 @@ export type UserUncheckedUpdateInput = {
   gamesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
   gamesWon?: Prisma.IntFieldUpdateOperationsInput | number
   totalScore?: Prisma.IntFieldUpdateOperationsInput | number
+  achievements?: Prisma.UserUpdateachievementsInput | string[]
   sentFriendships?: Prisma.FriendshipUncheckedUpdateManyWithoutSenderNestedInput
   receivedFriendships?: Prisma.FriendshipUncheckedUpdateManyWithoutReceiverNestedInput
   matchesAsPlayer1?: Prisma.MatchUncheckedUpdateManyWithoutPlayer1NestedInput
@@ -429,6 +441,7 @@ export type UserCreateManyInput = {
   gamesPlayed?: number
   gamesWon?: number
   totalScore?: number
+  achievements?: Prisma.UserCreateachievementsInput | string[]
 }
 
 export type UserUpdateManyMutationInput = {
@@ -441,6 +454,7 @@ export type UserUpdateManyMutationInput = {
   gamesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
   gamesWon?: Prisma.IntFieldUpdateOperationsInput | number
   totalScore?: Prisma.IntFieldUpdateOperationsInput | number
+  achievements?: Prisma.UserUpdateachievementsInput | string[]
 }
 
 export type UserUncheckedUpdateManyInput = {
@@ -454,6 +468,15 @@ export type UserUncheckedUpdateManyInput = {
   gamesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
   gamesWon?: Prisma.IntFieldUpdateOperationsInput | number
   totalScore?: Prisma.IntFieldUpdateOperationsInput | number
+  achievements?: Prisma.UserUpdateachievementsInput | string[]
+}
+
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
 }
 
 export type UserCountOrderByAggregateInput = {
@@ -467,6 +490,7 @@ export type UserCountOrderByAggregateInput = {
   gamesPlayed?: Prisma.SortOrder
   gamesWon?: Prisma.SortOrder
   totalScore?: Prisma.SortOrder
+  achievements?: Prisma.SortOrder
 }
 
 export type UserAvgOrderByAggregateInput = {
@@ -514,6 +538,10 @@ export type UserScalarRelationFilter = {
   isNot?: Prisma.UserWhereInput
 }
 
+export type UserCreateachievementsInput = {
+  set: string[]
+}
+
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
@@ -532,6 +560,11 @@ export type IntFieldUpdateOperationsInput = {
   decrement?: number
   multiply?: number
   divide?: number
+}
+
+export type UserUpdateachievementsInput = {
+  set?: string[]
+  push?: string | string[]
 }
 
 export type UserCreateNestedOneWithoutSentFriendshipsInput = {
@@ -614,6 +647,7 @@ export type UserCreateWithoutSentFriendshipsInput = {
   gamesPlayed?: number
   gamesWon?: number
   totalScore?: number
+  achievements?: Prisma.UserCreateachievementsInput | string[]
   receivedFriendships?: Prisma.FriendshipCreateNestedManyWithoutReceiverInput
   matchesAsPlayer1?: Prisma.MatchCreateNestedManyWithoutPlayer1Input
   matchesAsPlayer2?: Prisma.MatchCreateNestedManyWithoutPlayer2Input
@@ -631,6 +665,7 @@ export type UserUncheckedCreateWithoutSentFriendshipsInput = {
   gamesPlayed?: number
   gamesWon?: number
   totalScore?: number
+  achievements?: Prisma.UserCreateachievementsInput | string[]
   receivedFriendships?: Prisma.FriendshipUncheckedCreateNestedManyWithoutReceiverInput
   matchesAsPlayer1?: Prisma.MatchUncheckedCreateNestedManyWithoutPlayer1Input
   matchesAsPlayer2?: Prisma.MatchUncheckedCreateNestedManyWithoutPlayer2Input
@@ -652,6 +687,7 @@ export type UserCreateWithoutReceivedFriendshipsInput = {
   gamesPlayed?: number
   gamesWon?: number
   totalScore?: number
+  achievements?: Prisma.UserCreateachievementsInput | string[]
   sentFriendships?: Prisma.FriendshipCreateNestedManyWithoutSenderInput
   matchesAsPlayer1?: Prisma.MatchCreateNestedManyWithoutPlayer1Input
   matchesAsPlayer2?: Prisma.MatchCreateNestedManyWithoutPlayer2Input
@@ -669,6 +705,7 @@ export type UserUncheckedCreateWithoutReceivedFriendshipsInput = {
   gamesPlayed?: number
   gamesWon?: number
   totalScore?: number
+  achievements?: Prisma.UserCreateachievementsInput | string[]
   sentFriendships?: Prisma.FriendshipUncheckedCreateNestedManyWithoutSenderInput
   matchesAsPlayer1?: Prisma.MatchUncheckedCreateNestedManyWithoutPlayer1Input
   matchesAsPlayer2?: Prisma.MatchUncheckedCreateNestedManyWithoutPlayer2Input
@@ -701,6 +738,7 @@ export type UserUpdateWithoutSentFriendshipsInput = {
   gamesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
   gamesWon?: Prisma.IntFieldUpdateOperationsInput | number
   totalScore?: Prisma.IntFieldUpdateOperationsInput | number
+  achievements?: Prisma.UserUpdateachievementsInput | string[]
   receivedFriendships?: Prisma.FriendshipUpdateManyWithoutReceiverNestedInput
   matchesAsPlayer1?: Prisma.MatchUpdateManyWithoutPlayer1NestedInput
   matchesAsPlayer2?: Prisma.MatchUpdateManyWithoutPlayer2NestedInput
@@ -718,6 +756,7 @@ export type UserUncheckedUpdateWithoutSentFriendshipsInput = {
   gamesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
   gamesWon?: Prisma.IntFieldUpdateOperationsInput | number
   totalScore?: Prisma.IntFieldUpdateOperationsInput | number
+  achievements?: Prisma.UserUpdateachievementsInput | string[]
   receivedFriendships?: Prisma.FriendshipUncheckedUpdateManyWithoutReceiverNestedInput
   matchesAsPlayer1?: Prisma.MatchUncheckedUpdateManyWithoutPlayer1NestedInput
   matchesAsPlayer2?: Prisma.MatchUncheckedUpdateManyWithoutPlayer2NestedInput
@@ -745,6 +784,7 @@ export type UserUpdateWithoutReceivedFriendshipsInput = {
   gamesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
   gamesWon?: Prisma.IntFieldUpdateOperationsInput | number
   totalScore?: Prisma.IntFieldUpdateOperationsInput | number
+  achievements?: Prisma.UserUpdateachievementsInput | string[]
   sentFriendships?: Prisma.FriendshipUpdateManyWithoutSenderNestedInput
   matchesAsPlayer1?: Prisma.MatchUpdateManyWithoutPlayer1NestedInput
   matchesAsPlayer2?: Prisma.MatchUpdateManyWithoutPlayer2NestedInput
@@ -762,6 +802,7 @@ export type UserUncheckedUpdateWithoutReceivedFriendshipsInput = {
   gamesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
   gamesWon?: Prisma.IntFieldUpdateOperationsInput | number
   totalScore?: Prisma.IntFieldUpdateOperationsInput | number
+  achievements?: Prisma.UserUpdateachievementsInput | string[]
   sentFriendships?: Prisma.FriendshipUncheckedUpdateManyWithoutSenderNestedInput
   matchesAsPlayer1?: Prisma.MatchUncheckedUpdateManyWithoutPlayer1NestedInput
   matchesAsPlayer2?: Prisma.MatchUncheckedUpdateManyWithoutPlayer2NestedInput
@@ -778,6 +819,7 @@ export type UserCreateWithoutMatchesAsPlayer1Input = {
   gamesPlayed?: number
   gamesWon?: number
   totalScore?: number
+  achievements?: Prisma.UserCreateachievementsInput | string[]
   sentFriendships?: Prisma.FriendshipCreateNestedManyWithoutSenderInput
   receivedFriendships?: Prisma.FriendshipCreateNestedManyWithoutReceiverInput
   matchesAsPlayer2?: Prisma.MatchCreateNestedManyWithoutPlayer2Input
@@ -795,6 +837,7 @@ export type UserUncheckedCreateWithoutMatchesAsPlayer1Input = {
   gamesPlayed?: number
   gamesWon?: number
   totalScore?: number
+  achievements?: Prisma.UserCreateachievementsInput | string[]
   sentFriendships?: Prisma.FriendshipUncheckedCreateNestedManyWithoutSenderInput
   receivedFriendships?: Prisma.FriendshipUncheckedCreateNestedManyWithoutReceiverInput
   matchesAsPlayer2?: Prisma.MatchUncheckedCreateNestedManyWithoutPlayer2Input
@@ -816,6 +859,7 @@ export type UserCreateWithoutMatchesAsPlayer2Input = {
   gamesPlayed?: number
   gamesWon?: number
   totalScore?: number
+  achievements?: Prisma.UserCreateachievementsInput | string[]
   sentFriendships?: Prisma.FriendshipCreateNestedManyWithoutSenderInput
   receivedFriendships?: Prisma.FriendshipCreateNestedManyWithoutReceiverInput
   matchesAsPlayer1?: Prisma.MatchCreateNestedManyWithoutPlayer1Input
@@ -833,6 +877,7 @@ export type UserUncheckedCreateWithoutMatchesAsPlayer2Input = {
   gamesPlayed?: number
   gamesWon?: number
   totalScore?: number
+  achievements?: Prisma.UserCreateachievementsInput | string[]
   sentFriendships?: Prisma.FriendshipUncheckedCreateNestedManyWithoutSenderInput
   receivedFriendships?: Prisma.FriendshipUncheckedCreateNestedManyWithoutReceiverInput
   matchesAsPlayer1?: Prisma.MatchUncheckedCreateNestedManyWithoutPlayer1Input
@@ -854,6 +899,7 @@ export type UserCreateWithoutMatchesWonInput = {
   gamesPlayed?: number
   gamesWon?: number
   totalScore?: number
+  achievements?: Prisma.UserCreateachievementsInput | string[]
   sentFriendships?: Prisma.FriendshipCreateNestedManyWithoutSenderInput
   receivedFriendships?: Prisma.FriendshipCreateNestedManyWithoutReceiverInput
   matchesAsPlayer1?: Prisma.MatchCreateNestedManyWithoutPlayer1Input
@@ -871,6 +917,7 @@ export type UserUncheckedCreateWithoutMatchesWonInput = {
   gamesPlayed?: number
   gamesWon?: number
   totalScore?: number
+  achievements?: Prisma.UserCreateachievementsInput | string[]
   sentFriendships?: Prisma.FriendshipUncheckedCreateNestedManyWithoutSenderInput
   receivedFriendships?: Prisma.FriendshipUncheckedCreateNestedManyWithoutReceiverInput
   matchesAsPlayer1?: Prisma.MatchUncheckedCreateNestedManyWithoutPlayer1Input
@@ -903,6 +950,7 @@ export type UserUpdateWithoutMatchesAsPlayer1Input = {
   gamesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
   gamesWon?: Prisma.IntFieldUpdateOperationsInput | number
   totalScore?: Prisma.IntFieldUpdateOperationsInput | number
+  achievements?: Prisma.UserUpdateachievementsInput | string[]
   sentFriendships?: Prisma.FriendshipUpdateManyWithoutSenderNestedInput
   receivedFriendships?: Prisma.FriendshipUpdateManyWithoutReceiverNestedInput
   matchesAsPlayer2?: Prisma.MatchUpdateManyWithoutPlayer2NestedInput
@@ -920,6 +968,7 @@ export type UserUncheckedUpdateWithoutMatchesAsPlayer1Input = {
   gamesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
   gamesWon?: Prisma.IntFieldUpdateOperationsInput | number
   totalScore?: Prisma.IntFieldUpdateOperationsInput | number
+  achievements?: Prisma.UserUpdateachievementsInput | string[]
   sentFriendships?: Prisma.FriendshipUncheckedUpdateManyWithoutSenderNestedInput
   receivedFriendships?: Prisma.FriendshipUncheckedUpdateManyWithoutReceiverNestedInput
   matchesAsPlayer2?: Prisma.MatchUncheckedUpdateManyWithoutPlayer2NestedInput
@@ -947,6 +996,7 @@ export type UserUpdateWithoutMatchesAsPlayer2Input = {
   gamesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
   gamesWon?: Prisma.IntFieldUpdateOperationsInput | number
   totalScore?: Prisma.IntFieldUpdateOperationsInput | number
+  achievements?: Prisma.UserUpdateachievementsInput | string[]
   sentFriendships?: Prisma.FriendshipUpdateManyWithoutSenderNestedInput
   receivedFriendships?: Prisma.FriendshipUpdateManyWithoutReceiverNestedInput
   matchesAsPlayer1?: Prisma.MatchUpdateManyWithoutPlayer1NestedInput
@@ -964,6 +1014,7 @@ export type UserUncheckedUpdateWithoutMatchesAsPlayer2Input = {
   gamesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
   gamesWon?: Prisma.IntFieldUpdateOperationsInput | number
   totalScore?: Prisma.IntFieldUpdateOperationsInput | number
+  achievements?: Prisma.UserUpdateachievementsInput | string[]
   sentFriendships?: Prisma.FriendshipUncheckedUpdateManyWithoutSenderNestedInput
   receivedFriendships?: Prisma.FriendshipUncheckedUpdateManyWithoutReceiverNestedInput
   matchesAsPlayer1?: Prisma.MatchUncheckedUpdateManyWithoutPlayer1NestedInput
@@ -991,6 +1042,7 @@ export type UserUpdateWithoutMatchesWonInput = {
   gamesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
   gamesWon?: Prisma.IntFieldUpdateOperationsInput | number
   totalScore?: Prisma.IntFieldUpdateOperationsInput | number
+  achievements?: Prisma.UserUpdateachievementsInput | string[]
   sentFriendships?: Prisma.FriendshipUpdateManyWithoutSenderNestedInput
   receivedFriendships?: Prisma.FriendshipUpdateManyWithoutReceiverNestedInput
   matchesAsPlayer1?: Prisma.MatchUpdateManyWithoutPlayer1NestedInput
@@ -1008,6 +1060,7 @@ export type UserUncheckedUpdateWithoutMatchesWonInput = {
   gamesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
   gamesWon?: Prisma.IntFieldUpdateOperationsInput | number
   totalScore?: Prisma.IntFieldUpdateOperationsInput | number
+  achievements?: Prisma.UserUpdateachievementsInput | string[]
   sentFriendships?: Prisma.FriendshipUncheckedUpdateManyWithoutSenderNestedInput
   receivedFriendships?: Prisma.FriendshipUncheckedUpdateManyWithoutReceiverNestedInput
   matchesAsPlayer1?: Prisma.MatchUncheckedUpdateManyWithoutPlayer1NestedInput
@@ -1092,6 +1145,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   gamesPlayed?: boolean
   gamesWon?: boolean
   totalScore?: boolean
+  achievements?: boolean
   sentFriendships?: boolean | Prisma.User$sentFriendshipsArgs<ExtArgs>
   receivedFriendships?: boolean | Prisma.User$receivedFriendshipsArgs<ExtArgs>
   matchesAsPlayer1?: boolean | Prisma.User$matchesAsPlayer1Args<ExtArgs>
@@ -1111,6 +1165,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   gamesPlayed?: boolean
   gamesWon?: boolean
   totalScore?: boolean
+  achievements?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1124,6 +1179,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   gamesPlayed?: boolean
   gamesWon?: boolean
   totalScore?: boolean
+  achievements?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
@@ -1137,9 +1193,10 @@ export type UserSelectScalar = {
   gamesPlayed?: boolean
   gamesWon?: boolean
   totalScore?: boolean
+  achievements?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "username" | "email" | "password" | "avatarPath" | "gamesPlayed" | "gamesWon" | "totalScore", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "username" | "email" | "password" | "avatarPath" | "gamesPlayed" | "gamesWon" | "totalScore" | "achievements", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sentFriendships?: boolean | Prisma.User$sentFriendshipsArgs<ExtArgs>
   receivedFriendships?: boolean | Prisma.User$receivedFriendshipsArgs<ExtArgs>
@@ -1171,6 +1228,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     gamesPlayed: number
     gamesWon: number
     totalScore: number
+    achievements: string[]
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -1609,6 +1667,7 @@ export interface UserFieldRefs {
   readonly gamesPlayed: Prisma.FieldRef<"User", 'Int'>
   readonly gamesWon: Prisma.FieldRef<"User", 'Int'>
   readonly totalScore: Prisma.FieldRef<"User", 'Int'>
+  readonly achievements: Prisma.FieldRef<"User", 'String[]'>
 }
     
 

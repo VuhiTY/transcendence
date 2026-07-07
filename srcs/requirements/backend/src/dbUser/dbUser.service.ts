@@ -1,5 +1,6 @@
 import { Injectable, Inject, forwardRef } from "@nestjs/common";
 import * as bcrypt from "bcrypt";
+import { AchievementsService } from "src/achievements/achievements.service";
 import { PrismaService } from "src/prisma/prisma.service";
 import { User } from "src/user/user.model";
 import { UserService } from "src/user/user.service";
@@ -7,6 +8,7 @@ import { UserService } from "src/user/user.service";
 @Injectable()
 export class dbUserService {
 	constructor(private prisma: PrismaService,
+		private AchievementsService: AchievementsService,
 		@Inject(forwardRef(() => UserService)) private userService: UserService) {}
 
 	// search user
@@ -70,17 +72,25 @@ export class dbUserService {
 	}
 
 	async playedGame(id: number, score: number) {
-		return this.prisma.user.update({
+		const user = await this.prisma.user.findUnique({ where: { id } });
+		if (!user) return null;
+		const updated = await this.prisma.user.update({
 			where: { id },
 			data: {	gamesPlayed: { increment: 1 }, totalScore: { increment: score } }
 		})
+		await this.AchievementsService.checkAchievements(id);
+		return updated;
 	}
 
 	async wonGame(id: number) {
-		return this.prisma.user.update({
+		const user = await this.prisma.user.findUnique({ where: { id } });
+		if (!user) return null;
+		const updated = await this.prisma.user.update({
 			where: { id },
 			data: {	gamesWon: { increment: 1 } }
 		})
+		await this.AchievementsService.checkAchievements(id);
+		return updated;
 	}
 
 	// friendship <3

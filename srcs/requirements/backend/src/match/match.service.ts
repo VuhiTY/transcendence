@@ -8,10 +8,10 @@ export class matchService {
 		private dbUser: dbUserService
 	) {}
 
-	async results(gameMode: string, player1Id: number, player1Score: number, player2Id: number, player2Score: number, winnerId) {
-		this.dbUser.playedGame(player1Id, player1Score);
-		this.dbUser.playedGame(player2Id, player2Score);
-		this.dbUser.wonGame(winnerId);
+	async results(gameMode: string, player1Id: number, player1Score: number, player2Id: number, player2Score: number, winnerId: number) {
+		await this.dbUser.playedGame(player1Id, player1Score);
+		await this.dbUser.playedGame(player2Id, player2Score);
+		await this.dbUser.wonGame(winnerId);
 		return this.prisma.match.create({ data: { gameMode, player1Id, player2Id, player1Score, player2Score, winnerId } });
 	}
 

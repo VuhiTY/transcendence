@@ -1,0 +1,35 @@
+import { Injectable } from '@nestjs/common';
+import { PrismaService } from 'src/prisma/prisma.service';
+import { ACHIEVEMENTS, achievement } from './achievement.definitions';
+
+@Injectable()
+export class AchievementsService {
+	constructor(private prisma: PrismaService) {}
+
+	async checkAchievements(userId: number): Promise<achievement[]> {
+		const user = await this.prisma.user.findUnique({ where: { id: userId } });
+		if (!user) return [];
+
+		const stats = { gamesPlayed: user.gamesPlayed, gamesWon: user.gamesWon, totalScore: user.totalScore };
+		const newAchievement = ACHIEVEMENTS.filter(a => !user.achievements.includes(a.key) && a.check(stats));
+		if (newAchievement.length === 0) return [];
+
+		await this.prisma.user.update({
+			where: { id: userId },
+			data: { achievements: { push: newAchievement.map(a => a.key) } }
+		});
+		return newAchievement;
+	}
+
+	async getAchievements(userId: number) {
+		const user = await this.prisma.user.findUnique({ where: { id: userId }, select: { achievements: true } });
+		if (!user) return null;
+
+		return ACHIEVEMENTS.map(achievement => ({
+			key: achievement.key,
+			name: achievement.name,
+			description: achievement.description,
+			unlocked: user.achievements.includes(achievement.key)
+		}));
+	}
+}

@@ -30,7 +30,7 @@ export class AuthService {
 			maxAge: 7 * 24 * 60 * 60 * 1000,
 		});
 
-		this.userService.add(user.username);
+		await this.userService.add(user.username);
 
 		return { message: "Logged in !!!!", id: user.id };
 	}

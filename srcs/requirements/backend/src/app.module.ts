@@ -8,6 +8,9 @@ import { GroupModule } from './group/group.module';
 import { RoomModule } from './room/room.module';
 import { AuthModule } from './auth/auth.module';
 import { SocketModule } from './services/socket.module';
+import { dbUserModule } from './dbUser/dbUser.module';
+import { matchModule } from './match/match.module';
+import { AchievementsModule } from './achievements/achievements.module';
 
 @Module({
   imports: [
@@ -22,6 +25,9 @@ import { SocketModule } from './services/socket.module';
 		signOptions: {expiresIn: '7d'},
 		}),
 	AuthModule,
+	AchievementsModule,
+	dbUserModule,
+	matchModule
 	],
   controllers: [AppController],
   providers: [AppService],

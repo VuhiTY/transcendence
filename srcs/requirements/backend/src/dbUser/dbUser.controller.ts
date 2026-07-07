@@ -15,7 +15,7 @@ export class dbUserController {
 
 	// users
 	@Get('user/:username')
-	getUser(@Param('username') username: string) {
+	async getUser(@Param('username') username: string) {
 		return this.dbUserService.getUser(username);
 	}
 
@@ -42,7 +42,6 @@ export class dbUserController {
 			cb(null, true);
 		}
 	}))
-
 	async uploadAvatar(@UploadedFile() file: any, @Req() req) {
 		if (!file) return { error: 'invalid file' };
 		const userId = Number(req['user'].id);
@@ -52,6 +51,11 @@ export class dbUserController {
 			catch (_) {}
 		}
 		return this.dbUserService.update(userId, { avatarPath: `/uploads/${file.filename}` });
+	}
+
+	@Get('leaderboard')
+	async getLeaderboard() {
+		return this.dbUserService.getLeaderboard();
 	}
 
 	// friends :)
