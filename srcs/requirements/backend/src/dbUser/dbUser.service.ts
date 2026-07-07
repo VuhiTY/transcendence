@@ -94,21 +94,30 @@ export class dbUserService {
 	}
 
 	// friendship <3
-	async getFriends(myId: number) { // get friends for the public
+	async getFriends(myId: number) {
 		return this.prisma.user.findUnique({
 			where: { id: myId },
-			select: { // go through the user's friendships, and return the getUser() objects,
+			select: {
 				username: true,
 				sentFriendships: {
 					where: { status: 'accepted' },
 					select: {
-						receiver: { select: { username: true, gamesPlayed: true, gamesWon: true } }
+						receiver: { select: { username: true, gamesPlayed: true, gamesWon: true, avatarPath: true } }
 				}},
 				receivedFriendships: {
 					where: { status: 'accepted' },
 					select: {
-						sender: { select: { username: true, gamesPlayed: true, gamesWon: true } }
+						sender: { select: { username: true, gamesPlayed: true, gamesWon: true, avatarPath: true } }
 			}}}
+		});
+	}
+
+	async getPendingRequests(myId: number) {
+		return this.prisma.friendship.findMany({
+			where: { receiverId: myId, status: 'pending' },
+			select: {
+				sender: { select: { username: true, avatarPath: true } }
+			}
 		});
 	}
 

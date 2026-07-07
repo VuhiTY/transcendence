@@ -1,0 +1,39 @@
+.friends-add {
+	display: flex;
+	gap: 0.5rem;
+	margin: 1rem 0;
+}
+
+.friends-add input {
+	padding: 0.4rem 0.6rem;
+	flex: 1;
+}
+
+.friends-row {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.5rem 0;
+	border-bottom: 1px solid #333;
+}
+
+.friends-avatar {
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	cursor: pointer;
+	object-fit: cover;
+}
+
+.friends-name {
+	flex: 1;
+}
+
+.friends-empty {
+	color: #888;
+	font-style: italic;
+}
+
+.friends-feedback { margin: 0.5rem 0; }
+.friends-feedback--success { color: #4caf50; }
+.friends-feedback--error   { color: #f44336; }

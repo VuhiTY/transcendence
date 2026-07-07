@@ -58,7 +58,23 @@
   },
   "friends": {
     "title": "الأصدقاء",
-    "placeholder": "قائمة الأصدقاء — قريباً."
+    "add_placeholder": "أدخل اسم المستخدم",
+    "add_btn": "إضافة",
+    "add_success": "!تم إرسال الطلب",
+    "add_error": ".المستخدم غير موجود أو تمت إضافته مسبقاً",
+    "pending_title": "طلبات الصداقة",
+    "accept": "قبول",
+    "deny": "رفض",
+    "your_friends": "أصدقائي",
+    "delete": "حذف",
+    "no_pending": ".لا توجد طلبات معلقة",
+    "no_friends": ".لا يوجد أصدقاء بعد"
+  },
+  "user": {
+    "games_played": "الأدوار الملعوبة",
+    "games_won": "الأدوار المربوحة",
+    "win_rate": "نسبة الفوز",
+    "not_found": ".المستخدم غير موجود"
   },
   "settings": {
     "title": "الإعدادات",

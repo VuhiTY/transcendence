@@ -193,7 +193,7 @@ export class GameGateway {
 		const now = Date.now();
 		if (socket.data.lastChat && now - socket.data.lastChat < 500) return ;
 		socket.data.lastChat = now;
-		// resolve username server-side 
+		// resolve username server-side
 		const user = await this.dbUser.findById(Number(data.userId));
 		this.server.to(socket.data.roomId).emit('chatMessage', {
 			username: user?.username ?? 'Unknown',
@@ -202,6 +202,7 @@ export class GameGateway {
 			roomId: socket.data.roomId,
 		});
 	}
+
 
     @SubscribeMessage('startGame')
     handleStartGame(

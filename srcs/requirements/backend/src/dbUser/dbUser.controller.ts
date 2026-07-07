@@ -68,6 +68,12 @@ export class dbUserController {
 		return this.dbUserService.getFriends(Number(req['user'].id));
 	}
 
+	@Get('myUser/pendingRequests')
+	@UseGuards(AuthGuard)
+	async getPendingRequests(@Req() req: Request) {
+		return this.dbUserService.getPendingRequests(Number(req['user'].id));
+	}
+
 	@Post('friend/new')
 	@UseGuards(AuthGuard)
 	async sendFriendship(@Req() req: Request, @Body('username') username: string) {
