@@ -1,5 +1,6 @@
 import "../../styles/GamePage.css"
 import freddyGoat from '../../assets/freddy.png'
+import Matt from '../../assets/matt.jpg'
 
 function GameHeaderSoloBot () {
 
@@ -7,7 +8,7 @@ function GameHeaderSoloBot () {
 		<div className="game-header-p2">
 			<span className='p-name p2-name'>PPPB</span>
 			<div className="avatar avatar-p2">
-				<img src={freddyGoat} alt="PPPB " />
+				<img src={Matt} alt="PPPB " />
 			</div>
 		</div>
 	)

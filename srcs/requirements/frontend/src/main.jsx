@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { AuthProvider } from './AuthContext.jsx'
 import './index.css'
+import './i18n/index.js'
 import Router from './router.jsx'
 
 // TESTS
@@ -14,9 +15,9 @@ import Router from './router.jsx'
 // import { Click, Draw } from './click_App.jsx'
 
 createRoot(document.getElementById('root')).render(
-	<StrictMode>
+	// <StrictMode>
 		<AuthProvider>
 			<Router />
 		</AuthProvider>
-	</StrictMode>,
+	// </StrictMode>,
 )

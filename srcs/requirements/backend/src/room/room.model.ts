@@ -1,5 +1,5 @@
 import { Group } from '../group/group.model';
-import { Ball, Paddle, Score, Keys, GameState } from '../game/game_types';
+import { Ball, Paddle, Score, Keys, GameState, Settings } from '../game/game_types';
 import { CANVAS_WIDTH, CANVAS_HEIGHT, PADDLE_HEIGHT, BALL_SPEED } from '../game/game_config';
 /*
 // Group : gere joueurs (host + guest)
@@ -34,19 +34,24 @@ export class Room {
     public keys: Keys = { w: false, s: false, up: false, down: false };
     public gameState: GameState = { gameOver: false, paused: false };
 	public gameMode: string = "";
+	public settings: Settings = { scoreToWin: 10, ballSpeed: 120, maxBallSpeed: 240, paddleSpeed: 480, endlessMode: false, set: false };
     public lastTime: number = Date.now();
     public gameInterval: any = null; // ← nouveau
 	public resetPending: boolean = false;
 	public endGame: boolean = false;
+	public gameEnded: boolean = false;
 
-	private players: Group = new Group(2);
-	private spectators: Group = new Group(null);
-	public readonly id = this.players.id;
+	private players!: Group;
+	private spectators: Group = new Group(10);
+	public readonly id!: string;
 
 	constructor(
 		//public groupService: GroupService,
-		host: string
+		host: string,
+		max: number
 	) {
+		this.players = new Group(max);
+		this.id = this.players.id;
 		this.players.addPlayers([ host ]);
 	}
 
@@ -60,7 +65,7 @@ export class Room {
 		return this.spectators.getPlayers();
 	}
 	addPlayers(players: string[]) {
-		this.spectators.addPlayers(
+		return this.spectators.addPlayers(
 			this.players.addPlayers(players)
 		);
 	}

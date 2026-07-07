@@ -1,5 +1,54 @@
 ### Commit extension for more description after each commit
 
+06.7.26 20h36
+# Added a lot of smol thingies
+Includes:
+Fixed the scroll problem on the game page, a button to clap clap !! and the players can keep moving after scoring,
+and an
+
+Egg ?
+
+Next Step:
+- Merge
+- use CSS Framework in the game page
+- All of the things left to do ig
+
+04.7.26 19h24
+# Bleachers are now dynamically updated and local mode works
+Includes: 
+The thing that the title says lmao and when you hover over the avatars in the bleachers, the username displays
+Next Step:
+- Finish the game refacto
+- Finish fixing the page reloading problem
+- Add html/css for the Title screen and Profile screen
+
+04.7.26 17h59
+# Usernames added to the "online" game !!!!
+Includes:
+Usernames are added and functional !! (no more room explosion)
+Next Step:
+- Do the same thing for the bleachers
+- Finish the game refacto
+- Finish fixing the page reloading problem
+
+03.7.26 16h28
+# Refactored the Game functionning
+Includes:
+A new version of the frontend for the game and bug fixes, not finished yet but pretty much functionnal
+Next Step:
+- Add usernames to the game layout
+- Finish the game refacto
+- Finish fixing the page reloading problem 
+
+30.6.26 21h23
+# Game Rules added
+Includes:
+A new page to define game rules with some css to make it pretty and a brand new  Endless mode !!!!!
+Next Step:
+- Merge
+- Fix these god damn game rooms im tired pls
+- Add html/css for the Title screen and Profile screen
+
 30.6.26 14h39
 # Made the Game Page pretty
 Includes: 

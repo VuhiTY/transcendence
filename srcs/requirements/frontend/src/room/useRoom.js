@@ -4,9 +4,27 @@ import { useAuth } from '../AuthContext.jsx'
 
 export function useRoom() {
     const [rooms, setRooms] = useState([]);
-    const [roomId, setRoomId] = useState(null);
+    const [roomId, setRoomId] = useState(sessionStorage.getItem('roomId') || null);
 	const [roomMsg, setRoomMsg] = useState(null);
     const { user } = useAuth();
+	/*const currentRoom = rooms.find(r => r.id === roomId) || null;
+    const playerIds = currentRoom?.players ?? [];*/
+	const [players, setPlayers] = useState(() => {
+		try {
+			const raw = sessionStorage.getItem('players');
+			return raw ? JSON.parse(raw) : [];
+		} catch {
+			return [];
+		}
+	});
+	const [spectators, setSpectators] = useState(() => {
+		try {
+			const raw = sessionStorage.getItem('spectators');
+			return raw ? JSON.parse(raw) : [];
+		} catch {
+			return [];
+		}
+	});
 
     // écoute des événements socket liés aux rooms
     useEffect(() => {
@@ -23,9 +41,24 @@ export function useRoom() {
         // recevoir les notifications de room (création, join, leave)
         socket.on('message', (msg) => {
             if (msg.type === 'notification') {
-				if (msg.payload.roomId) setRoomId(msg.payload.roomId);
-                console.log('room notification:', msg.payload.text);
-				setRoomMsg(msg.payload.text);
+				if (msg.payload.title === 'roomMsg') {
+					if (msg.payload.roomId) {
+						setRoomId(msg.payload.roomId);
+						sessionStorage.setItem('roomId', msg.payload.roomId);
+					}
+					if (msg.payload.players) {
+						setPlayers(msg.payload.players);
+						sessionStorage.setItem('players', msg.payload.players);
+					}
+					if (msg.payload.spectators) {
+						setSpectators(msg.payload.spectators);
+						sessionStorage.setItem('spectators', msg.payload.spectators);
+					}
+					console.log('room notification:', msg.payload.text);
+					console.log('players: ', msg.payload.players);
+					console.log('spectators: ', msg.payload.spectators);
+					setRoomMsg(msg.payload.text);
+				}
             }
         });
 
@@ -43,9 +76,13 @@ export function useRoom() {
         socket.emit('getRoom');
     };
 
-    const onCreate = () => {
+    const onCreate = (gameMode, settings) => {
         console.log('emitting createRoom');
-        socket.emit('createRoom', { userId: user.id });
+        socket.emit('createRoom', { 
+			userId: user.id,
+			mode: gameMode,
+			settings: settings
+		});
         // le roomId sera mis à jour via l'événement message du backend
     };
 
@@ -60,7 +97,13 @@ export function useRoom() {
         console.log('emitting leaveRoom');
         socket.emit('leaveRoom', { userId: user.id });
         setRoomId(null); // on remet roomId à null
+		sessionStorage.removeItem('roomId');
+        setPlayers([]);
+		sessionStorage.removeItem('players');
+        setSpectators([]);
+		sessionStorage.removeItem('spectators');
+		setRoomMsg('No active room');
     };
 
-    return { rooms, roomId, roomMsg, onRefresh, onCreate, onJoin, onLeave };
+    return { rooms, roomId, roomMsg, onRefresh, onCreate, onJoin, onLeave, players, spectators };
 }

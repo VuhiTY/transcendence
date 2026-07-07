@@ -1,4 +1,4 @@
-import { WebSocketGateway, WebSocketServer, OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect } from '@nestjs/websockets';
+import { WebSocketGateway, WebSocketServer, SubscribeMessage, ConnectedSocket, OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect } from '@nestjs/websockets';
 import { Server, Socket } from 'socket.io';
 import { UserService } from '../user/user.service';
 import { JwtService } from '@nestjs/jwt';
@@ -22,9 +22,7 @@ export class EventsGateway implements OnGatewayInit, OnGatewayConnection, OnGate
 		try {
 			const payload = this.jwtService.verify<{ id: string }>(match[1]);
 			const id = Number(payload.id);
-			if (Number.isNaN(id))
-				return null;
-			return id;
+			return isNaN(id) ? null : id;
 		}
 		catch {
 			return null;
@@ -68,6 +66,20 @@ export class EventsGateway implements OnGatewayInit, OnGatewayConnection, OnGate
 				title: `User disconnected: ${client.id}`,
 				text: `${client.id}`
 		}});
+	}
+
+	@SubscribeMessage("subscribeToPresence")
+	handleSubscribe(@ConnectedSocket() client: Socket) {
+		const userId = this.getUserId(client);
+
+		if (!userId) return;
+
+		client.join(`user:${userId}`);
+
+		const user = this.userService.findOne(userId);
+
+		// add this somewhere in the code to fix the page reloading problem yay
+		// if (user.roomId !=== null ) { client.join(user.roomId); client.data.roomId = user.roomId; }
 	}
 
 	afterInit() {
