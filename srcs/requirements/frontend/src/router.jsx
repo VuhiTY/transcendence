@@ -6,6 +6,7 @@ import GameMenu from './game/GameMenu.jsx'
 import Profile from './pages/Profile.jsx'
 import Tournament from './pages/Tournament.jsx'
 import Friends from './pages/Friends.jsx'
+import UserPage from './pages/UserPage.jsx'
 import Settings from './pages/Settings.jsx'
 import NotFound from './pages/NotFound.jsx'
 import FetcherPage from './pages/FetcherPage.jsx'
@@ -23,6 +24,7 @@ function Router()
 				<Route path="/profile" element={<Profile />} />
 				<Route path="/tournament" element={<Tournament />} />
 				<Route path="/friends" element={<Friends />} />
+				<Route path="/user/:username" element={<UserPage />} />
 				<Route path="/settings" element={<Settings />} />
 				<Route path="/fetcher" element={<FetcherPage />} />
 				<Route path="*" element={<NotFound />} />

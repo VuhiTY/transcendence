@@ -58,7 +58,23 @@
   },
   "friends": {
     "title": "Amis",
-    "placeholder": "Liste d'amis — bientôt disponible."
+    "add_placeholder": "Entrer un pseudo",
+    "add_btn": "Ajouter",
+    "add_success": "Demande envoyée !",
+    "add_error": "Utilisateur introuvable ou déjà ajouté.",
+    "pending_title": "Demandes d'amis",
+    "accept": "Accepter",
+    "deny": "Refuser",
+    "your_friends": "Mes amis",
+    "delete": "Supprimer",
+    "no_pending": "Aucune demande en attente.",
+    "no_friends": "Aucun ami pour l'instant."
+  },
+  "user": {
+    "games_played": "Parties jouées",
+    "games_won": "Parties gagnées",
+    "win_rate": "Taux de victoire",
+    "not_found": "Utilisateur introuvable."
   },
   "settings": {
     "title": "Paramètres",

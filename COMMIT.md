@@ -1,5 +1,15 @@
 ### Commit extension for more description after each commit
 
+08.7.26 00:12
+# Friendlist + User profile pages
+Includes:
+Friends page (avatars, pending friend requests) with a new stylesheet 'styles/Friends.css',
+a new UserPage.jsx to view another user's profile (route '/user/:username' added to the router),
+backend endpoint 'myUser/pendingRequests' + dbUserService.getPendingRequests() to fetch incoming friend requests,
+avatarPath now returned with friends' data, small game.gateway change, and translations updated for friends page
+Next Step:
+-  UserPage.jsx styling ?
+
 06.7.26 20h36
 # Added a lot of smol thingies
 Includes:

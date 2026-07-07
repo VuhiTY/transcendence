@@ -58,7 +58,23 @@
   },
   "friends": {
     "title": "Friends",
-    "placeholder": "Friend list — coming soon."
+    "add_placeholder": "Enter a username",
+    "add_btn": "Add",
+    "add_success": "Request sent!",
+    "add_error": "User not found or already added.",
+    "pending_title": "Friend requests",
+    "accept": "Accept",
+    "deny": "Deny",
+    "your_friends": "My friends",
+    "delete": "Remove",
+    "no_pending": "No pending requests.",
+    "no_friends": "No friends yet."
+  },
+  "user": {
+    "games_played": "Games played",
+    "games_won": "Games won",
+    "win_rate": "Win rate",
+    "not_found": "User not found."
   },
   "settings": {
     "title": "Settings",
