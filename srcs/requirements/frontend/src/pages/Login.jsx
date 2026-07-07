@@ -2,12 +2,12 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import '../styles/pages.css'
-import { LogoutButton } from '../LoginPage'
-import LoginPage from '../LoginPage'
+import { useAuth } from '../AuthContext.jsx';
 
 // Login page — email + password form
 function Login()
 {
+	const { update } = useAuth();
 	const { t } = useTranslation();
 	const [identifier, setIdentifier] = useState('');
 	const [password, setPassword] = useState('');
@@ -23,6 +23,7 @@ function Login()
 		});
 		if (res.ok) {
 			console.log('USER LOGGED IN WOOHOO');
+			await update();
 			window.location.href = "/";
 		}
 		else
@@ -55,8 +56,6 @@ function Login()
 			</form>
 			<p>{t('login.no_account')} <Link to="/register">{t('login.register_link')}</Link></p>
 			<Link to="/">{t('common.back')}</Link>
-			<LoginPage />
-			<LogoutButton />
 		</div>
 	);
 }

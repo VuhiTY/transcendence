@@ -1,32 +1,50 @@
 import { Link } from 'react-router-dom'
+import { useAuth } from '../AuthContext.jsx';
+import { useNavigate } from "react-router-dom";
 import { useTranslation } from 'react-i18next'
 import '../styles/pages.css'
 import LanguageSwitcher from '../i18n/LanguageSwitcher'
 import { useEffect, useState } from 'react'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import '../styles/tmpHome.css'
+import Profile from './Profile.jsx'
+import Friends from './Friends.jsx'
 import GameMenu from '../game/GameMenu'
 import YoutubeGif from './VideoTitle'
 import ColorShuffle from './ColorShuffle'
 
+
 // Home page — entry point of the app
 function Home()
 {
+	const navigate = useNavigate();
+	const { user } = useAuth();
 	const { t } = useTranslation();
 	const [userInfo, setUserInfo] = useState("profile");
 
 	useEffect(() => {
-		ColorShuffle();
+		const colors = setInterval(() => {
+			ColorShuffle();
+		}, 1000 * 10);
+
+		return (() => {
+			clearInterval(colors);
+		});
 	}, []);
+
+	function HandleButton() {
+		console.log("button pressed");
+		if (!user) {
+			navigate("/login");
+			return ;
+		}
+	}
 
 	return (
 	<div className="page">
 		<div className="portal-frame container-fluid">
-			{/* corner screws — pure decoration */}
 			<span className="screw tl" /><span className="screw tr" />
 			<span className="screw bl" /><span className="screw br" />
-
-			{/* marquee ticker, the signature bit */}
 			<div className="marquee-bar">
 				<div className="marquee-track">
 					★ WELCOME TO TRANSCENDENCE ★ NOW LOADING PLAYER DATA... ★ HIGH SCORES UPDATED ★ CHALLENGE A FRIEND ★
@@ -34,25 +52,27 @@ function Home()
 			</div>
 
 			<div className="row center-column g-0">
-				<div className="col-12 col-lg-7 p-3">
-					<div className="d-flex align-items-center gap-2 mb-2 flex-wrap">
+				<div className="col-12 col-lg-12 p-5">
+					{/*<div className="d-flex align-items-center gap-2 mb-2 flex-wrap">*/}
+					<LanguageSwitcher />
+					{/*<div className="widget-panel mb-3">
 						<LanguageSwitcher />
-						<span className="badge-new">NEW!</span>
-					</div>
+					</div>*/}
 					<h1 className="portal-title">{t('home.title')}</h1>
-
+					{!user ?
+						<div className="play-btn-wrapper">
+							<button className="play-btn" onClick={() => HandleButton()} aria-label="Play">
+								{/*<span className="badge-new">Play</span>*/}
+								<span className="play-btn__ring"></span>
+								<svg className="play-btn__icon" viewBox="0 0 24 24" fill="currentColor">
+									<path d="M8 5v14l11-7z" />
+								</svg>
+							</button>
+						</div>
+						: <div>
 					<table className="blockDark tab-table">
 						<thead className="blockneutral">
 							<tr className="blocklight">
-								<th>
-									<input type="radio" name="user_info" id="user_info_stats"
-									value="stats" checked={userInfo === "stats"}
-									onChange={() => setUserInfo("stats")} hidden
-									/><label htmlFor="user_info_stats" className="shiny-btn"
-									style={{ "--base": "var(--color5)" }}>
-										Stats
-									</label>
-								</th>
 								<th>
 									<input type="radio" name="user_info" id="user_info_profile"
 									value="profile" checked={userInfo === "profile"}
@@ -60,6 +80,15 @@ function Home()
 									/><label htmlFor="user_info_profile" className="shiny-btn"
 									style={{ "--base": "var(--color6)" }}>
 										Profile
+									</label>
+								</th>
+								<th>
+									<input type="radio" name="user_info" id="user_info_play"
+									value="play" checked={userInfo === "play"}
+									onChange={() => setUserInfo("play")} hidden
+									/><label htmlFor="user_info_play" className="shiny-btn"
+									style={{ "--base": "var(--color5)" }}>
+										Play
 									</label>
 								</th>
 								<th>
@@ -76,19 +105,29 @@ function Home()
 						<tbody className="blockdark">
 							<tr>
 								<td colSpan={3}>
-									<div className="stage-inset">{userInfo}</div>
-									<div className="d-flex gap-2 flex-wrap justify-content-center mt-3">
+									<div className="stage-inset"> {
+											userInfo === "profile" ?
+												<Profile />
+											: (userInfo === "friends" ?
+												<Friends />
+											:
+												<GameMenu />)
+											}
+									</div>
+									{/*<div className="d-flex gap-2 flex-wrap justify-content-center mt-3">
 										<Link to="/login" className="btn shiny-btn" style={{ "--base": "var(--color2)" }}>Login</Link>
 										<Link to="/register" className="btn shiny-btn" style={{ "--base": "var(--color3)" }}>Register</Link>
-									</div>
+									</div>*/}
 								</td>
 							</tr>
 						</tbody>
+						
 					</table>
+					</div>}
 				</div>
 
-				<div className="col-12 col-lg-5 p-3">
-					<div className="widget-panel mb-3">
+				<div className="col-12 col-lg-12 p-3">
+					{/*<div className="widget-panel mb-3">
 						<div className="widget-header">Now Playing</div>
 						<div className="widget-body p-2">
 							<img
@@ -97,14 +136,23 @@ function Home()
 								alt="Featured"
 							/>
 						</div>
-					</div>
+					</div>*/}
 
-					<div className="widget-panel">
+					{/*<div className="widget-panel">
 						<div className="widget-header">Game Menu</div>
 						<div className="widget-body p-2">
-							<GameMenu />
+							{showMenu === false ? <div>
+							<button className="play-btn" onClick={() => HandleButton()} aria-label="Play">
+								<span className="badge-new">Play</span>
+								<span className="play-btn__ring"></span>
+								<svg className="play-btn__icon" viewBox="0 0 24 24" fill="currentColor">
+									<path d="M8 5v14l11-7z" />
+								</svg>
+							</button></div> :
+								<GameMenu />
+							}
 						</div>
-					</div>
+					</div>*/}
 				</div>
 			</div>
 		</div>

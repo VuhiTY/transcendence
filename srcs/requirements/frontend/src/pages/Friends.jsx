@@ -13,7 +13,7 @@ function Friends()
 			<h1>{t('friends.title')}</h1>
 			<FriendDisplay />
 			<p>{t('friends.placeholder')}</p>
-			<Link to="/">{t('common.back')}</Link>
+			{/*<Link to="/">{t('common.back')}</Link>*/}
 		</div>
 	);
 }
