@@ -14,7 +14,7 @@ function GameMenu() {
 	const { user } = useAuth();
 	const [roomStatus, setRoomStatus] = useState(sessionStorage.getItem('roomStatus') || null);
 	const { rooms, roomId, roomMsg, onRefresh, onCreate, onJoin, onLeave, players, spectators } = useRoom();
-	const [gameMode, setGameMode] = useState(null);
+	const [gameMode, setGameMode] = useState(sessionStorage.getItem('gameMode') || null);
 	const [settings, setSettings] = useState({
 		scoreToWin: 10,
 		ballSpeed: 120,
@@ -37,6 +37,8 @@ function GameMenu() {
 
 	function handleGameMode(mode) {
 		setGameMode(mode);
+		sessionStorage.setItem('gameMode', mode);
+		// else sessionStorage.removeItem('gameMode');
 	};
 
 	function JoinRoom() {
@@ -81,9 +83,11 @@ function GameMenu() {
 		);
 	}
 
-	function startGame() {
-		if (!socket.connected) socket.connect();
-		socket.emit("startGame");
+	function handleLeave() {
+		sessionStorage.removeItem("gameMode");
+		setGameMode(null);
+		handleRoomStatus(null);
+		onLeave();
 	}
 
 	return (
@@ -92,9 +96,9 @@ function GameMenu() {
 		{user ? (
 			<div>
 				<GameControls />
-				<h3>-{roomStatus}-</h3>
+				{/* <h3>-{roomStatus}-</h3>
 				<p>I am in '{roomId}'</p>
-				<p>{roomMsg}</p>
+				<p>{roomMsg}</p> */}
 				<div> {(roomId === null) ? <div>
 					<div> {(roomStatus === null) ? (<div>
 
@@ -112,8 +116,7 @@ function GameMenu() {
 
 					</div>)} </div>
 				</div> : (<div>
-					<button onClick={() => onLeave()}>Leave</button>
-					<button onClick={() => startGame()}>Start Game</button>
+					<button onClick={() => handleLeave()}>Leave</button>
 					<GamePage gameMode={gameMode} players={players} spectators={spectators} roomId={roomId}/>
 				</div> )} </div>
 			</div>

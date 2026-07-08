@@ -180,6 +180,8 @@ body {
 
 .blockdark {
 	background-color: var(--block-dark-color);
+	/* padding: 0px;
+	margin: 0px; */
 }
 
 .blockneutral {

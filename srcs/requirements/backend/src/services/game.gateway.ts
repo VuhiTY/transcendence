@@ -257,7 +257,7 @@ export class GameGateway {
 		room.rightPaddle = { y: CANVAS_HEIGHT / 2 - PADDLE_HEIGHT / 2 };
 		room.score = { leftPlayer: 0, rightPlayer: 0 };
 		room.keys = { w: false, s: false, up: false, down: false };
-		room.gameState = { gameOver: false, paused: false };
+		room.gameState = { gameOver: false, paused: false, started: true };
 		room.resetPending = false;
 		room.endGame = false;
 		room.gameEnded = false;
