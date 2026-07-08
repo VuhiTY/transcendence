@@ -4,15 +4,8 @@ export class User {
 		//public id: number,
 		public readonly id: any,
 		public username: string,
+		public avatar: string | null,
 		public friends: Set<number>,
 		public roomId: string | null = null
 	) {}
-
-	toJSON() {
-		return {
-			id: this.id,
-			username: this.username,
-			friends: [...this.friends],
-		};
-	}
 }

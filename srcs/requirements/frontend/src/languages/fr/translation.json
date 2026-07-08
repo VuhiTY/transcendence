@@ -12,6 +12,7 @@
     "register": "Inscription",
     "profile": "Profil",
     "tournament": "Tournoi",
+    "leaderboard": "Classement",
     "friends": "Amis",
     "settings": "Paramètres",
     "dev_tools": "Outils Dev"
@@ -83,6 +84,15 @@
   "tournament": {
     "title": "Tournoi",
     "placeholder": "Tournoi, bientôt disponible."
+  },
+  "leaderboard": {
+    "title": "Classement",
+    "rank": "Rang",
+    "username": "Nom d'utilisateur",
+    "games_played": "Jouées",
+    "games_won": "Gagnées",
+    "win_rate": "Taux de victoire",
+    "empty": "Aucun joueur pour l'instant."
   },
   "errors": {
     "not_found_title": "404",

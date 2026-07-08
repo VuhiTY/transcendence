@@ -9,6 +9,7 @@ import 'bootstrap/dist/css/bootstrap.min.css'
 import '../styles/Home.css'
 import Profile from './Profile.jsx'
 import Friends from './Friends.jsx'
+import Leaderboard from './Leaderboard.jsx'
 import GameMenu from '../game/GameMenu'
 import ColorShuffle from './ColorShuffle'
 
@@ -99,18 +100,29 @@ function Home()
 										Friends
 									</label>
 								</th>
+								<th>
+									<input type="radio" name="user_info" id="user_info_leaderboard"
+									value="leaderboard" checked={userInfo === "leaderboard"}
+									onChange={() => setUserInfo("leaderboard")} hidden
+									/><label htmlFor="user_info_leaderboard" className="shiny-btn"
+									style={{ "--base": "var(--color8)" }}>
+										{t('home.leaderboard')}
+									</label>
+								</th>
 							</tr>
 						</thead>
 						<tbody className="blockdark">
 							<tr>
-								<td colSpan={3}>
+								<td colSpan={4}>
 									<div className="stage-inset"> {
 											userInfo === "profile" ?
 												<Profile />
 											: (userInfo === "friends" ?
 												<Friends />
+											: (userInfo === "leaderboard" ?
+												<Leaderboard />
 											:
-												<GameMenu />)
+												<GameMenu />))
 											}
 									</div>
 									{/*<div className="d-flex gap-2 flex-wrap justify-content-center mt-3">

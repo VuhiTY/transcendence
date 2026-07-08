@@ -13,7 +13,7 @@ export class UserService {
     const dbUser = await this.dbUserService.findByUsername(username);
     if (!dbUser) return null;
     const friends = await this.dbUserService.getFriendsSet(dbUser.id);
-    const user = new User(dbUser.id, username, friends);
+    const user = new User(dbUser.id, username, dbUser.avatarPath, friends);
     this.users.set(user.id, user);
     return user;
   }
@@ -24,7 +24,7 @@ export class UserService {
     const dbUser = await this.dbUserService.findById(id);
     if (!dbUser) return null;
     const friends = await this.dbUserService.getFriendsSet(id);
-    const user = new User(id, dbUser.username, friends);
+    const user = new User(id, dbUser.username, dbUser.avatarPath, friends);
     this.users.set(id, user);
     return user;
   }

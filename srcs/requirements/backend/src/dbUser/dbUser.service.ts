@@ -42,7 +42,7 @@ export class dbUserService {
 
 	async getLeaderboard(limit = 20) {
 		return this.prisma.user.findMany({
-			orderBy: { matchesWon: { _count: 'desc' } },
+			orderBy: { gamesWon: 'desc' },
 			take: limit,
 			select: {
 				username: true,
@@ -67,7 +67,7 @@ export class dbUserService {
 			data
 		})
 		if (update && this.userService.findOne(id))
-			this.userService.updateOne(new User(id, update.username, await this.getFriendsSet(id)));
+			this.userService.updateOne(new User(id, update.username, update.avatarPath, await this.getFriendsSet(id)));
 		return update;
 	}
 

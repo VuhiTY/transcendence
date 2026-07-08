@@ -12,6 +12,7 @@
     "register": "إنشاء حساب",
     "profile": "الملف الشخصي",
     "tournament": "البطولة",
+    "leaderboard": "لوحة المتصدرين",
     "friends": "الأصدقاء",
     "settings": "الإعدادات",
     "dev_tools": "أدوات المطور"
@@ -83,6 +84,15 @@
   "tournament": {
     "title": "البطولة",
     "placeholder": "البطولة، قريباً."
+  },
+  "leaderboard": {
+    "title": "لوحة المتصدرين",
+    "rank": "الترتيب",
+    "username": "اسم المستخدم",
+    "games_played": "الأدوار الملعوبة",
+    "games_won": "الأدوار المربوحة",
+    "win_rate": "نسبة الفوز",
+    "empty": ".لا يوجد لاعبون بعد"
   },
   "errors": {
     "not_found_title": "404",

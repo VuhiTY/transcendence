@@ -12,6 +12,7 @@
     "register": "Register",
     "profile": "Profile",
     "tournament": "Tournament",
+    "leaderboard": "Leaderboard",
     "friends": "Friends",
     "settings": "Settings",
     "dev_tools": "Dev Tools"
@@ -83,6 +84,15 @@
   "tournament": {
     "title": "Tournament",
     "placeholder": "Tournament, coming soon."
+  },
+  "leaderboard": {
+    "title": "Leaderboard",
+    "rank": "Rank",
+    "username": "Username",
+    "games_played": "Played",
+    "games_won": "Won",
+    "win_rate": "Win rate",
+    "empty": "No players yet."
   },
   "errors": {
     "not_found_title": "404",

@@ -1,0 +1,43 @@
+.leaderboard-table {
+	border-collapse: collapse;
+	width: 100%;
+	max-width: 640px;
+}
+
+.leaderboard-table th,
+.leaderboard-table td {
+	padding: 0.5rem 0.75rem;
+	text-align: left;
+}
+
+.leaderboard-table thead th {
+	border-bottom: 1px solid #444;
+	color: #888;
+	font-weight: normal;
+}
+
+.leaderboard-row {
+	border-bottom: 1px solid #333;
+	cursor: pointer;
+}
+
+.leaderboard-row:hover {
+	background: rgba(255, 255, 255, 0.05);
+}
+
+.leaderboard-row--me {
+	background: rgba(76, 175, 80, 0.1);
+	font-weight: bold;
+}
+
+.leaderboard-rank {
+	width: 2rem;
+}
+
+.leaderboard-avatar {
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	object-fit: cover;
+	display: block;
+}
