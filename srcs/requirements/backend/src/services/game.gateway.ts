@@ -1,8 +1,8 @@
 import { WebSocketGateway, WebSocketServer, SubscribeMessage, MessageBody, ConnectedSocket } from '@nestjs/websockets';
 import { Server } from 'socket.io';
-import { Req, UseGuards } from '@nestjs/common';
-import { AuthGuard } from '../auth/auth.guard';
+import { eventBus } from "../app.events";
 import { RoomService } from '../room/room.service';
+import { UserService } from '../user/user.service';
 import { dbUserService } from '../dbUser/dbUser.service';
 import { update } from '../game/game_update';
 import { Ball, Paddle, Score, Keys, GameState, Settings } from '../game/game_types';
@@ -18,14 +18,24 @@ export class GameGateway {
 
     constructor(
         public roomService: RoomService,
-        public dbUser: dbUserService,
+		public userService: UserService,
+        public dbUser: dbUserService
     ) {
         console.log('GameGateway created');
+		eventBus.on("user deleted", (data: any) => {
+			console.log("gateway detected a room leave:", data.userId);
+			this.leaveRoom(data.roomId, data.userId);
+		});
     }
 
 	@SubscribeMessage("getRoom")
-	getRoom() {
-		this.server.emit('list', {
+	getRoom(
+		@MessageBody() data: {
+			userId: string,
+		}
+	) {
+		if (!data.userId) return ;
+		this.server.to(`user:${data.userId}`).emit('list', {
 			type: 'rooms',
 			payload: {
 				array: this.roomService.findAll()
@@ -44,12 +54,15 @@ export class GameGateway {
 	) {
 		console.log(data.userId, ' attempts to create room');
 		if (!data.userId) return ;
+		const user = this.userService.findOne(data.userId);
+		if (user === undefined) return ;
 		const max = (data.mode === 'online') ? 2 : 1;
 		const room = this.roomService.new(data.userId, max);
 		if (room === undefined) return ;
 		room.gameMode = data.mode;
 		room.settings = data.settings;
 		socket.data.roomId = room.id;
+		user.roomId = room.id;
 		socket.join(room.id);
 		this.server.to(room.id).emit('message', {
 			type: 'notification',
@@ -72,13 +85,15 @@ export class GameGateway {
 		}
 	) {
 		const roomId = data.roomId;
-		//if (!roomId) roomId = this.roomService.findAny();
 		console.log(data.userId, ' attempts to join ', roomId);
+		const user = this.userService.findOne(data.userId);
+		if (user === undefined) return ;
 		if (!roomId) return ;
 		const room = this.roomService.join(roomId, data.userId);
 		if (room === undefined) return ;
 		const max = room.getMaxPlayers();
 		socket.data.roomId = roomId;
+		user.roomId = room.id;
 		socket.join(roomId);
 		this.server.to(socket.data.roomId).emit('message', {
 			type: 'notification',
@@ -91,25 +106,17 @@ export class GameGateway {
 			}
 		});
 	}
-	@SubscribeMessage("leaveRoom")
-	leaveRoom(
-		@ConnectedSocket() socket: any,
-		@MessageBody() data: {
-			userId: string
-		}
-	) {
-		console.log(data.userId, ' attempts to leave ', socket.data.roomId);
-		if (!socket.data.roomId) return ;
-		const roomId = socket.data.roomId;
+
+	leaveRoom(roomId: string, userId: string) {
 		const room = this.roomService.findOne(roomId);
-		if (room === undefined) return ;
-		if (data.userId !== null) {
-		this.roomService.leave(roomId, data.userId);
-		console.log(data.userId, ' left room ', roomId);
+		if (room === undefined) return console.log("room to leave not found:", roomId, typeof roomId);
+		if (userId !== null) {
+			this.roomService.leave(roomId, userId);
+			const user = this.userService.findOne(userId);
+			if (user !== undefined) user.roomId = null;
+			console.log(userId, ' left room ', roomId);
 		}
-		socket.leave(roomId);
-		socket.data.roomId = null;
-		console.log(data.userId, ' left socket room ', roomId);
+		else console.log("user to leave not found:", userId, typeof userId);
 		this.server.to(roomId).emit('message', {
 			type: 'notification',
 			payload: {
@@ -119,6 +126,21 @@ export class GameGateway {
 				spectators: room.getSpectators()
 			}
 		});
+		console.log("urgency leave success");
+	}
+	@SubscribeMessage("leaveRoom")
+	leaveRoomSocket(
+		@ConnectedSocket() socket: any,
+		@MessageBody() data: {
+			userId: string
+		}
+	) {
+		console.log(data.userId, ' attempts to leave ', socket.data.roomId);
+		if (!socket.data.roomId) return ;
+		this.leaveRoom(socket.data.roomId, data.userId);
+		socket.leave(socket.data.roomId);
+		console.log(data.userId, ' left socket room ', socket.data.roomId);
+		socket.data.roomId = null;
 	}
 
     @SubscribeMessage('inputs')
@@ -132,14 +154,12 @@ export class GameGateway {
 		if (room === undefined) return ;
 		const players = room.getPlayers();
 		if (room.gameMode === 'local') {
-			console.log('local settings detected');
 			// local means both ws and ud come from the same user and control the right player
 			if (players[0] === data.id) {
 				room.keys = data.keys;
 			}
 			return ;
 		}
-		console.log('non local settings detected');
 		if (players[0] === data.id) {
 			room.keys.w = data.keys.w || data.keys.up;
 			room.keys.s = data.keys.s || data.keys.down;

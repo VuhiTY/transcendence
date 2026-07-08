@@ -5,7 +5,7 @@ export class User {
 		public readonly id: any,
 		public username: string,
 		public friends: Set<number>,
-		public roomId?: number
+		public roomId: string | null = null
 	) {}
 
 	toJSON() {

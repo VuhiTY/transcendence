@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import Message from '../Message'
 import '../styles/GamePage.css'
 import GameBleachers from './GameBleachers'
 import GameChat from './GameChat'

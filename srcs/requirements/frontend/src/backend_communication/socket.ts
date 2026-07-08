@@ -11,9 +11,9 @@ export function initSocket() {
     socket.connect();
 
 	if (!socket.connected) socket.connect();
-		socket.on('connect', () => {
+	socket.on('connect', () => {
 		console.log('Trying to connect...', socket.id);
-		socket.emit("subscribeToPresence");
+		//socket.emit("subscribeToPresence");
 	});
 
     return () => {

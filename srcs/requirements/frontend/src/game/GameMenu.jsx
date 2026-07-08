@@ -77,7 +77,7 @@ function GameMenu() {
 
 	return (
 		<div> {/* gotta add smt to check if the user is logged!!! */}
-		<Link to="/">← Back to menu</Link>
+		{/*<Link to="/">← Back to menu</Link>*/}
 		{user ? (
 			<div>
 				<GameControls />

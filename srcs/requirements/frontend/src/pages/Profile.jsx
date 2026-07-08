@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { apiFetch } from '../api'
+import { LogoutButton } from '../LoginPage'
 import '../styles/pages.css'
 import '../styles/Profile.css'
 
@@ -88,7 +89,7 @@ function Profile() {
 
 	return (
 		<div className="page">
-			<Link to="/" className="profile-back">{t('common.back')}</Link>
+			{/*<Link to="/" className="profile-back">{t('common.back')}</Link>*/}
 
 			<h1>{t('profile.title')}</h1>
 
@@ -155,9 +156,12 @@ function Profile() {
 					</div>
 				</div>
 			) : (
-				<button className="btn-profile btn-edit" onClick={() => { setEditing(true); setFeedback(null) }}>
-					{t('profile.edit')}
-				</button>
+				<div>
+					<button className="btn-profile btn-edit" onClick={() => { setEditing(true); setFeedback(null) }}>
+						{t('profile.edit')}
+					</button>
+					<LogoutButton />
+				</div>
 			)}
 		</div>
 	)

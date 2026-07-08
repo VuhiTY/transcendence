@@ -33,8 +33,13 @@ export function AuthProvider({ children }) {
 		setUser(null);
 	};
 
+	const update = async () => {
+		const profile = await apiFetch('/auth/me');
+		setUser(profile);
+	}
+
 	return (
-		<AuthContext.Provider value={{ user, login, logout, loading }}>
+		<AuthContext.Provider value={{ user, login, logout, loading, update }}>
 			{children}
 		</AuthContext.Provider>
 	);
