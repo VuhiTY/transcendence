@@ -16,6 +16,7 @@ export function useFriends() {
 	useEffect(() => {
 		if (!socket.connected) socket.connect();
 		socket.on("status", onStatus);
+		//socket.emit("friendStatus");
 	}, []);
 
 	return { listStatus };

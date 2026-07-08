@@ -122,19 +122,24 @@ export class EventsGateway implements OnGatewayInit, OnGatewayConnection, OnGate
 		}
 	}
 
-	/*@SubscribeMessage("subscribeToPresence")
+	@SubscribeMessage("friendStatus")
 	handleSubscribe(@ConnectedSocket() client: Socket) {
+		console.log("received friend status");
 		const userId = this.getUserId(client);
-
 		if (!userId) return;
-
-		client.join(`user:${userId}`);
-
 		const user = this.userService.findOne(userId);
-
-		// add this somewhere in the code to fix the page reloading problem yay
-		// if (user.roomId !=== null ) { client.join(user.roomId); client.data.roomId = user.roomId; }
-	}*/
+		if (!user) return ;
+		for (const friendId of user?.friends) {
+			const friend = this.userService.findOne(friendId);
+			if (friend) {
+				console.log(userId, "thinks", friendId, ":", friend.username, "is online");
+				this.server.to(`user:${userId}`).emit("status", {
+					username: friend.username,
+					status: "online",
+				});
+			} else console.log(userId, "thinks", friendId, "is offline");
+		}
+	}
 
 	afterInit() {
 		// Broadcast a message every 2 seconds
