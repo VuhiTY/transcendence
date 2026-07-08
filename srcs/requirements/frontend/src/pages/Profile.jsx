@@ -84,7 +84,7 @@ function Profile() {
 		: 0
 
 	if (loading) return <div className="page"><p>{t('common.loading')}</p></div>
-	if (error)   return <div className="page"><p className="profile-error">{error}</p><Link to="/">{t('common.back')}</Link></div>
+	if (error)   return <div className="page"><p className="profile-error">An Error has occured</p><Link to="/login">← {t('login.title')}</Link></div>
 	if (!profile) return null
 
 	return (
