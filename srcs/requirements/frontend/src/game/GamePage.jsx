@@ -17,6 +17,7 @@ function GamePage({ gameMode, players, spectators, roomId }) {
 			</div>
 			<GameBleachers spectators={spectators} />
 			<GameChat roomId={roomId} />
+			<h3>Press "Space" to clap !</h3>
 		</div>
 	);
 }

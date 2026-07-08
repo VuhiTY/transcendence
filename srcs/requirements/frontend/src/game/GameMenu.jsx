@@ -14,7 +14,7 @@ function GameMenu() {
 	const { user } = useAuth();
 	const [roomStatus, setRoomStatus] = useState(sessionStorage.getItem('roomStatus') || null);
 	const { rooms, roomId, roomMsg, onRefresh, onCreate, onJoin, onLeave, players, spectators } = useRoom();
-	const [gameMode, setGameMode] = useState(null);
+	const [gameMode, setGameMode] = useState(sessionStorage.getItem('gameMode') || null);
 	const [settings, setSettings] = useState({
 		scoreToWin: 10,
 		ballSpeed: 120,
@@ -30,8 +30,15 @@ function GameMenu() {
 		else sessionStorage.setItem('roomStatus', status);
 	}
 
+	// 
+	// function findUsername(id) {
+	// 	return (getAny(`/user/${players[0]}`).then(user => setUsername2(user.username)));
+	// }
+
 	function handleGameMode(mode) {
 		setGameMode(mode);
+		sessionStorage.setItem('gameMode', mode);
+		// else sessionStorage.removeItem('gameMode');
 	};
 
 	function JoinRoom() {
@@ -41,6 +48,12 @@ function GameMenu() {
 				<div>{(rooms) ? (rooms.map(room => (
 
 					<div key={room.id}>
+					{/* <input type="button" id="menu_join_room" 
+						onClick={() => onJoin(room.id) || setGameMode(room.gameMode)} hidden
+						/><label htmlFor="menu_join_room" className="shiny-btn"
+						style={{ "--base": "var(--color1)" }}>
+							{room.id} - {room.gameMode}: {room.status}
+						</label> */}
 					<button onClick={() => (onJoin(room.id) || setGameMode(room.gameMode))}>
 						{room.id} - {room.gameMode}: {room.status}
 					</button>
@@ -70,9 +83,11 @@ function GameMenu() {
 		);
 	}
 
-	function startGame() {
-		if (!socket.connected) socket.connect();
-		socket.emit("startGame");
+	function handleLeave() {
+		sessionStorage.removeItem("gameMode");
+		setGameMode(null);
+		handleRoomStatus(null);
+		onLeave();
 	}
 
 	return (
@@ -81,9 +96,9 @@ function GameMenu() {
 		{user ? (
 			<div>
 				<GameControls />
-				<h3>-{roomStatus}-</h3>
+				{/* <h3>-{roomStatus}-</h3>
 				<p>I am in '{roomId}'</p>
-				<p>{roomMsg}</p>
+				<p>{roomMsg}</p> */}
 				<div> {(roomId === null) ? <div>
 					<div> {(roomStatus === null) ? (<div>
 
@@ -101,8 +116,7 @@ function GameMenu() {
 
 					</div>)} </div>
 				</div> : (<div>
-					<button onClick={() => onLeave()}>Leave</button>
-					<button onClick={() => startGame()}>Start Game</button>
+					<button onClick={() => handleLeave()}>Leave</button>
 					<GamePage gameMode={gameMode} players={players} spectators={spectators} roomId={roomId}/>
 				</div> )} </div>
 			</div>

@@ -9,7 +9,6 @@ import { useRoom } from '../room/useRoom'
 import getAny from '../backend_communication/Get'
 
 function GameHeader({ score, gameMode, players }) {
-	// const { players, spectators } = useRoom();
 	const p1 = useRef({ name: "SALAMI" }); // to update later so its the actual players names/scores
 	const p2 = useRef({ name: "AAAAA" }); // to update later so its the actual players names/scores
 	const [username1, setUsername1] = useState("...");
@@ -24,7 +23,8 @@ function GameHeader({ score, gameMode, players }) {
 				setAvatar1(user.avatar);
 			});
 		}
-	}, [players[0]]);
+	}, [JSON.stringify(players)]);
+
 
 	useEffect(() => {
 		if (players[1]) {
@@ -32,7 +32,7 @@ function GameHeader({ score, gameMode, players }) {
 				setUsername2(user.username);
 				setAvatar2(user.avatar);
 			});		}
-	}, [players[1]]);
+	}, [JSON.stringify(players)]);
 
 	return (
 		<div className="game-header">
