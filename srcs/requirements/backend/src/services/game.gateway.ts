@@ -28,6 +28,10 @@ export class GameGateway {
 			console.log("gateway detected a room leave:", data.userId);
 			this.leaveRoom(data.roomId, data.userId);
 		});
+		eventBus.on("emit room", (data: any) => {
+			console.log("gateway detected a room emit:", data.roomId);
+			this.emitRoom(data.roomId);
+		});
     }
 
 	@SubscribeMessage("getRoom")
@@ -78,6 +82,23 @@ export class GameGateway {
 		});
 	}
 
+	emitRoom(roomId: string) {
+		if (roomId == undefined) return console.log("roomId undefined");
+		const room = this.roomService.findOne(roomId);
+		if (room == undefined) return console.log("room undefined");
+		const max = room.getMaxPlayers();
+		this.server.to(roomId).emit('message', {
+			type: 'notification',
+			payload: {
+				title: 'roomMsg',
+				text: `${room.getPlayers().length}/${(max < 0) ? '?' : max}: ${roomId}`,
+				roomId: roomId,
+				players: room.getPlayers(),
+				spectators: room.getSpectators()
+			}
+		});
+		console.log("successfull room emit");
+	}
 	@SubscribeMessage("joinRoom")
 	joinRoom(
 		@ConnectedSocket() socket: any,
@@ -93,20 +114,11 @@ export class GameGateway {
 		if (!roomId) return ;
 		const room = this.roomService.join(roomId, data.userId);
 		if (room === undefined) return ;
-		const max = room.getMaxPlayers();
 		socket.data.roomId = roomId;
 		user.roomId = room.id;
 		socket.join(roomId);
-		this.server.to(socket.data.roomId).emit('message', {
-			type: 'notification',
-			payload: {
-				title: 'roomMsg',
-				text: `${room.getPlayers().length}/${(max < 0) ? '?' : max}: ${socket.data.roomId}`,
-				roomId: roomId,
-				players: room.getPlayers(),
-				spectators: room.getSpectators()
-			}
-		});
+		this.emitRoom(roomId);
+		
 	}
 
 	leaveRoom(roomId: string, userId: string) {
