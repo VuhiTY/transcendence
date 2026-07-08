@@ -10,6 +10,8 @@ import UserPage from './pages/UserPage.jsx'
 import NotFound from './pages/NotFound.jsx'
 import FetcherPage from './pages/FetcherPage.jsx'
 import TermsOfService from './pages/TermsOfService.jsx'
+import PrivacyPolicy from './pages/PrivacyPolicy.jsx'
+import { LogoutButton } from './LoginPage.jsx'
 import { initSocket } from './backend_communication/socket'
 
 // App router — maps URL paths to page components
@@ -30,8 +32,10 @@ function Router()
 				<Route path="/user/:username" element={<UserPage />} />
 				<Route path="/fetcher" element={<FetcherPage />} />
 				<Route path="/terms" element={<TermsOfService />} />
+				<Route path="/privacy" element={<PrivacyPolicy />} />
 				<Route path="*" element={<NotFound />} />
 			</Routes>
+				<LogoutButton />
 			<footer style={{textAlign: 'center', padding: '1rem', marginTop: '2rem', display: 'flex', justifyContent: 'center', gap: '2rem'}}>
 				<Link to="/terms">Terms of Service</Link>
 				<Link to="/privacy">Privacy Policy</Link>

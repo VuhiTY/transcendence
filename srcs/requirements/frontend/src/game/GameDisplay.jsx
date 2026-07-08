@@ -70,10 +70,9 @@ function GameDisplay({ onScoreUpdate, gameModeRO }) {
 
 	return (
 		<div>
+			<button className='btn-game btn-neutral' onClick={() => socket.emit('pause', { id: user.id })}>{paused === true ? "Resume" : "Pause"}</button>
 			<canvas ref={canvasRef} width={CANVAS_WIDTH} height={CANVAS_HEIGHT} />
 			<div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-			<button className='btn-game btn-neutral' onClick={() => socket.emit('pause', { id: user.id })}>{paused === true ? "Resume" : "Pause"}</button>
-			<h3>Press "Space" to clap !</h3>
 			</div>
 		</div>
 	);

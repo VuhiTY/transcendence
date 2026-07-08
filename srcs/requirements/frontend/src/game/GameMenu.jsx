@@ -30,6 +30,11 @@ function GameMenu() {
 		else sessionStorage.setItem('roomStatus', status);
 	}
 
+	// 
+	// function findUsername(id) {
+	// 	return (getAny(`/user/${players[0]}`).then(user => setUsername2(user.username)));
+	// }
+
 	function handleGameMode(mode) {
 		setGameMode(mode);
 	};
@@ -41,6 +46,12 @@ function GameMenu() {
 				<div>{(rooms) ? (rooms.map(room => (
 
 					<div key={room.id}>
+					{/* <input type="button" id="menu_join_room" 
+						onClick={() => onJoin(room.id) || setGameMode(room.gameMode)} hidden
+						/><label htmlFor="menu_join_room" className="shiny-btn"
+						style={{ "--base": "var(--color1)" }}>
+							{room.id} - {room.gameMode}: {room.status}
+						</label> */}
 					<button onClick={() => (onJoin(room.id) || setGameMode(room.gameMode))}>
 						{room.id} - {room.gameMode}: {room.status}
 					</button>
