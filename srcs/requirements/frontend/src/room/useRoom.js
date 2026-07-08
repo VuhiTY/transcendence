@@ -48,11 +48,11 @@ export function useRoom() {
 					}
 					if (msg.payload.players) {
 						setPlayers(msg.payload.players);
-						sessionStorage.setItem('players', msg.payload.players);
+						sessionStorage.setItem('players', JSON.stringify(msg.payload.players));
 					}
 					if (msg.payload.spectators) {
 						setSpectators(msg.payload.spectators);
-						sessionStorage.setItem('spectators', msg.payload.spectators);
+						sessionStorage.setItem('spectators', JSON.stringify(msg.payload.spectators));
 					}
 					console.log('room notification:', msg.payload.text);
 					console.log('players: ', msg.payload.players);

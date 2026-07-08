@@ -12,6 +12,7 @@ import Friends from './Friends.jsx'
 import Leaderboard from './Leaderboard.jsx'
 import GameMenu from '../game/GameMenu'
 import ColorShuffle from './ColorShuffle'
+import { useRoom } from '../room/useRoom.js';
 
 
 // Home page — entry point of the app
@@ -20,7 +21,8 @@ function Home()
 	const navigate = useNavigate();
 	const { user } = useAuth();
 	const { t } = useTranslation();
-	const [userInfo, setUserInfo] = useState("profile");
+	const [userInfo, setUserInfo] = useState(sessionStorage.getItem('userInfo') || 'profile');
+	// const [userInfo, setUserInfo] = useState("profile");
 
 	useEffect(() => {
 		const colors = setInterval(() => {
@@ -32,6 +34,10 @@ function Home()
 		});
 	}, []);
 
+	// useEffect(() => {
+	// 	useRoom();
+	// }, []);
+
 	function HandleButton() {
 		console.log("button pressed");
 		if (!user) {
@@ -40,6 +46,11 @@ function Home()
 		}
 	}
 
+	function setSetUserInfo(info) {
+		setUserInfo(info);
+		sessionStorage.setItem('userInfo', info);
+	}
+	
 	return (
 	<div className="page">
 		<div className="portal-frame container-fluid">
@@ -76,7 +87,7 @@ function Home()
 								<th>
 									<input type="radio" name="user_info" id="user_info_profile"
 									value="profile" checked={userInfo === "profile"}
-									onChange={() => setUserInfo("profile")} hidden
+									onChange={() => setSetUserInfo("profile")} hidden
 									/><label htmlFor="user_info_profile" className="shiny-btn"
 									style={{ "--base": "var(--color5)" }}>
 										Profile
@@ -85,7 +96,7 @@ function Home()
 								<th>
 									<input type="radio" name="user_info" id="user_info_play"
 									value="play" checked={userInfo === "play"}
-									onChange={() => setUserInfo("play")} hidden
+									onChange={() => setSetUserInfo("play")} hidden
 									/><label htmlFor="user_info_play" className="shiny-btn"
 									style={{ "--base": "var(--color6)" }}>
 										Play
@@ -94,7 +105,7 @@ function Home()
 								<th>
 									<input type="radio" name="user_info" id="user_info_friends"
 									value="friends" checked={userInfo === "friends"}
-									onChange={() => setUserInfo("friends")} hidden
+									onChange={() => setSetUserInfo("friends")} hidden
 									/><label htmlFor="user_info_friends" className="shiny-btn"
 									style={{ "--base": "var(--color7)" }}>
 										Friends

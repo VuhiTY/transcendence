@@ -9,29 +9,36 @@ import { useRoom } from '../room/useRoom'
 import getAny from '../backend_communication/Get'
 
 function GameHeader({ score, gameMode, players }) {
-	// const { players, spectators } = useRoom();
 	const p1 = useRef({ name: "SALAMI" }); // to update later so its the actual players names/scores
 	const p2 = useRef({ name: "AAAAA" }); // to update later so its the actual players names/scores
 	const [username1, setUsername1] = useState("...");
 	const [username2, setUsername2] = useState("...");
+	const [avatar1, setAvatar1] = useState(null);
+	const [avatar2, setAvatar2] = useState(null);
 
 	useEffect(() => {
 		if (players[0]) {
-			getAny(`/user/${players[0]}`).then(user => setUsername1(user.username));
+			getAny(`/user/${players[0]}`).then(user => {
+				setUsername1(user.username);
+				setAvatar1(user.avatar);
+			});
 		}
-	}, [players[0]]);
+	}, [JSON.stringify(players)]);
+
 
 	useEffect(() => {
 		if (players[1]) {
-			getAny(`/user/${players[1]}`).then(user => setUsername2(user.username));
-		}
-	}, [players[1]]);
+			getAny(`/user/${players[1]}`).then(user => {
+				setUsername2(user.username);
+				setAvatar2(user.avatar);
+			});		}
+	}, [JSON.stringify(players)]);
 
 	return (
 		<div className="game-header">
 			<div className="game-header-p1">
 				<div className="avatar avatar-p1">
-					<img src={freddyGoat} alt="player 1 " />
+					<img src={avatar1 ? `/backend${avatar1}` : freddyGif} alt="player 1 " />
 				</div>
 				{/* <span className='p-name p1-name'>{p1.current.name}</span> */}
 				<span className='p-name p1-name'>{username1}</span>
@@ -62,7 +69,7 @@ function GameHeader({ score, gameMode, players }) {
 								{/* <span className='p-name p2-name'>{p2.current.name}</span> */}
 								<span className='p-name p2-name'>{username2}</span>
 								<div className="avatar avatar-p2">
-									<img src={freddyGif} alt="player 2 " />
+									<img src={avatar2 ? `/backend${avatar2}` : freddyGoat} alt="player 2 " />
 								</div>
 							</div>
 						)}

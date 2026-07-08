@@ -7,7 +7,7 @@ function GameHeaderLocal () {
 		<div className="game-header-p2">
 			<span className='p-name p2-name'>P2</span>
 			<div className="avatar avatar-p2">
-				<img src={freddyGoat} alt="Left Player " />
+				<img src={freddyGoat} alt="Right Player " />
 			</div>
 		</div>
 	)

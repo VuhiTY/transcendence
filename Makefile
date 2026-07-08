@@ -30,6 +30,7 @@ backlog:
 fclean: cdown
 	docker volume rm -f transcendence_DB_data transcendence_BE_app transcendence_FE_app
 	docker system prune -a --volumes -f
+	rm -rf srcs/requirements/backend/uploads/*
 
 # sclean: fclean
 #	sudo -k rm -rf $(PATH_DATA)/*
