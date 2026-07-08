@@ -55,7 +55,9 @@
     "new_password": "Neues Passwort",
     "upload_avatar": "Avatar ändern",
     "update_success": "Profil aktualisiert!",
-    "update_error": "Aktualisierung fehlgeschlagen."
+    "update_error": "Aktualisierung fehlgeschlagen.",
+    "achievements": "Erfolge",
+    "achievement_locked": "Gesperrter Erfolg"
   },
   "friends": {
     "title": "Freunde",

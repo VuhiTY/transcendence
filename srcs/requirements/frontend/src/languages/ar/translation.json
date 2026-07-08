@@ -55,7 +55,9 @@
     "new_password": "كلمة مرور جديدة",
     "upload_avatar": "تغيير الصورة الرمزية",
     "update_success": "!تم تحديث الملف الشخصي",
-    "update_error": ".فشل التحديث"
+    "update_error": ".فشل التحديث",
+    "achievements": "الإنجازات",
+    "achievement_locked": "إنجاز مغلق"
   },
   "friends": {
     "title": "الأصدقاء",
