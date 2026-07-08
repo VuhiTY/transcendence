@@ -3,23 +3,34 @@ import { socket } from '../backend_communication/socket'
 import { useAuth } from '../AuthContext.jsx'
 import '../styles/GamePage.css'
 
+const MAX_HISTORY = 1000;
+const BOTTOM_THRESHOLD = 4;
+
 function GameChat({ roomId }) {
 	const { user } = useAuth();
 	const [messages, setMessages] = useState([]);
 	const [input, setInput] = useState('');
-	const bottomRef = useRef(null);
+	const containerRef = useRef(null);
+	const wasAtBottomRef = useRef(true);
 
 	useEffect(() => {
 		const handler = (msg) => {
 			if (msg.roomId !== roomId) return;
-			setMessages(prev => [...prev, msg].slice(-5));
+			const el = containerRef.current;
+			if (el) {
+				wasAtBottomRef.current = el.scrollHeight - el.scrollTop - el.clientHeight <= BOTTOM_THRESHOLD;
+			}
+			setMessages(prev => [...prev, msg].slice(-MAX_HISTORY));
 		};
 		socket.on('chatMessage', handler);
 		return () => { socket.off('chatMessage', handler); };
 	}, [roomId]);
 
 	useEffect(() => {
-		bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+		const el = containerRef.current;
+		if (el && wasAtBottomRef.current) {
+			el.scrollTop = el.scrollHeight;
+		}
 	}, [messages]);
 
 	const handleSend = () => {
@@ -35,11 +46,10 @@ function GameChat({ roomId }) {
 
 	return (
 		<div className="game-chat">
-			<div className="chat-messages">
+			<div className="chat-messages" ref={containerRef}>
 				{messages.map((msg, i) => (
 					<p key={`${msg.timestamp}-${i}`}><strong>{msg.username}</strong>: {msg.message}</p>
 				))}
-				<div ref={bottomRef} />
 			</div>
 			<div className="chat-input">
 				<input

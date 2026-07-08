@@ -1,5 +1,21 @@
 ### Commit extension for more description after each commit
 
+08.7.26 02:27
+# Fixed game chat scrolling + some stylinggg
+Includes:
+'game/GameChat.jsx': removed the scrollIntoView() effect that made the whole page jump down to the chat
+every time a message was sent/ received, removed the broken bottomRef div,
+and changed the kept message history from 5 to 1000 (MAX_HISTORY constant).
+Added a "sticky to bottom" auto-scroll: chat only auto-scrolls to reveal a new message if the user already scrolled to the bottom before it arrived : containerRef + scrollTop
+'styles/GamePage.css':
+- '.chat-messages' : fixed height (5 lines) with scrollbar,
+- Messages left-aligned (text-align: start) instead of centered
+- '.game-chat' is now a bit less awfull
+- 'index.css': removed --color-chat 
+Next Step:
+- Trad for gaming page
+- Merge
+
 08.7.26 00:12
 # Friendlist + User profile pages
 Includes:

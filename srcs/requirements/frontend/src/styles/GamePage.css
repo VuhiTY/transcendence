@@ -173,10 +173,24 @@
 
 .game-chat {
     width: 100%;
-    background-color: var(--color-chat);
+    background-color: var(--color-bg-dark);
+    border: 3px solid var(--color-bg);
     padding: 1rem;
     border-radius: 1rem;
     margin-top: 1rem;
+    color: white;
+}
+
+.chat-messages {
+    height: 7rem;
+    overflow-y: auto;
+    padding-inline-end: 0.5rem;
+    text-align: start;
+}
+
+.chat-messages p {
+    margin: 0.2rem 0;
+    line-height: 1.4rem;
 }
 
 .game-canvas-wrapper {
