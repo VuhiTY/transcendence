@@ -57,10 +57,10 @@ export class EventsGateway implements OnGatewayInit, OnGatewayConnection, OnGate
 					client.data.roomId = user.roomId;
 				}
 				console.log('emit online to friends');
-				for (const [friendId] of this.userService.findAll()) {
+				for (const friendId of user?.friends) {
 					console.log(friendId);
 					this.server.to(`user:${friendId}`).emit("status", {
-						userId: user.id,
+						username: user.username,
 						status: "online",
 					});
 				}
@@ -96,10 +96,10 @@ export class EventsGateway implements OnGatewayInit, OnGatewayConnection, OnGate
 				const timer = setTimeout(() => {
 					console.log("killing user", userId);
 					console.log('emit offline to friends');
-					for (const [friendId] of this.userService.findAll()) {
+					for (const friendId of user?.friends) {
 						console.log(friendId);
 						this.server.to(`user:${friendId}`).emit("status", {
-							userId: user.id,
+							username: user.username,
 							status: "offline",
 						});
 					}

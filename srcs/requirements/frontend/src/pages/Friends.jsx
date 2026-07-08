@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { apiFetch } from '../api'
 import '../styles/pages.css'
 import '../styles/Friends.css'
-import FriendDisplay from './FriendsDisplay'
+import { useFriends } from './useFriends'
 
 const DEFAULT_AVATAR = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='35' r='22' fill='%23aaa'/><ellipse cx='50' cy='85' rx='35' ry='25' fill='%23aaa'/></svg>`
 
@@ -15,6 +15,7 @@ function Friends() {
 	const [pending, setPending]   = useState([])
 	const [addInput, setAddInput] = useState('')
 	const [feedback, setFeedback] = useState(null)
+	const { listStatus } = useFriends();
 
 	const load = async () => {
 		try {
@@ -108,12 +109,11 @@ function Friends() {
 							onClick={() => navigate(`/user/${f.username}`)}
 							alt={f.username}
 						/>
-						<span className="friends-name">{f.username}</span>
+						<span className="friends-name">{f.username} - {listStatus?.get(f.username) ?? 'offline'}</span>
 						<button onClick={() => handleDelete(f.username)}>{t('friends.delete')}</button>
 					</div>
 				))
 			}
-			<FriendDisplay />
 		</div>
 	)
 }
