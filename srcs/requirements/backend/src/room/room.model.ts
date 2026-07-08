@@ -55,19 +55,9 @@ export class Room {
 		);
 	}
 	rmPlayers(players: string[]) {
-		// slider system for now, later should keep non-leaving user with it's paddle (obv)
-		console.log(
-        'attempting to remove:', players.map(g => `${g}(${typeof g})`),
-        '\ncurrent players:', [...this.getPlayers()].map(p => `${p}(${typeof p})`)
-    	);
 		this.players.rmPlayers(players);
-		this.players.addPlayers(
-			this.spectators.rmPlayers(players)
-		);
-		this.spectators.rmPlayers(
-			this.players.getPlayers()
-		);
-		console.log('players after removal:', [...this.getPlayers()].map(p => `${p}(${typeof p})`));
+		this.spectators.rmPlayers(players);
+		//console.log('players after removal:', [...this.getPlayers()].map(p => `${p}(${typeof p})`));
 	}
 }
 /*export class Room {
