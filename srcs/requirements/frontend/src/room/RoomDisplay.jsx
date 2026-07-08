@@ -60,7 +60,7 @@ function RoomDisplay() {
 		<button onClick={() => onRefresh()}>Refresh</button>
 		<button onClick={() => onLeave()}>Leave</button>
 		{rooms && rooms.map(room => (
-			<div>
+			<div key={room.id}>
 			<button onClick={() => onJoin(room.id)}>
 				{room.id} - {room.players[0]}: ?/?
 			</button>

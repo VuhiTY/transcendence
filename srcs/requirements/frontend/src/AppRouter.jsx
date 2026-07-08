@@ -8,7 +8,6 @@ import DrawBoard from './click_App.jsx'
 import { Click, Draw } from './click_App.jsx'
 import Fetcher from './backend_communication/Fetcher.jsx'
 import Profile from './user/user_profile.jsx'
-import Game from './game/Game.jsx'
 import Message from './Message.jsx'
 import Broadcast from './backend_communication/Socketer'
 import { initSocket } from './backend_communication/socket'
@@ -24,7 +23,6 @@ export default function AppRouter() {
 		<>
 			<LogoutButton />
 			<Broadcast />
-			<Game />
 			<Fetcher />
 			<Profile />
 			<Message />

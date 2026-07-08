@@ -11,10 +11,13 @@ import Settings from './pages/Settings.jsx'
 import NotFound from './pages/NotFound.jsx'
 import FetcherPage from './pages/FetcherPage.jsx'
 import TermsOfService from './pages/TermsOfService.jsx'
+import { initSocket } from './backend_communication/socket'
 
 // App router — maps URL paths to page components
 function Router()
 {
+	initSocket();
+
 	return (
 		<BrowserRouter>
 			<Routes>

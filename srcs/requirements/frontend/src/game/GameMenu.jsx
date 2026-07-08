@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useRoom } from '../room/useRoom.js'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../AuthContext.jsx';
-import GameMenu2 from './GameMenu2.jsx'
 import GameRules from './GameRules.jsx'
 import GameDisplay from './GameDisplay.jsx'
 import GamePage from './GamePage.jsx'
