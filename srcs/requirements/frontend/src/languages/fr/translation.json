@@ -144,7 +144,6 @@
     "no_room_available": "Aucune room disponible",
     "login_required": "Connecte-toi avant de jouer",
     "press_space_clap": "Appuie sur « Espace » pour applaudir !",
-    "right_player_alt": "Joueur de droite",
     "rules_ball_speed": "Vitesse de la balle",
     "rules_paddle_speed": "Vitesse de la raquette",
     "rules_speed_very_slow": "Très lente",
@@ -155,7 +154,11 @@
     "rules_speed_snail": "Escargot",
     "rules_endless_mode": "Mode infini",
     "rules_score_to_win": "Score pour gagner",
-    "rules_validate": "Valider"
+    "rules_validate": "Valider",
+    "vs_online": "{{name}} VS {{opponent}}",
+    "vs_local": "{{name}} VS un ami IRL",
+    "vs_bot": "{{name}} VS PPPB",
+    "vs_training": "{{name}} VS un mur"
   },
   "chat": {
     "placeholder": "Message...",

@@ -144,7 +144,6 @@
     "no_room_available": "Kein Raum verfügbar",
     "login_required": "Bitte melde dich an, bevor du spielst",
     "press_space_clap": "Drücke „Leertaste“ zum Klatschen!",
-    "right_player_alt": "Rechter Spieler",
     "rules_ball_speed": "Ballgeschwindigkeit",
     "rules_paddle_speed": "Schlägergeschwindigkeit",
     "rules_speed_very_slow": "Sehr langsam",
@@ -155,7 +154,11 @@
     "rules_speed_snail": "Schnecke",
     "rules_endless_mode": "Endlosmodus",
     "rules_score_to_win": "Punkte zum Gewinnen",
-    "rules_validate": "Bestätigen"
+    "rules_validate": "Bestätigen",
+    "vs_online": "{{name}} VS {{opponent}}",
+    "vs_local": "{{name}} VS IRL-Freund",
+    "vs_bot": "{{name}} VS PPPB",
+    "vs_training": "{{name}} VS eine Wand"
   },
   "chat": {
     "placeholder": "Nachricht...",

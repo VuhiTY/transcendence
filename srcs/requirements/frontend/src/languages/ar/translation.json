@@ -144,7 +144,6 @@
     "no_room_available": ".لا توجد غرفة متاحة",
     "login_required": "يرجى تسجيل الدخول قبل اللعب",
     "press_space_clap": "!اضغط على \"مسافة\" للتصفيق",
-    "right_player_alt": "اللاعب الأيمن",
     "rules_ball_speed": "سرعة الكرة",
     "rules_paddle_speed": "سرعة المضرب",
     "rules_speed_very_slow": "بطيئة جداً",
@@ -155,7 +154,11 @@
     "rules_speed_snail": "حلزون",
     "rules_endless_mode": "الوضع اللانهائي",
     "rules_score_to_win": "النقاط للفوز",
-    "rules_validate": "تأكيد"
+    "rules_validate": "تأكيد",
+    "vs_online": "{{name}} VS {{opponent}}",
+    "vs_local": "{{name}} VS صديق واقعي",
+    "vs_bot": "{{name}} VS PPPB",
+    "vs_training": "{{name}} VS حائط"
   },
   "chat": {
     "placeholder": "رسالة...",

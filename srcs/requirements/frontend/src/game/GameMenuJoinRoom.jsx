@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
+import { useTranslation } from 'react-i18next';
 import getAny from "../backend_communication/Get";
 
 function GameMenuJoinRoom({ room }) {
+	const { t } = useTranslation();
 
-	const [txt, setTxt] = useState("Empty");
+	const [txt, setTxt] = useState(t('common.loading'));
 	const [username1, setUsername1] = useState("...");
 	const [username2, setUsername2] = useState("...");
 
@@ -28,22 +30,22 @@ function GameMenuJoinRoom({ room }) {
 
 		switch (room.gameMode) {
 			case 'online':
-				setTxt(username1 + " VS " + username2);
+				setTxt(t('game.vs_online', { name: username1, opponent: username2 }));
 
 				break;
 
 			case 'local':
-				setTxt(username1 + " VS IRL Friend"); //idk to change later ig
-				
-				break;
-			
-			case 'solo_bot':
-				setTxt(username1 + " VS PPPB");
+				setTxt(t('game.vs_local', { name: username1 }));
 
 				break;
-			
+
+			case 'solo_bot':
+				setTxt(t('game.vs_bot', { name: username1 }));
+
+				break;
+
 			case 'solo_training':
-				setTxt(username1 + " VS a wall.");
+				setTxt(t('game.vs_training', { name: username1 }));
 
 				break
 		}

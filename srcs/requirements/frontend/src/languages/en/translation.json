@@ -144,7 +144,6 @@
     "no_room_available": "No room available",
     "login_required": "Please log in before playing",
     "press_space_clap": "Press \"Space\" to clap!",
-    "right_player_alt": "Right Player",
     "rules_ball_speed": "Ball Speed",
     "rules_paddle_speed": "Paddle Speed",
     "rules_speed_very_slow": "Very Slow",
@@ -155,7 +154,11 @@
     "rules_speed_snail": "Snail",
     "rules_endless_mode": "Endless Mode",
     "rules_score_to_win": "Score to win",
-    "rules_validate": "Validate"
+    "rules_validate": "Validate",
+    "vs_online": "{{name}} VS {{opponent}}",
+    "vs_local": "{{name}} VS IRL Friend",
+    "vs_bot": "{{name}} VS PPPB",
+    "vs_training": "{{name}} VS a wall"
   },
   "chat": {
     "placeholder": "Message...",
