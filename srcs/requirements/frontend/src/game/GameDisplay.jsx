@@ -52,6 +52,8 @@ function GameDisplay({ onScoreUpdate, gameModeRO }) {
 		const ctx = canvas.getContext("2d");
 		console.log('Game mounted');
 
+		if (!socket.connected) socket.connect();
+		
 		setInterval(() => {
 			hue = (hue + 1) % 360;
 		}, 10 / FRAMERATE);
