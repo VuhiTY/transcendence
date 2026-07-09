@@ -36,7 +36,8 @@
     "password_label": "Mot de passe",
     "submit": "S'inscrire",
     "already_account": "Déjà un compte ?",
-    "login_link": "Se connecter"
+    "login_link": "Se connecter",
+	"login_fail": "Nom d'utilisateur/adresse email déjà pris.e"
   },
   "profile": {
     "title": "Profil",
@@ -56,9 +57,12 @@
     "upload_avatar": "Changer l'avatar",
     "update_success": "Profil mis à jour !",
     "update_error": "Erreur lors de la mise à jour.",
+    "error_occured": "Une erreur est survenue.",
     "achievements": "Succès",
     "achievement_locked": "Succès verrouillé",
-    "view_history": "Voir l'historique des matchs"
+    "view_history": "Voir l'historique des matchs",
+	"online_status": "En Ligne",
+	"offline_status": "Hors Ligne"
   },
   "friends": {
     "title": "Amis",
@@ -120,14 +124,30 @@
     "mode_online": "Mode Online",
     "room_game_mode": "Mode de jeu",
     "room_create": "Créer",
+    "room_join": "Rejoindre",
     "room_refresh": "Actualiser",
     "room_leave": "Quitter",
     "room_label": "Room #{{index}} — {{count}}/2 joueurs",
     "start": "Démarrer la partie !",
     "pause": "Pause",
     "resume": "Reprendre",
+	"back": "Retour",
     "end_game": "Terminer la partie",
-    "leave": "Quitter"
+    "leave": "Quitter",
+	"a_wall": "un mur.",
+	"rules_vslow": "Très Lent",
+	"rules_slow": "Lent",
+	"rules_default": "Par Défaut",
+	"rules_fast": "Rapide",
+	"rules_vfast": "Très Rapide",
+	"rules_snail": "Escargot",
+	"rules_endless": "Mode Infini",
+	"rules_stw": "Score Pour Gagner",
+	"rules_validate": "Valider",
+	"rules_pspeed": "Vitesse de la Raquette",
+	"rules_bspeed": "Vitesse de la Balle",
+	"rules_yes": "Oui",
+	"rules_no": "Non"
   },
   "chat": {
     "placeholder": "Message...",

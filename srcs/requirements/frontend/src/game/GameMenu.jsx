@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useRoom } from '../room/useRoom.js'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../AuthContext.jsx';
+import { useTranslation } from 'react-i18next'
 import GameRules from './GameRules.jsx'
 import GameDisplay from './GameDisplay.jsx'
 import GamePage from './GamePage.jsx'
@@ -12,6 +13,7 @@ import GameControls from './GameControls.jsx'
 import GameMenuJoinRoom from './GameMenuJoinRoom.jsx';
 
 function GameMenu() {
+	const { t } = useTranslation();
 	const { user } = useAuth();
 	const [roomStatus, setRoomStatus] = useState(sessionStorage.getItem('roomStatus') || null);
 	const { rooms, roomId, roomMsg, onRefresh, onCreate, onJoin, onLeave, players, spectators } = useRoom();
@@ -45,7 +47,7 @@ function GameMenu() {
 	function JoinRoom() {
 		return (
 			<div>
-				<button onClick={() => onRefresh()}>Refresh</button>
+				<button onClick={() => onRefresh()}>{t('game.room_refresh')}</button>
 				<div>
 					{/* <table className=''>
 						<thead></thead>
@@ -77,13 +79,13 @@ function GameMenu() {
 		return (
 			<div> {(gameMode === null) ?
 				(<div>
-					<button onClick={() => handleRoomStatus(null)}>Back</button>
-					<button onClick={() => handleGameMode("solo_training")}>Training Mode</button>
-					<button onClick={() => handleGameMode("solo_bot")}>PPPB Mode</button>
-					<button onClick={() => handleGameMode("local")}>Local Mode</button>
-					<button onClick={() => handleGameMode("online")}>Online Mode</button>
+					<button onClick={() => handleRoomStatus(null)}>{t('game.back')}</button>
+					<button onClick={() => handleGameMode("solo_training")}>{t('game.mode_training')}</button>
+					<button onClick={() => handleGameMode("solo_bot")}>{t('game.mode_pppb')}</button>
+					<button onClick={() => handleGameMode("local")}>{t('game.mode_local')}</button>
+					<button onClick={() => handleGameMode("online")}>{t('game.mode_online')}</button>
 				</div>) : (<div>
-					<button onClick={() => handleGameMode(null)}>Back</button>
+					<button onClick={() => handleGameMode(null)}>{t('game.back')}</button>
 					<GameRules settings={settings} setSettings={setSettings} validate={() => onCreate(gameMode, settings)} />
 				</div>)
 			} </div>
@@ -109,15 +111,15 @@ function GameMenu() {
 				<div> {(roomId === null) ? <div>
 					<div> {(roomStatus === null) ? (<div>
 
-						<button onClick={() => handleRoomStatus('hosting')}>Create</button>
-						<button onClick={() => handleRoomStatus('joining')}>Join</button>
+						<button onClick={() => handleRoomStatus('hosting')}>{t('game.room_create')}</button>
+						<button onClick={() => handleRoomStatus('joining')}>{t('game.room_join')}</button>
 
 					</div>) : (<div>
 
 						<div> {(roomStatus === 'hosting') ? (<div>
 								<CreateRoom />
 						</div>) : (<div>
-								<button onClick={() => handleRoomStatus(null)}>Back</button>
+								<button onClick={() => handleRoomStatus(null)}>{t('game.back')}</button>
 								<JoinRoom />
 						</div>)} </div>
 

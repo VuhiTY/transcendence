@@ -36,7 +36,8 @@
     "password_label": "Password",
     "submit": "Register",
     "already_account": "Already have an account?",
-    "login_link": "Log in"
+    "login_link": "Log in",
+	"login_fail": "Username/Email taken"
   },
   "profile": {
     "title": "Profile",
@@ -56,9 +57,12 @@
     "upload_avatar": "Change avatar",
     "update_success": "Profile updated!",
     "update_error": "Update failed.",
+    "error_occured": "An Error has occured.",
     "achievements": "Achievements",
     "achievement_locked": "Locked achievement",
-    "view_history": "View match history"
+    "view_history": "View match history",
+	"online_status": "Online",
+	"offline_status": "Offline"
   },
   "friends": {
     "title": "Friends",
@@ -120,14 +124,30 @@
     "mode_online": "Online Mode",
     "room_game_mode": "Game Mode",
     "room_create": "Create",
+    "room_join": "Join",
     "room_refresh": "Refresh",
     "room_leave": "Leave",
     "room_label": "Room #{{index}} — {{count}}/2 players",
-    "start": "Start the game!",
+    "start": "Start Game",
     "pause": "Pause",
     "resume": "Resume",
+	"back": "Back",
     "end_game": "End Game",
-    "leave": "Leave"
+    "leave": "Leave",
+	"a_wall": "a wall.",
+	"rules_vslow": "Very Slow",
+	"rules_slow": "Slow",
+	"rules_default": "Default",
+	"rules_fast": "Fast",
+	"rules_vfast": "Very Fast",
+	"rules_snail": "Snail",
+	"rules_endless": "Endless Mode",
+	"rules_stw": "Score To Win",
+	"rules_validate": "Validate",
+	"rules_pspeed": "Paddle Speed",
+	"rules_bspeed": "Ball Speed",
+	"rules_yes": "Yes",
+	"rules_no": "No"
   },
   "chat": {
     "placeholder": "Message...",

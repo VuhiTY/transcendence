@@ -90,7 +90,7 @@ function Home()
 									onChange={() => setSetUserInfo("profile")} hidden
 									/><label htmlFor="user_info_profile" className="shiny-btn"
 									style={{ "--base": "var(--color5)" }}>
-										Profile
+										{t('home.profile')}
 									</label>
 								</th>
 								<th>
@@ -99,7 +99,7 @@ function Home()
 									onChange={() => setSetUserInfo("play")} hidden
 									/><label htmlFor="user_info_play" className="shiny-btn"
 									style={{ "--base": "var(--color6)" }}>
-										Play
+										{t('home.play')}
 									</label>
 								</th>
 								<th>
@@ -108,13 +108,13 @@ function Home()
 									onChange={() => setSetUserInfo("friends")} hidden
 									/><label htmlFor="user_info_friends" className="shiny-btn"
 									style={{ "--base": "var(--color7)" }}>
-										Friends
+										{t('home.friends')}
 									</label>
 								</th>
 								<th>
 									<input type="radio" name="user_info" id="user_info_leaderboard"
 									value="leaderboard" checked={userInfo === "leaderboard"}
-									onChange={() => setUserInfo("leaderboard")} hidden
+									onChange={() => setSetUserInfo("leaderboard")} hidden
 									/><label htmlFor="user_info_leaderboard" className="shiny-btn"
 									style={{ "--base": "var(--color8)" }}>
 										{t('home.leaderboard')}

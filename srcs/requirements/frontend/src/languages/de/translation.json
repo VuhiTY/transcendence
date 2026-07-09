@@ -36,7 +36,8 @@
     "password_label": "Passwort",
     "submit": "Registrieren",
     "already_account": "Bereits ein Konto?",
-    "login_link": "Anmelden"
+    "login_link": "Anmelden",
+	"login_fail": "Benutzername/E-Mail besetzt"
   },
   "profile": {
     "title": "Profil",
@@ -56,9 +57,12 @@
     "upload_avatar": "Avatar ändern",
     "update_success": "Profil aktualisiert!",
     "update_error": "Aktualisierung fehlgeschlagen.",
+	"error_occured": "Ein Fehler ist aufgetreten",
     "achievements": "Erfolge",
     "achievement_locked": "Gesperrter Erfolg",
-    "view_history": "Spielverlauf ansehen"
+    "view_history": "Spielverlauf ansehen",
+	"online_status": "Online",
+	"offline_status": "Offline"
   },
   "friends": {
     "title": "Freunde",
@@ -120,14 +124,30 @@
     "mode_online": "Online-Modus",
     "room_game_mode": "Spielmodus",
     "room_create": "Erstellen",
+    "room_join": "Beitreten",
     "room_refresh": "Aktualisieren",
     "room_leave": "Verlassen",
     "room_label": "Raum #{{index}} — {{count}}/2 Spieler",
     "start": "Spiel starten!",
     "pause": "Pause",
     "resume": "Fortsetzen",
+	"back": "Zurück",
     "end_game": "Spiel beenden",
-    "leave": "Verlassen"
+    "leave": "Verlassen",
+	"a_wall": "Eine Wand.",
+	"rules_vslow": "Sehr Langsam",
+	"rules_slow": "Langsam",
+	"rules_default": "Standard",
+	"rules_fast": "Schnell",
+	"rules_vfast": "Sehr Schnell",
+	"rules_snail": "Schnecke",
+	"rules_endless": "Endlosmodus",
+	"rules_stw": "Siegespunkte",
+	"rules_validate": "Bestätigen",
+	"rules_pspeed": "Schlägergeschwindigkeit",
+	"rules_bspeed": "Ballgeschwindigkeit",
+	"rules_yes": "Ja",
+	"rules_no": "Nein"
   },
   "chat": {
     "placeholder": "Nachricht...",
