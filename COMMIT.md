@@ -1,5 +1,15 @@
 ### Commit extension for more description after each commit
 
+09.7.26 15h11
+# Fixed friend bug + added players usernames in rooms name + end screen
+Includes:
+Fixed a bug where you could be stuck watching a friend's profile as if you were obsessed
+Now the rooms name include the username of the player.s in it
+Now there's a small text at the end of the game next to the winner
+Next Step:
+- Merge ?
+- Css ugly pages
+
 08.7.26 21h49
 # Fixed username persistence + added game results + added avatars everywhere in the game !!!
 Includes:
