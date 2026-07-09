@@ -12,6 +12,7 @@
     "register": "Inscription",
     "profile": "Profil",
     "tournament": "Tournoi",
+    "leaderboard": "Classement",
     "friends": "Amis",
     "settings": "Paramètres",
     "dev_tools": "Outils Dev"
@@ -54,7 +55,9 @@
     "new_password": "Nouveau mot de passe",
     "upload_avatar": "Changer l'avatar",
     "update_success": "Profil mis à jour !",
-    "update_error": "Erreur lors de la mise à jour."
+    "update_error": "Erreur lors de la mise à jour.",
+    "achievements": "Succès",
+    "achievement_locked": "Succès verrouillé"
   },
   "friends": {
     "title": "Amis",
@@ -83,6 +86,15 @@
   "tournament": {
     "title": "Tournoi",
     "placeholder": "Tournoi, bientôt disponible."
+  },
+  "leaderboard": {
+    "title": "Classement",
+    "rank": "Rang",
+    "username": "Nom d'utilisateur",
+    "games_played": "Jouées",
+    "games_won": "Gagnées",
+    "win_rate": "Taux de victoire",
+    "empty": "Aucun joueur pour l'instant."
   },
   "errors": {
     "not_found_title": "404",

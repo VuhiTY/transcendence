@@ -13,6 +13,7 @@ function GameDisplay({ onScoreUpdate, gameModeRO }) {
 	const rightPaddle = useRef({ y: (CANVAS_HEIGHT / 2 - PADDLE_HEIGHT / 2) });
 	const ball = useRef({ x: CANVAS_WIDTH / 2, y: CANVAS_HEIGHT / 2, vx: 3, vy: 2, speed: BALL_SPEED });
 	const [paused, setPaused] = useState(false);
+	const [started, setStarted] = useState(false);
 	// const [gameMode, setGameMode] = useState("");
 
 
@@ -58,22 +59,36 @@ function GameDisplay({ onScoreUpdate, gameModeRO }) {
 			rightPaddle.current = state.rightPaddle;
 			onScoreUpdate(state.score);
 			setPaused(state.gameState.paused);
+			setStarted(state.gameState.started);
 
 			render(ctx, ball, leftPaddle, rightPaddle, state.gameMode, state.gameState.paused);
+		});
+
+		socket.on('gameOver', (state) => {
+			onScoreUpdate(state.score);
+			setStarted(false);
 		});
 
 		return () => {
 			console.log('Game unmounted')
 			socket.off('gameState'); // juste supprimer les listeners
+			socket.off('gameOver');
 		};
 	}, []);
 
+	function startGame() {
+		if (!socket.connected) socket.connect();
+		socket.emit("startGame");
+	}
+
 	return (
 		<div>
+			{started === false ? (
+			<button className='btn-game btn-start' onClick={() => startGame()}>Start Game</button>) : (
+			<button className='btn-game btn-neutral' onClick={() => socket.emit('pause', { id: user.id })}>{paused === true ? "Resume" : "Pause"}</button>
+			)}
 			<canvas ref={canvasRef} width={CANVAS_WIDTH} height={CANVAS_HEIGHT} />
 			<div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-			<button className='btn-game btn-neutral' onClick={() => socket.emit('pause', { id: user.id })}>{paused === true ? "Resume" : "Pause"}</button>
-			<h3>Press "Space" to clap !</h3>
 			</div>
 		</div>
 	);

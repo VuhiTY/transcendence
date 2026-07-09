@@ -17,7 +17,7 @@ export class Room {
     public rightPaddle: Paddle = { y: CANVAS_HEIGHT / 2 - PADDLE_HEIGHT / 2 };
     public score: Score = { leftPlayer: 0, rightPlayer: 0 };
     public keys: Keys = { w: false, s: false, up: false, down: false };
-    public gameState: GameState = { gameOver: false, paused: false };
+    public gameState: GameState = { gameOver: false, paused: false, started: false };
 	public gameMode: string = "";
 	public settings: Settings = { scoreToWin: 10, ballSpeed: 120, maxBallSpeed: 240, paddleSpeed: 480, endlessMode: false, set: false };
     public lastTime: number = Date.now();

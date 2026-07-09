@@ -1,5 +1,24 @@
 ### Commit extension for more description after each commit
 
+08.7.26 21h49
+# Fixed username persistence + added game results + added avatars everywhere in the game !!!
+Includes:
+Username/gamemode now persists after F5, the gamemode is now reset in the frontend when for a user who leaves a room and the game results are stored on the players profiles !
+Now in the game we can see the users' avatars, for the players AND the spectators
+Next Step:
+- CSS on the ugly pages
+- Add an end screen
+- Bug fixes
+
+08.7.26 21h27
+# Fixed username persistence + added game results !!!
+Includes:
+Username/gamemode now persists after F5, the gamemode is now reset in the frontend when for a user who leaves a room and the game results are stored on the players profiles !
+Next Step:
+- Merge
+- CSS on the ugly pages
+- Bug fixes
+
 08.7.26 02:27
 # Fixed game chat scrolling + some stylinggg
 Includes:

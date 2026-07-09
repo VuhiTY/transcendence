@@ -1,5 +1,6 @@
 import { WebSocketGateway, WebSocketServer, SubscribeMessage, ConnectedSocket, OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect } from '@nestjs/websockets';
 import { Server, Socket } from 'socket.io';
+import { eventBus } from "../app.events";
 import { UserService } from '../user/user.service';
 import { JwtService } from '@nestjs/jwt';
 
@@ -12,7 +13,10 @@ import { JwtService } from '@nestjs/jwt';
 export class EventsGateway implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect {
 	@WebSocketServer()
 	server!: Server;
-	constructor(private userService: UserService, private jwtService: JwtService) {}
+	constructor(
+		private userService: UserService, 
+		private jwtService: JwtService
+	) {}
 	private socketUsers = new Map<string, number>();
 	private disconnectTimers = new Map<number, ReturnType<typeof setTimeout>>();
 
@@ -55,6 +59,9 @@ export class EventsGateway implements OnGatewayInit, OnGatewayConnection, OnGate
 				if (user.roomId !== null) {
 					client.join(user.roomId);
 					client.data.roomId = user.roomId;
+					eventBus.emit("emit room", {
+							roomId: user.roomId
+					});
 				}
 				console.log('emit online to friends');
 				for (const friendId of user?.friends) {

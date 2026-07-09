@@ -15,12 +15,13 @@ function Profile() {
 	const { t } = useTranslation()
 	const fileInputRef = useRef(null)
 
-	const [profile,  setProfile]  = useState(null)
-	const [loading,  setLoading]  = useState(true)
-	const [error,    setError]    = useState(null)
-	const [feedback, setFeedback] = useState(null) // msg success / error
-	const [editing,  setEditing]  = useState(false)
-	const [form,     setForm]     = useState({ username: '', email: '', password: '' })
+	const [profile,      setProfile]      = useState(null)
+	const [loading,      setLoading]      = useState(true)
+	const [error,        setError]        = useState(null)
+	const [feedback,     setFeedback]     = useState(null) // msg success / error
+	const [editing,      setEditing]      = useState(false)
+	const [form,         setForm]         = useState({ username: '', email: '', password: '' })
+	const [achievements, setAchievements] = useState([])
 
 	// infos user connected form DB
 	useEffect(() => {
@@ -31,6 +32,13 @@ function Profile() {
 			})
 			.catch(e => setError(e.message))
 			.finally(() => setLoading(false))
+	}, [])
+
+	// achievements list (locked + unlocked)
+	useEffect(() => {
+		apiFetch('/achievements/myAchievements')
+			.then(setAchievements)
+			.catch(() => setAchievements([]))
 	}, [])
 
 	// if update or upload avatar
@@ -129,6 +137,25 @@ function Profile() {
 					</tbody>
 				</table>
 			</div>
+
+			{/* Achievements */}
+			{achievements.length > 0 && (
+				<div className="profile-achievements">
+					<h2>{t('profile.achievements')}</h2>
+					<div className="achievements-grid">
+						{achievements.map(a => (
+							<div
+								key={a.key}
+								className={`achievement-badge ${a.unlocked ? 'achievement-badge--unlocked' : 'achievement-badge--locked'}`}
+								title={a.unlocked ? a.description : t('profile.achievement_locked')}
+							>
+								<span className="achievement-badge-name">{a.name}</span>
+								{a.unlocked && <span className="achievement-badge-description">{a.description}</span>}
+							</div>
+						))}
+					</div>
+				</div>
+			)}
 
 			{/* Editing form*/}
 			{editing ? (

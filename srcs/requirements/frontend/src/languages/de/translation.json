@@ -12,6 +12,7 @@
     "register": "Registrieren",
     "profile": "Profil",
     "tournament": "Turnier",
+    "leaderboard": "Bestenliste",
     "friends": "Freunde",
     "settings": "Einstellungen",
     "dev_tools": "Entwickler-Tools"
@@ -54,7 +55,9 @@
     "new_password": "Neues Passwort",
     "upload_avatar": "Avatar ändern",
     "update_success": "Profil aktualisiert!",
-    "update_error": "Aktualisierung fehlgeschlagen."
+    "update_error": "Aktualisierung fehlgeschlagen.",
+    "achievements": "Erfolge",
+    "achievement_locked": "Gesperrter Erfolg"
   },
   "friends": {
     "title": "Freunde",
@@ -83,6 +86,15 @@
   "tournament": {
     "title": "Turnier",
     "placeholder": "Turnier, demnächst verfügbar."
+  },
+  "leaderboard": {
+    "title": "Bestenliste",
+    "rank": "Rang",
+    "username": "Benutzername",
+    "games_played": "Gespielt",
+    "games_won": "Gewonnen",
+    "win_rate": "Gewinnrate",
+    "empty": "Noch keine Spieler."
   },
   "errors": {
     "not_found_title": "404",

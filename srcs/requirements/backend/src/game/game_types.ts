@@ -25,6 +25,7 @@ export interface Keys {
 export interface GameState {
 	gameOver: boolean;
 	paused: boolean;
+	started: boolean;
 }
 
 export interface Settings {

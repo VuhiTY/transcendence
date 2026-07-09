@@ -9,6 +9,7 @@ function GameBleachers({ spectators = [] }) {
 	const spectamount = safeSpectators.length;
 	const MAX_VISIBLE = 6;
 	const [usernames, setUsernames] = useState({});
+	const [avatars, setAvatars] = useState({});
 
 	// title={usernames[id] ?? '...'}
 
@@ -17,6 +18,7 @@ function GameBleachers({ spectators = [] }) {
             if (id && !(id in usernames)) {
                 getAny(`/user/${id}`).then(user => {
                     setUsernames(prev => ({ ...prev, [id]: user.username }));
+					setAvatars(prev => ({ ...prev, [id]: user.avatar}));
                 });
             }
         });
@@ -27,9 +29,11 @@ function GameBleachers({ spectators = [] }) {
 			{safeSpectators.slice(0, MAX_VISIBLE).map((id, i) => (
 				<div key={id} className="seat" title={usernames[id] ?? '...'}>
 					{i % 2 == 0 ? (
-						<img src={freddyGif} alt={usernames[id] ?? 'spectator'} />
+						<img src={avatars[id] ? `/backend${avatars[id]}` : freddyGif} alt={usernames[id] ?? 'spectator'} />
+						// <img src={freddyGif} alt={usernames[id] ?? 'spectator'} />
 					) : (
-						<img src={freddyGoat} alt={usernames[id] ?? 'spectator'} />
+						<img src={avatars[id] ? `/backend${avatars[id]}` : freddyGoat} alt={usernames[id] ?? 'spectator'} />
+						// <img src={freddyGoat} alt={usernames[id] ?? 'spectator'} />
 					)}
 				</div>
 			))}
