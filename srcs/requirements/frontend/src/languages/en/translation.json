@@ -3,7 +3,9 @@
     "back": "← Back",
     "back_home": "← Back to home",
     "loading": "Loading...",
-    "coming_soon": "Coming soon."
+    "coming_soon": "Coming soon.",
+    "yes": "Yes",
+    "no": "No"
   },
   "home": {
     "title": "Transcendence",
@@ -15,7 +17,12 @@
     "leaderboard": "Leaderboard",
     "friends": "Friends",
     "settings": "Settings",
-    "dev_tools": "Dev Tools"
+    "dev_tools": "Dev Tools",
+    "marquee": "★ WELCOME TO TRANSCENDENCE ★ NOW LOADING PLAYER DATA... ★ HIGH SCORES UPDATED ★ CHALLENGE A FRIEND ★"
+  },
+  "footer": {
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy"
   },
   "login": {
     "title": "Login",
@@ -72,7 +79,9 @@
     "your_friends": "My friends",
     "delete": "Remove",
     "no_pending": "No pending requests.",
-    "no_friends": "No friends yet."
+    "no_friends": "No friends yet.",
+    "status_online": "online",
+    "status_offline": "offline"
   },
   "user": {
     "games_played": "Games played",
@@ -111,7 +120,9 @@
   "errors": {
     "not_found_title": "404",
     "not_found_message": "Page not found.",
-    "back_home": "← Back to home"
+    "not_found_tooltip": "How Annoying!",
+    "back_home": "← Back to home",
+    "generic": "An error has occurred."
   },
   "game": {
     "mode_pppb": "PPPB Mode",
@@ -122,12 +133,34 @@
     "room_create": "Create",
     "room_refresh": "Refresh",
     "room_leave": "Leave",
+    "room_join": "Join",
     "room_label": "Room #{{index}} — {{count}}/2 players",
     "start": "Start the game!",
     "pause": "Pause",
     "resume": "Resume",
     "end_game": "End Game",
-    "leave": "Leave"
+    "leave": "Leave",
+    "back": "Back",
+    "no_room_available": "No room available",
+    "login_required": "Please log in before playing",
+    "press_space_clap": "Press \"Space\" to clap!",
+    "rules_ball_speed": "Ball Speed",
+    "rules_paddle_speed": "Paddle Speed",
+    "rules_speed_very_slow": "Very Slow",
+    "rules_speed_slow": "Slow",
+    "rules_speed_default": "Default",
+    "rules_speed_fast": "Fast",
+    "rules_speed_very_fast": "Very Fast",
+    "rules_speed_snail": "Snail",
+    "rules_endless_mode": "Endless Mode",
+    "rules_score_to_win": "Score to win",
+    "rules_validate": "Validate",
+    "vs_online": "{{name}} VS {{opponent}}",
+    "vs_local": "{{name}} VS IRL Friend",
+    "vs_bot": "{{name}} VS PPPB",
+    "vs_training": "{{name}} VS a wall",
+    "winner_left": "← WINNER",
+    "winner_right": "WINNER →"
   },
   "chat": {
     "placeholder": "Message...",

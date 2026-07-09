@@ -114,7 +114,7 @@ function Friends() {
 							onClick={() => navigate(`/user/${f.username}`)}
 							alt={f.username}
 						/>
-						<span className="friends-name">{f.username} - {listStatus?.get(f.username) ?? 'offline'}</span>
+						<span className="friends-name">{f.username} - {t(listStatus?.get(f.username) === 'online' ? 'friends.status_online' : 'friends.status_offline')}</span>
 						{awaiting == true ?
 						<button>. . .</button>
 						:
