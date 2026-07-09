@@ -107,3 +107,22 @@ export function render(ctx, ball, leftPaddle, rightPaddle, gameMode, isPaused) {
 		ctx.fillRect(CANVAS_WIDTH / 2 + 20, CANVAS_HEIGHT / 2 - (PADDLE_HEIGHT / 2), PADDLE_WIDTH, PADDLE_HEIGHT);
 	}*/
 }
+
+export function renderEndScreen(ctx, hue, text, h, w, side) {    
+    ctx.font = "60px Comic Sans MS";
+    ctx.textBaseline = "middle";
+    
+    const textWidth = ctx.measureText(text).width;
+    
+    const finalW = side === "left" 
+        ? w + textWidth / 2 + 10   // à droite de la raquette gauche
+        : w - textWidth / 2 - 10;  // à gauche de la raquette droite
+    
+    ctx.fillStyle = `hsl(${hue}, 100%, 50%)`;
+    ctx.textAlign = "center";
+    ctx.fillText(text, finalW, h);
+    
+    // reset
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+}

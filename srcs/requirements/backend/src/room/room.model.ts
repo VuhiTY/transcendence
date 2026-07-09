@@ -25,6 +25,7 @@ export class Room {
 	public resetPending: boolean = false;
 	public endGame: boolean = false;
 	public gameEnded: boolean = false;
+	public resetTimeout: ReturnType<typeof setTimeout> | null = null;
 
 	private players!: Group;
 	private spectators: Group = new Group(10);

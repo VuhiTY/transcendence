@@ -244,7 +244,13 @@ export class GameGateway {
 		if (!socket.data.roomId) return ;
 		const room = this.roomService.findOne(socket.data.roomId);
 		if (room === undefined) return ;
-        if (room.gameInterval) return; // déjà lancé
+		if (room.gameInterval) return; // déjà lancé
+
+		if (room.resetTimeout) {
+			clearTimeout(room.resetTimeout);
+			room.resetTimeout = null;
+		}
+		room.resetPending = false;
 
 		room.ball = { 
 			x: CANVAS_WIDTH / 2, 
@@ -276,7 +282,7 @@ export class GameGateway {
 			if (room.gameState.gameOver && !room.gameState.paused) {
 				if (!room.resetPending) {
 					room.resetPending = true;
-					setTimeout(() => {
+					room.resetTimeout = setTimeout(() => {
 						room.ball = {
 							x: CANVAS_WIDTH / 2,
 							y: CANVAS_HEIGHT / 2,
@@ -288,6 +294,7 @@ export class GameGateway {
 						// room.rightPaddle = { y: CANVAS_HEIGHT / 2 - PADDLE_HEIGHT / 2 };
 						room.gameState.gameOver = false;
 						room.resetPending = false;
+						room.resetTimeout = null;
 					}, 2000);
 				}
 			}

@@ -8,6 +8,8 @@ import GameHeaderLocal from "./GameHeader_GameModes/GameHeaderLocal"
 import { useRoom } from '../room/useRoom'
 import getAny from '../backend_communication/Get'
 
+const DEFAULT_AVATAR = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='35' r='22' fill='%23aaa'/><ellipse cx='50' cy='85' rx='35' ry='25' fill='%23aaa'/></svg>`
+
 function GameHeader({ score, gameMode, players }) {
 	const p1 = useRef({ name: "SALAMI" }); // to update later so its the actual players names/scores
 	const p2 = useRef({ name: "AAAAA" }); // to update later so its the actual players names/scores
@@ -15,6 +17,7 @@ function GameHeader({ score, gameMode, players }) {
 	const [username2, setUsername2] = useState("...");
 	const [avatar1, setAvatar1] = useState(null);
 	const [avatar2, setAvatar2] = useState(null);
+	const rand = useRef(Math.random());
 
 	useEffect(() => {
 		if (players[0]) {
@@ -38,7 +41,7 @@ function GameHeader({ score, gameMode, players }) {
 		<div className="game-header">
 			<div className="game-header-p1">
 				<div className="avatar avatar-p1">
-					<img src={avatar1 ? `/backend${avatar1}` : freddyGif} alt="player 1 " />
+					<img src={avatar1 ? `/backend${avatar1}` : (rand.current > 0.1 ? DEFAULT_AVATAR : freddyGif)} alt="player 1 " />
 				</div>
 				{/* <span className='p-name p1-name'>{p1.current.name}</span> */}
 				<span className='p-name p1-name'>{username1}</span>
@@ -63,13 +66,13 @@ function GameHeader({ score, gameMode, players }) {
 				) : (
 					<div>
 						{gameMode == "local" ? (
-							<GameHeaderLocal />
+							<GameHeaderLocal username={username1} avatar={avatar1} rand={rand.current} />
 						) : (
 							<div className="game-header-p2">
 								{/* <span className='p-name p2-name'>{p2.current.name}</span> */}
 								<span className='p-name p2-name'>{username2}</span>
 								<div className="avatar avatar-p2">
-									<img src={avatar2 ? `/backend${avatar2}` : freddyGoat} alt="player 2 " />
+									<img src={avatar2 ? `/backend${avatar2}` : (rand.current > 0.1 ? DEFAULT_AVATAR : freddyGoat)} alt="player 2 " />
 								</div>
 							</div>
 						)}
