@@ -57,7 +57,8 @@
     "update_success": "!تم تحديث الملف الشخصي",
     "update_error": ".فشل التحديث",
     "achievements": "الإنجازات",
-    "achievement_locked": "إنجاز مغلق"
+    "achievement_locked": "إنجاز مغلق",
+    "view_history": "عرض سجل المباريات"
   },
   "friends": {
     "title": "الأصدقاء",
@@ -95,6 +96,17 @@
     "games_won": "الأدوار المربوحة",
     "win_rate": "نسبة الفوز",
     "empty": ".لا يوجد لاعبون بعد"
+  },
+  "history": {
+    "title": "سجل المباريات",
+    "opponent": "الخصم",
+    "score": "النتيجة",
+    "result": "النتيجة النهائية",
+    "result_win": "فوز",
+    "result_loss": "خسارة",
+    "mode": "الوضع",
+    "date": "التاريخ",
+    "empty": ".لم تُلعب أي مباراة بعد"
   },
   "errors": {
     "not_found_title": "404",

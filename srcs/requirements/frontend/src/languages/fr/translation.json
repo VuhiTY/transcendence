@@ -57,7 +57,8 @@
     "update_success": "Profil mis à jour !",
     "update_error": "Erreur lors de la mise à jour.",
     "achievements": "Succès",
-    "achievement_locked": "Succès verrouillé"
+    "achievement_locked": "Succès verrouillé",
+    "view_history": "Voir l'historique des matchs"
   },
   "friends": {
     "title": "Amis",
@@ -95,6 +96,17 @@
     "games_won": "Gagnées",
     "win_rate": "Taux de victoire",
     "empty": "Aucun joueur pour l'instant."
+  },
+  "history": {
+    "title": "Historique des matchs",
+    "opponent": "Adversaire",
+    "score": "Score",
+    "result": "Résultat",
+    "result_win": "Victoire",
+    "result_loss": "Défaite",
+    "mode": "Mode",
+    "date": "Date",
+    "empty": "Aucun match joué pour l'instant."
   },
   "errors": {
     "not_found_title": "404",

@@ -57,7 +57,8 @@
     "update_success": "Profil aktualisiert!",
     "update_error": "Aktualisierung fehlgeschlagen.",
     "achievements": "Erfolge",
-    "achievement_locked": "Gesperrter Erfolg"
+    "achievement_locked": "Gesperrter Erfolg",
+    "view_history": "Spielverlauf ansehen"
   },
   "friends": {
     "title": "Freunde",
@@ -95,6 +96,17 @@
     "games_won": "Gewonnen",
     "win_rate": "Gewinnrate",
     "empty": "Noch keine Spieler."
+  },
+  "history": {
+    "title": "Spielverlauf",
+    "opponent": "Gegner",
+    "score": "Punktestand",
+    "result": "Ergebnis",
+    "result_win": "Sieg",
+    "result_loss": "Niederlage",
+    "mode": "Modus",
+    "date": "Datum",
+    "empty": "Noch keine Spiele gespielt."
   },
   "errors": {
     "not_found_title": "404",

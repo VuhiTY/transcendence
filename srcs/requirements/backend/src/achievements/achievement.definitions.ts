@@ -19,5 +19,5 @@ export const ACHIEVEMENTS: achievement[] = [
 	{ key: 'fifty_wins', name: 'Champion', description: 'Win 50 games', check: stats => stats.gamesWon >= 50 },
 	{ key: 'ten_score', name: 'Minimum wage', description: 'Reach a total score of 10', check: stats => stats.totalScore >= 10},
 	{ key: 'fortytwo_score', name: 'Rubber duck', description: 'Reach a total score of 42', check: stats => stats.totalScore >= 42 },
-	{ key: 'hundred_score', name: 'Numbers go up', description: 'Reach a total score of 100', check: stats => stats.totalScore >= 100 },
+	{ key: 'hundred_score', name: 'hehe number go up', description: 'Reach a total score of 100', check: stats => stats.totalScore >= 100 },
 ];

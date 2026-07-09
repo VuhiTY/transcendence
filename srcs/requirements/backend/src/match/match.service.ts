@@ -16,9 +16,14 @@ export class matchService {
 	}
 
 	async getHistory(userId: number) {
-		return this.prisma.match.findMany({ 
+		return this.prisma.match.findMany({
 			where: { OR:[{ player1Id: userId }, { player2Id: userId }] },
-			orderBy: { overAt: 'desc' }
+			orderBy: { overAt: 'desc' },
+			include: {
+				player1: { select: { username: true, avatarPath: true } },
+				player2: { select: { username: true, avatarPath: true } },
+				winner:  { select: { username: true, avatarPath: true } }
+			}
 		})
 	}
 }

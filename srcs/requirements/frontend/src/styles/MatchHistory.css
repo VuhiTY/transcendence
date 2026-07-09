@@ -1,0 +1,20 @@
+.history-opponent-name {
+	color: var(--text-h);
+}
+
+.history-result-badge {
+	padding: 0.15rem 0.6rem;
+	border-radius: 999px;
+	font-size: 0.85rem;
+	font-weight: bold;
+}
+
+.history-result-badge--win {
+	background: rgba(76, 175, 80, 0.15);
+	color: #4caf50;
+}
+
+.history-result-badge--loss {
+	background: rgba(244, 67, 54, 0.15);
+	color: #f44336;
+}

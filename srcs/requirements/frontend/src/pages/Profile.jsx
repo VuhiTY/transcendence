@@ -157,6 +157,9 @@ function Profile() {
 				</div>
 			)}
 
+			{/* Match history link */}
+			<Link to="/history" className="btn-profile btn-edit">{t('profile.view_history')}</Link>
+
 			{/* Editing form*/}
 			{editing ? (
 				<div className="profile-edit">

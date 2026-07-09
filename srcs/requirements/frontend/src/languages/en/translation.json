@@ -57,7 +57,8 @@
     "update_success": "Profile updated!",
     "update_error": "Update failed.",
     "achievements": "Achievements",
-    "achievement_locked": "Locked achievement"
+    "achievement_locked": "Locked achievement",
+    "view_history": "View match history"
   },
   "friends": {
     "title": "Friends",
@@ -95,6 +96,17 @@
     "games_won": "Won",
     "win_rate": "Win rate",
     "empty": "No players yet."
+  },
+  "history": {
+    "title": "Match History",
+    "opponent": "Opponent",
+    "score": "Score",
+    "result": "Result",
+    "result_win": "Win",
+    "result_loss": "Loss",
+    "mode": "Mode",
+    "date": "Date",
+    "empty": "No matches played yet."
   },
   "errors": {
     "not_found_title": "404",

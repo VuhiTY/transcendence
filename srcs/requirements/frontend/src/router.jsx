@@ -7,6 +7,7 @@ import GamePage from './game/GamePage.jsx'
 import Profile from './pages/Profile.jsx'
 import Friends from './pages/Friends.jsx'
 import Leaderboard from './pages/Leaderboard.jsx'
+import MatchHistory from './pages/MatchHistory.jsx'
 import UserPage from './pages/UserPage.jsx'
 import NotFound from './pages/NotFound.jsx'
 import FetcherPage from './pages/FetcherPage.jsx'
@@ -31,6 +32,7 @@ function Router()
 				<Route path="/profile" element={<Profile />} />
 				<Route path="/friends" element={<Friends />} />
 				<Route path="/leaderboard" element={<Leaderboard />} />
+				<Route path="/history" element={<MatchHistory />} />
 				<Route path="/user/:username" element={<UserPage />} />
 				<Route path="/fetcher" element={<FetcherPage />} />
 				<Route path="/terms" element={<TermsOfService />} />
