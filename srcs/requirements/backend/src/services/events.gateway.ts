@@ -150,7 +150,7 @@ export class EventsGateway implements OnGatewayInit, OnGatewayConnection, OnGate
 
 	afterInit() {
 		// Broadcast a message every 2 seconds
-		setInterval(() => {
+		/*setInterval(() => {
 			this.server.emit('message', {
 				type: 'health_check',
 				payload: {
@@ -164,6 +164,6 @@ export class EventsGateway implements OnGatewayInit, OnGatewayConnection, OnGate
 					//array: this.users
 				}
 			});
-		}, 2000);
+		}, 2000);*/
 	}
 }

@@ -32,6 +32,14 @@ export class GameGateway {
 			console.log("gateway detected a room emit:", data.roomId);
 			this.emitRoom(data.roomId);
 		});
+		eventBus.on("achievement", (data: any) => {
+			console.log("EMIT ACHIEVEMENT");
+			this.server.to(`user:${data.userId}`).emit('banner', {
+				payload: {
+					message: data.message
+				}
+			});
+		});
     }
 
 	@SubscribeMessage("getRoom")

@@ -19,6 +19,7 @@ function GameHeader({ score, gameMode, players }) {
 	useEffect(() => {
 		if (players[0]) {
 			getAny(`/user/${players[0]}`).then(user => {
+				if (!user) return ;
 				setUsername1(user.username);
 				setAvatar1(user.avatar);
 			});
@@ -29,6 +30,7 @@ function GameHeader({ score, gameMode, players }) {
 	useEffect(() => {
 		if (players[1]) {
 			getAny(`/user/${players[1]}`).then(user => {
+				if (!user) return ;
 				setUsername2(user.username);
 				setAvatar2(user.avatar);
 			});		}

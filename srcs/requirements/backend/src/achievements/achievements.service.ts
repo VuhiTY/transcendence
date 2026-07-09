@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { ACHIEVEMENTS, achievement } from './achievement.definitions';
+import { eventBus } from "../app.events";
 
 @Injectable()
 export class AchievementsService {
@@ -14,6 +15,13 @@ export class AchievementsService {
 		const newAchievement = ACHIEVEMENTS.filter(a => !user.achievements.includes(a.key) && a.check(stats));
 		if (newAchievement.length === 0) return [];
 
+		for(const achievement of newAchievement) {
+			console.log(`achievement unlocked: ${achievement?.name}`);
+			eventBus.emit("achievement", {
+				userId: String(userId),
+				message: `Achievement unlocked: ${achievement?.name}`
+			});
+		}
 		await this.prisma.user.update({
 			where: { id: userId },
 			data: { achievements: { push: newAchievement.map(a => a.key) } }

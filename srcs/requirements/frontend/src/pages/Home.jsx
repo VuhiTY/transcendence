@@ -13,6 +13,7 @@ import Leaderboard from './Leaderboard.jsx'
 import GameMenu from '../game/GameMenu'
 import ColorShuffle from './ColorShuffle'
 import { useRoom } from '../room/useRoom.js';
+import Banner from './Banner'
 
 
 // Home page — entry point of the app
@@ -22,15 +23,23 @@ function Home()
 	const { user } = useAuth();
 	const { t } = useTranslation();
 	const [userInfo, setUserInfo] = useState(sessionStorage.getItem('userInfo') || 'profile');
+	const [bannerList, setBannerList] = useState([]);
+	const [bannerdefault, setBannerDefault] = useState([]);
 	// const [userInfo, setUserInfo] = useState("profile");
 
 	useEffect(() => {
+		/*if (!socket.connected) socket.connect();
+		socket.on('banner', () => {
+			setBannerList
+		});*/
+
 		const colors = setInterval(() => {
 			ColorShuffle();
 		}, 1000 * 10);
 
 		return (() => {
 			clearInterval(colors);
+			//socket.off('banner');
 		});
 	}, []);
 
@@ -56,11 +65,12 @@ function Home()
 		<div className="portal-frame container-fluid">
 			<span className="screw tl" /><span className="screw tr" />
 			<span className="screw bl" /><span className="screw br" />
-			<div className="marquee-bar">
+			{/*<div className="marquee-bar">
 				<div className="marquee-track">
 					★ WELCOME TO TRANSCENDENCE ★ NOW LOADING PLAYER DATA... ★ HIGH SCORES UPDATED ★ CHALLENGE A FRIEND ★
 				</div>
-			</div>
+			</div>*/}
+			<Banner />
 
 			<div className="row center-column g-0">
 				<div className="col-12 col-lg-12 p-5">
