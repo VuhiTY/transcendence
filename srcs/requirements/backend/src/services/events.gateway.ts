@@ -64,10 +64,10 @@ export class EventsGateway implements OnGatewayInit, OnGatewayConnection, OnGate
 					});
 				}
 				console.log('emit online to friends');
-				for (const [friendId] of this.userService.findAll()) {
+				for (const friendId of user?.friends) {
 					console.log(friendId);
 					this.server.to(`user:${friendId}`).emit("status", {
-						userId: user.id,
+						username: user.username,
 						status: "online",
 					});
 				}
@@ -103,10 +103,10 @@ export class EventsGateway implements OnGatewayInit, OnGatewayConnection, OnGate
 				const timer = setTimeout(() => {
 					console.log("killing user", userId);
 					console.log('emit offline to friends');
-					for (const [friendId] of this.userService.findAll()) {
+					for (const friendId of user?.friends) {
 						console.log(friendId);
 						this.server.to(`user:${friendId}`).emit("status", {
-							userId: user.id,
+							username: user.username,
 							status: "offline",
 						});
 					}
@@ -129,19 +129,24 @@ export class EventsGateway implements OnGatewayInit, OnGatewayConnection, OnGate
 		}
 	}
 
-	/*@SubscribeMessage("subscribeToPresence")
+	@SubscribeMessage("friendStatus")
 	handleSubscribe(@ConnectedSocket() client: Socket) {
+		console.log("received friend status");
 		const userId = this.getUserId(client);
-
 		if (!userId) return;
-
-		client.join(`user:${userId}`);
-
 		const user = this.userService.findOne(userId);
-
-		// add this somewhere in the code to fix the page reloading problem yay
-		// if (user.roomId !=== null ) { client.join(user.roomId); client.data.roomId = user.roomId; }
-	}*/
+		if (!user) return ;
+		for (const friendId of user?.friends) {
+			const friend = this.userService.findOne(friendId);
+			if (friend) {
+				console.log(userId, "thinks", friendId, ":", friend.username, "is online");
+				this.server.to(`user:${userId}`).emit("status", {
+					username: friend.username,
+					status: "online",
+				});
+			} else console.log(userId, "thinks", friendId, "is offline");
+		}
+	}
 
 	afterInit() {
 		// Broadcast a message every 2 seconds
