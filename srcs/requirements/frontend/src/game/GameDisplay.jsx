@@ -92,8 +92,8 @@ function GameDisplay({ onScoreUpdate, gameModeRO }) {
 				hue = (hue + 1) % 360;
 				console.log("left :", score.current.leftPlayer, "right :", score.current.rightPlayer)
 				state.score.leftPlayer > state.score.rightPlayer ? 
-					renderEndScreen(ctx, hue, "← WINNER", leftPaddle.current.y + (PADDLE_HEIGHT / 2), PADDLE_SPACING + 10, "left") :
-					renderEndScreen(ctx, hue, "WINNER →", rightPaddle.current.y + (PADDLE_HEIGHT / 2), CANVAS_WIDTH - PADDLE_SPACING - 10, "right");
+					renderEndScreen(ctx, hue, "← " + t("game.winner"), leftPaddle.current.y + (PADDLE_HEIGHT / 2), PADDLE_SPACING + 10, "left") :
+					renderEndScreen(ctx, hue, t("game.winner") + " →", rightPaddle.current.y + (PADDLE_HEIGHT / 2), CANVAS_WIDTH - PADDLE_SPACING - 10, "right");
 			}, 1000 / FRAMERATE);
 
 			endIntervalRef.current = endInterval;

@@ -135,6 +135,7 @@
     "end_game": "Terminer la partie",
     "leave": "Quitter",
 	"a_wall": "un mur.",
+	"winner": "IL GAGNE",
 	"rules_vslow": "Très Lent",
 	"rules_slow": "Lent",
 	"rules_default": "Par Défaut",

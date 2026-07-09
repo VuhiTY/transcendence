@@ -135,6 +135,7 @@
     "end_game": "Spiel beenden",
     "leave": "Verlassen",
 	"a_wall": "Eine Wand.",
+	"winner": "GEWINNNER",
 	"rules_vslow": "Sehr Langsam",
 	"rules_slow": "Langsam",
 	"rules_default": "Standard",

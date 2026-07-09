@@ -135,6 +135,7 @@
     "end_game": "End Game",
     "leave": "Leave",
 	"a_wall": "a wall.",
+	"winner": "WINNER",
 	"rules_vslow": "Very Slow",
 	"rules_slow": "Slow",
 	"rules_default": "Default",
