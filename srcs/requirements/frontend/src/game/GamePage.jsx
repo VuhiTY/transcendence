@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import '../styles/GamePage.css'
 import GameBleachers from './GameBleachers'
 import GameChat from './GameChat'
@@ -6,6 +7,7 @@ import GameHeader from './GameHeader'
 import GameDisplay from './GameDisplay'
 
 function GamePage({ gameMode, players, spectators, roomId }) {
+	const { t } = useTranslation();
 	const [score, setScore] = useState({ leftPlayer: 0, rightPlayer: 0 });
 
 	return (
@@ -17,7 +19,7 @@ function GamePage({ gameMode, players, spectators, roomId }) {
 			</div>
 			<GameBleachers spectators={spectators} />
 			<GameChat roomId={roomId} />
-			<h3>Press "Space" to clap !</h3>
+			<h3>{t('game.press_space_clap')}</h3>
 		</div>
 	);
 }

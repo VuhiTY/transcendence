@@ -3,7 +3,9 @@
     "back": "← Zurück",
     "back_home": "← Zurück zur Startseite",
     "loading": "Wird geladen...",
-    "coming_soon": "Demnächst verfügbar."
+    "coming_soon": "Demnächst verfügbar.",
+    "yes": "Ja",
+    "no": "Nein"
   },
   "home": {
     "title": "Transcendence",
@@ -15,7 +17,12 @@
     "leaderboard": "Bestenliste",
     "friends": "Freunde",
     "settings": "Einstellungen",
-    "dev_tools": "Entwickler-Tools"
+    "dev_tools": "Entwickler-Tools",
+    "marquee": "★ WILLKOMMEN BEI TRANSCENDENCE ★ SPIELERDATEN WERDEN GELADEN... ★ BESTENLISTE AKTUALISIERT ★ FORDERE EINEN FREUND HERAUS ★"
+  },
+  "footer": {
+    "terms": "Nutzungsbedingungen",
+    "privacy": "Datenschutzrichtlinie"
   },
   "login": {
     "title": "Anmelden",
@@ -72,7 +79,9 @@
     "your_friends": "Meine Freunde",
     "delete": "Entfernen",
     "no_pending": "Keine ausstehenden Anfragen.",
-    "no_friends": "Noch keine Freunde."
+    "no_friends": "Noch keine Freunde.",
+    "status_online": "online",
+    "status_offline": "offline"
   },
   "user": {
     "games_played": "Gespielte Partien",
@@ -111,7 +120,9 @@
   "errors": {
     "not_found_title": "404",
     "not_found_message": "Seite nicht gefunden.",
-    "back_home": "← Zurück zur Startseite"
+    "not_found_tooltip": "Wie nervig!",
+    "back_home": "← Zurück zur Startseite",
+    "generic": "Ein Fehler ist aufgetreten."
   },
   "game": {
     "mode_pppb": "PPPB-Modus",
@@ -122,12 +133,29 @@
     "room_create": "Erstellen",
     "room_refresh": "Aktualisieren",
     "room_leave": "Verlassen",
+    "room_join": "Beitreten",
     "room_label": "Raum #{{index}} — {{count}}/2 Spieler",
     "start": "Spiel starten!",
     "pause": "Pause",
     "resume": "Fortsetzen",
     "end_game": "Spiel beenden",
-    "leave": "Verlassen"
+    "leave": "Verlassen",
+    "back": "Zurück",
+    "no_room_available": "Kein Raum verfügbar",
+    "login_required": "Bitte melde dich an, bevor du spielst",
+    "press_space_clap": "Drücke „Leertaste“ zum Klatschen!",
+    "right_player_alt": "Rechter Spieler",
+    "rules_ball_speed": "Ballgeschwindigkeit",
+    "rules_paddle_speed": "Schlägergeschwindigkeit",
+    "rules_speed_very_slow": "Sehr langsam",
+    "rules_speed_slow": "Langsam",
+    "rules_speed_default": "Standard",
+    "rules_speed_fast": "Schnell",
+    "rules_speed_very_fast": "Sehr schnell",
+    "rules_speed_snail": "Schnecke",
+    "rules_endless_mode": "Endlosmodus",
+    "rules_score_to_win": "Punkte zum Gewinnen",
+    "rules_validate": "Bestätigen"
   },
   "chat": {
     "placeholder": "Nachricht...",

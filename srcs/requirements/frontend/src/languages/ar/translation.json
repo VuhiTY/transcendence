@@ -3,7 +3,9 @@
     "back": "→ رجوع",
     "back_home": "→ العودة إلى الرئيسية",
     "loading": "جارٍ التحميل...",
-    "coming_soon": "قريباً."
+    "coming_soon": "قريباً.",
+    "yes": "نعم",
+    "no": "لا"
   },
   "home": {
     "title": "Transcendence",
@@ -15,7 +17,12 @@
     "leaderboard": "لوحة المتصدرين",
     "friends": "الأصدقاء",
     "settings": "الإعدادات",
-    "dev_tools": "أدوات المطور"
+    "dev_tools": "أدوات المطور",
+    "marquee": "★ !مرحباً بك في Transcendence ★ جارٍ تحميل بيانات اللاعب... ★ تم تحديث أعلى النتائج ★ تحدَّ صديقاً ★"
+  },
+  "footer": {
+    "terms": "شروط الخدمة",
+    "privacy": "سياسة الخصوصية"
   },
   "login": {
     "title": "تسجيل الدخول",
@@ -72,7 +79,9 @@
     "your_friends": "أصدقائي",
     "delete": "حذف",
     "no_pending": ".لا توجد طلبات معلقة",
-    "no_friends": ".لا يوجد أصدقاء بعد"
+    "no_friends": ".لا يوجد أصدقاء بعد",
+    "status_online": "متصل",
+    "status_offline": "غير متصل"
   },
   "user": {
     "games_played": "الأدوار الملعوبة",
@@ -111,7 +120,9 @@
   "errors": {
     "not_found_title": "404",
     "not_found_message": "الصفحة غير موجودة.",
-    "back_home": "→ العودة إلى الرئيسية"
+    "not_found_tooltip": "!يا للإزعاج",
+    "back_home": "→ العودة إلى الرئيسية",
+    "generic": ".حدث خطأ ما"
   },
   "game": {
     "mode_pppb": "وضع PPPB",
@@ -122,12 +133,29 @@
     "room_create": "إنشاء",
     "room_refresh": "تحديث",
     "room_leave": "مغادرة",
+    "room_join": "انضمام",
     "room_label": "غرفة #{{index}} — {{count}}/2 لاعبين",
     "start": "!ابدأ اللعبة",
     "pause": "إيقاف مؤقت",
     "resume": "استئناف",
     "end_game": "إنهاء اللعبة",
-    "leave": "مغادرة"
+    "leave": "مغادرة",
+    "back": "رجوع",
+    "no_room_available": ".لا توجد غرفة متاحة",
+    "login_required": "يرجى تسجيل الدخول قبل اللعب",
+    "press_space_clap": "!اضغط على \"مسافة\" للتصفيق",
+    "right_player_alt": "اللاعب الأيمن",
+    "rules_ball_speed": "سرعة الكرة",
+    "rules_paddle_speed": "سرعة المضرب",
+    "rules_speed_very_slow": "بطيئة جداً",
+    "rules_speed_slow": "بطيئة",
+    "rules_speed_default": "افتراضية",
+    "rules_speed_fast": "سريعة",
+    "rules_speed_very_fast": "سريعة جداً",
+    "rules_speed_snail": "حلزون",
+    "rules_endless_mode": "الوضع اللانهائي",
+    "rules_score_to_win": "النقاط للفوز",
+    "rules_validate": "تأكيد"
   },
   "chat": {
     "placeholder": "رسالة...",

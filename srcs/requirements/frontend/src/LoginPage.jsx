@@ -1,8 +1,10 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from './AuthContext';
 
 export function LogoutButton() {
 	const { logout } = useAuth();
+	const { t } = useTranslation();
 	const [error, setError] = useState(null);
 
 	const handleLogout = async () => {
@@ -15,7 +17,7 @@ export function LogoutButton() {
 
 	return (
 		<div>
-			<button onClick={handleLogout}>Se déconnecter</button>
+			<button onClick={handleLogout}>{t('login.logout')}</button>
 			{error && <p>{error}</p>}
 		</div>
 	);

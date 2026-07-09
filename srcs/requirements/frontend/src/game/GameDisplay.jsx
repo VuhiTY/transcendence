@@ -1,11 +1,13 @@
 import { PADDLE_HEIGHT, CANVAS_HEIGHT, CANVAS_WIDTH, BALL_SPEED, FRAMERATE } from './game_config.js'
 import { useRef, useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useAuth } from '../AuthContext.jsx';
 import { socket } from '../backend_communication/socket'
 import { render } from "./game_render.js"
 import GameControls from './GameControls.jsx';
 
 function GameDisplay({ onScoreUpdate, gameModeRO }) {
+	const { t } = useTranslation();
 	const { user } = useAuth();
 	const canvasRef = useRef(null);
 
@@ -84,8 +86,8 @@ function GameDisplay({ onScoreUpdate, gameModeRO }) {
 	return (
 		<div>
 			{started === false ? (
-			<button className='btn-game btn-start' onClick={() => startGame()}>Start Game</button>) : (
-			<button className='btn-game btn-neutral' onClick={() => socket.emit('pause', { id: user.id })}>{paused === true ? "Resume" : "Pause"}</button>
+			<button className='btn-game btn-start' onClick={() => startGame()}>{t('game.start')}</button>) : (
+			<button className='btn-game btn-neutral' onClick={() => socket.emit('pause', { id: user.id })}>{t(paused === true ? 'game.resume' : 'game.pause')}</button>
 			)}
 			<canvas ref={canvasRef} width={CANVAS_WIDTH} height={CANVAS_HEIGHT} />
 			<div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
