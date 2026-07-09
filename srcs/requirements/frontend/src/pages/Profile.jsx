@@ -187,7 +187,7 @@ function Profile() {
 				</div>
 			) : (
 				<div>
-					<button className="btn-profile btn-edit" onClick={() => { setEditing(true); setFeedback(null) }}>
+					<button className=" btn-profile btn-edit" onClick={() => { setEditing(true); setFeedback(null) }}>
 						{t('profile.edit')}
 					</button>
 					<LogoutButton />

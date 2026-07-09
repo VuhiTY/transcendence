@@ -47,7 +47,7 @@ function GameMenu() {
 	function JoinRoom() {
 		return (
 			<div>
-				<button onClick={() => onRefresh()}>{t('game.room_refresh')}</button>
+				<button className='btn-game btn-neutral' onClick={() => onRefresh()}>{t('game.room_refresh')}</button>
 				<div>
 					{/* <table className=''>
 						<thead></thead>
@@ -79,13 +79,13 @@ function GameMenu() {
 		return (
 			<div> {(gameMode === null) ?
 				(<div>
-					<button onClick={() => handleRoomStatus(null)}>{t('game.back')}</button>
-					<button onClick={() => handleGameMode("solo_training")}>{t('game.mode_training')}</button>
-					<button onClick={() => handleGameMode("solo_bot")}>{t('game.mode_pppb')}</button>
-					<button onClick={() => handleGameMode("local")}>{t('game.mode_local')}</button>
-					<button onClick={() => handleGameMode("online")}>{t('game.mode_online')}</button>
+					<button className='btn-game btn-neutral' onClick={() => handleRoomStatus(null)}>{t('game.back')}</button><br />
+					<button className='btn-game btn-neutral' onClick={() => handleGameMode("solo_training")}>{t('game.mode_training')}</button>
+					<button className='btn-game btn-neutral' onClick={() => handleGameMode("solo_bot")}>{t('game.mode_pppb')}</button>
+					<button className='btn-game btn-neutral' onClick={() => handleGameMode("local")}>{t('game.mode_local')}</button>
+					<button className='btn-game btn-neutral' onClick={() => handleGameMode("online")}>{t('game.mode_online')}</button>
 				</div>) : (<div>
-					<button onClick={() => handleGameMode(null)}>{t('game.back')}</button>
+					<button className='btn-game btn-neutral' onClick={() => handleGameMode(null)}>{t('game.back')}</button>
 					<GameRules settings={settings} setSettings={setSettings} validate={() => onCreate(gameMode, settings)} />
 				</div>)
 			} </div>
@@ -111,21 +111,21 @@ function GameMenu() {
 				<div> {(roomId === null) ? <div>
 					<div> {(roomStatus === null) ? (<div>
 
-						<button onClick={() => handleRoomStatus('hosting')}>{t('game.room_create')}</button>
-						<button onClick={() => handleRoomStatus('joining')}>{t('game.room_join')}</button>
+						<button className='btn-game btn-neutral' onClick={() => handleRoomStatus('hosting')}>{t('game.room_create')}</button>
+						<button className='btn-game btn-neutral' onClick={() => handleRoomStatus('joining')}>{t('game.room_join')}</button>
 
 					</div>) : (<div>
 
 						<div> {(roomStatus === 'hosting') ? (<div>
 								<CreateRoom />
 						</div>) : (<div>
-								<button onClick={() => handleRoomStatus(null)}>{t('game.back')}</button>
+								<button className='btn-game btn-neutral' onClick={() => handleRoomStatus(null)}>{t('game.back')}</button>
 								<JoinRoom />
 						</div>)} </div>
 
 					</div>)} </div>
 				</div> : (<div>
-					<button onClick={() => handleLeave()}>Leave</button>
+					<button className='btn-game btn-neutral' onClick={() => handleLeave()}>{t('game.leave')}</button>
 					<GamePage gameMode={gameMode} players={players} spectators={spectators} roomId={roomId}/>
 				</div> )} </div>
 			</div>

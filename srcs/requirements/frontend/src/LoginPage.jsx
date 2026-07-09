@@ -17,7 +17,8 @@ export function LogoutButton() {
 
 	return (
 		<div>
-			<button onClick={handleLogout}>{t('login.logout')}</button>
+			<br />
+			<button className='btn-game btn-leave' onClick={handleLogout}>{t('login.logout')}</button>
 			{error && <p>{error}</p>}
 		</div>
 	);

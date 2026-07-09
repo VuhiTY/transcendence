@@ -33,7 +33,7 @@ function Router()
 				<Route path="/privacy" element={<PrivacyPolicy />} />
 				<Route path="*" element={<NotFound />} />
 			</Routes>
-				<LogoutButton />
+				{/* <LogoutButton /> */}
 			<footer style={{textAlign: 'center', padding: '1rem', marginTop: '2rem', display: 'flex', justifyContent: 'center', gap: '2rem'}}>
 				<Link to="/terms">Terms of Service</Link>
 				<Link to="/privacy">Privacy Policy</Link>
