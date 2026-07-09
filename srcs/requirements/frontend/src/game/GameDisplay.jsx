@@ -1,9 +1,11 @@
-import { PADDLE_HEIGHT, CANVAS_HEIGHT, CANVAS_WIDTH, BALL_SPEED, FRAMERATE } from './game_config.js'
+import { PADDLE_HEIGHT, CANVAS_HEIGHT, CANVAS_WIDTH, BALL_SPEED, FRAMERATE, PADDLE_SPACING } from './game_config.js'
 import { useRef, useEffect, useState } from 'react'
 import { useAuth } from '../AuthContext.jsx';
 import { socket } from '../backend_communication/socket'
-import { render } from "./game_render.js"
+import { render, renderEndScreen } from "./game_render.js"
 import GameControls from './GameControls.jsx';
+
+let hue = 0;
 
 function GameDisplay({ onScoreUpdate, gameModeRO }) {
 	const { user } = useAuth();
@@ -14,6 +16,8 @@ function GameDisplay({ onScoreUpdate, gameModeRO }) {
 	const ball = useRef({ x: CANVAS_WIDTH / 2, y: CANVAS_HEIGHT / 2, vx: 3, vy: 2, speed: BALL_SPEED });
 	const [paused, setPaused] = useState(false);
 	const [started, setStarted] = useState(false);
+	const [end, setEnd] = useState(false);
+	const endIntervalRef = useRef(null);
 	// const [gameMode, setGameMode] = useState("");
 
 
@@ -48,12 +52,23 @@ function GameDisplay({ onScoreUpdate, gameModeRO }) {
 		const ctx = canvas.getContext("2d");
 		console.log('Game mounted');
 
+		setInterval(() => {
+			hue = (hue + 1) % 360;
+		}, 10 / FRAMERATE);
+
 		render(ctx, ball, leftPaddle, rightPaddle, gameModeRO, 2);
+			
 		/*if (!gameStarted) return;
 		socket.emit("startGame", { mode: gameMode, settings: settings });*/
 
 		// recevoir l'état du jeu et dessiner
 		socket.on('gameState', (state) => {
+
+			if (endIntervalRef.current) {
+				clearInterval(endIntervalRef.current);
+				endIntervalRef.current = null;
+			}
+
 			ball.current = state.ball;
 			leftPaddle.current = state.leftPaddle;
 			rightPaddle.current = state.rightPaddle;
@@ -67,12 +82,25 @@ function GameDisplay({ onScoreUpdate, gameModeRO }) {
 		socket.on('gameOver', (state) => {
 			onScoreUpdate(state.score);
 			setStarted(false);
+			setEnd(true);
+
+			const endInterval = setInterval(() => {
+				hue = (hue + 1) % 360;
+				console.log("left :", score.current.leftPlayer, "right :", score.current.rightPlayer)
+				state.score.leftPlayer > state.score.rightPlayer ? 
+					renderEndScreen(ctx, hue, "← WINNER", leftPaddle.current.y + (PADDLE_HEIGHT / 2), PADDLE_SPACING + 10, "left") :
+					renderEndScreen(ctx, hue, "WINNER →", rightPaddle.current.y + (PADDLE_HEIGHT / 2), CANVAS_WIDTH - PADDLE_SPACING - 10, "right");
+			}, 1000 / FRAMERATE);
+
+			endIntervalRef.current = endInterval;
 		});
 
 		return () => {
 			console.log('Game unmounted')
 			socket.off('gameState'); // juste supprimer les listeners
 			socket.off('gameOver');
+			clearInterval(endIntervalRef.current);
+			endIntervalRef.current = null;
 		};
 	}, []);
 

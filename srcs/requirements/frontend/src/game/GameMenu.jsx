@@ -9,6 +9,7 @@ import '../styles/GamePage.css'
 
 import { socket } from '../backend_communication/socket'
 import GameControls from './GameControls.jsx'
+import GameMenuJoinRoom from './GameMenuJoinRoom.jsx';
 
 function GameMenu() {
 	const { user } = useAuth();
@@ -45,23 +46,29 @@ function GameMenu() {
 		return (
 			<div>
 				<button onClick={() => onRefresh()}>Refresh</button>
-				<div>{(rooms) ? (rooms.map(room => (
-
+				<div>
+					{/* <table className=''>
+						<thead></thead>
+						<tbody>
+						<tr> */}
+						{(rooms) ? (rooms.map(room => (
 					<div key={room.id}>
-					{/* <input type="button" id="menu_join_room" 
+					<input type="button" id="menu_join_room" 
 						onClick={() => onJoin(room.id) || setGameMode(room.gameMode)} hidden
 						/><label htmlFor="menu_join_room" className="shiny-btn"
 						style={{ "--base": "var(--color1)" }}>
-							{room.id} - {room.gameMode}: {room.status}
-						</label> */}
-					<button onClick={() => (onJoin(room.id) || setGameMode(room.gameMode))}>
-						{room.id} - {room.gameMode}: {room.status}
-					</button>
+							<GameMenuJoinRoom room={room} />
+						</label>
+					{/* <button onClick={() => (onJoin(room.id) || setGameMode(room.gameMode))}>
+						<GameMenuJoinRoom room={room} />
+					</button> */}
 					</div> )))
 					: 
 					<p>No room available</p>
-	
-				}</div>
+					
+				}
+				{/* </tr></tbody></table> */}
+				</div>
 			</div>
 		);
 	}
