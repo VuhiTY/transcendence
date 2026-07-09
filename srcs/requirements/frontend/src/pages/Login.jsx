@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import '../styles/pages.css'
+import '../styles/Home.css'
 import { useAuth } from '../AuthContext.jsx';
 
 // Login page — email + password form
@@ -56,7 +57,7 @@ function Login()
 					required
 				/>
 				<br /><br />
-				<button type="submit" className="btn">{t('login.submit')}</button>
+				<button type="submit" className="btn shiny-btn" style={{ "--base": "var(--color3)" }} >{t('login.submit')}</button>
 			</form>
 			{wrongLogin ? (<h4>{t('login.login_failed')}</h4>) : (null)}
 			<p>{t('login.no_account')} <Link to="/register">{t('login.register_link')}</Link></p>
