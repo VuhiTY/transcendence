@@ -158,7 +158,9 @@
     "vs_online": "{{name}} VS {{opponent}}",
     "vs_local": "{{name}} VS un ami IRL",
     "vs_bot": "{{name}} VS PPPB",
-    "vs_training": "{{name}} VS un mur"
+    "vs_training": "{{name}} VS un mur",
+    "winner_left": "← GAGNANT",
+    "winner_right": "GAGNANT →"
   },
   "chat": {
     "placeholder": "Message...",
