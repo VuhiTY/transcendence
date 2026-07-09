@@ -22,7 +22,6 @@ function Login()
 			body: JSON.stringify({ identifier, password }),
 		});
 		if (res.ok) {
-			console.log('USER LOGGED IN WOOHOO');
 			await update();
 			window.location.href = "/";
 		}

@@ -212,7 +212,6 @@ export class dbUserService {
 		if (await this.isFriendship(receiverId, senderId)) // if sender has received request from receiver before, accept request
 			return this.acceptFriendship(receiverId, senderId);
 
-		console.log('LETS GET THEM FRIENDS WOWIE');
 		return this.prisma.friendship.create({
 			data: {
 				senderId: usend.id,

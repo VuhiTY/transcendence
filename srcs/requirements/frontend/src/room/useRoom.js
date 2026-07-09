@@ -34,7 +34,6 @@ export function useRoom() {
         socket.on('list', (msg) => {
             if (msg.type === 'rooms') {
                 setRooms(msg.payload.array);
-                console.log('got rooms: ', msg.payload.array);
             }
         });
 
@@ -54,9 +53,6 @@ export function useRoom() {
 						setSpectators(msg.payload.spectators);
 						sessionStorage.setItem('spectators', JSON.stringify(msg.payload.spectators));
 					}
-					console.log('room notification:', msg.payload.text);
-					console.log('players: ', msg.payload.players);
-					console.log('spectators: ', msg.payload.spectators);
 					setRoomMsg(msg.payload.text);
 				}
             }
@@ -75,7 +71,6 @@ export function useRoom() {
     }, []);
 
     const onRefresh = () => {
-        console.log('emitting getRoom');
         socket.emit('getRoom', {
 			userId: user?.id
 		}
@@ -83,7 +78,6 @@ export function useRoom() {
     };
 
     const onCreate = (gameMode, settings) => {
-        console.log('emitting createRoom');
         socket.emit('createRoom', { 
 			userId: user.id,
 			mode: gameMode,
@@ -94,13 +88,12 @@ export function useRoom() {
 
     const onJoin = (id) => {
         if (!id) return;
-        console.log(`emitting joinRoom: ${id}`);
+        //console.log(`emitting joinRoom: ${id}`);
         socket.emit('joinRoom', { userId: user.id, roomId: id });
         //setRoomId(id); // on stocke le roomId localement
     };
 
     const onLeave = () => {
-        console.log('emitting leaveRoom');
         socket.emit('leaveRoom', { userId: user.id });
         setRoomId(null); // on remet roomId à null
 		sessionStorage.removeItem('roomId');

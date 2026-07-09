@@ -16,7 +16,7 @@ export class AchievementsService {
 		if (newAchievement.length === 0) return [];
 
 		for(const achievement of newAchievement) {
-			console.log(`achievement unlocked: ${achievement?.name}`);
+			//console.log(`achievement unlocked: ${achievement?.name}`);
 			eventBus.emit("achievement", {
 				userId: String(userId),
 				message: `Achievement unlocked: ${achievement?.name}`

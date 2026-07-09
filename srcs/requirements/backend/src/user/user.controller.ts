@@ -13,7 +13,7 @@ export class UserController {
 	@Get('/img')
 	getAvatarDefault(@Res() res: Response) {
 	const filePath = path.resolve(process.cwd(), './tools/testing.png');
-	console.log(filePath);
+	//console.log(filePath);
 	if (!fs.existsSync(filePath)) {
 		res.status(404).json({ message: 'Image not found' });
 		return;

@@ -13,7 +13,6 @@ export function initSocket() {
 	if (!socket.connected) socket.connect();
 	socket.on('connect', () => {
 		console.log('Trying to connect...', socket.id);
-		//socket.emit("subscribeToPresence");
 	});
 
     return () => {

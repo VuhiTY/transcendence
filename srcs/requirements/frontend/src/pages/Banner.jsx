@@ -16,9 +16,8 @@ function Banner() {
 		if (!socket.connected) socket.connect();
 
 		function handleBanner(data) {
-			console.log("Received for banner", data);
 			const text = data?.payload?.message;
-			if (!text) return console.log(`I'm dum`, text);
+			if (!text) return ;
 
 			const id = idRef.current++;
 			setNotifications((prev) => [...prev, { id, text }]);

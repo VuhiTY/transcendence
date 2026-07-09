@@ -15,11 +15,9 @@ export class GroupService {
 
 	new(host: string | undefined, max: number | null) : Group | undefined {
 		const group = new Group(max);
-		console.log("before", this.groups.size);
 		if (host !== undefined)
 			group.addPlayers([ host ]);
 		this.groups.set(group.id, group);
-		console.log("after", this.groups.size);
 		return this.groups.get(group.id);
 	}
 	rm(id: string) {

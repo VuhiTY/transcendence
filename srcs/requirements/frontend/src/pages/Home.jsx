@@ -48,7 +48,6 @@ function Home()
 	// }, []);
 
 	function HandleButton() {
-		console.log("button pressed");
 		if (!user) {
 			navigate("/login");
 			return ;

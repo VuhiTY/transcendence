@@ -25,10 +25,8 @@ export class RoomService {
 		return this.rooms.get(id);
 	}
 	leave(id: string, guest: string | undefined) : Room | undefined {
-		console.log(guest, "tried to leave:", id);
 		if (guest == undefined || this.rooms.get(id) == undefined) return undefined;
 		this.rooms.get(id)!.rmPlayers([ guest ]);
-		console.log(guest, "left", id, "'", this.rooms.get(id), "'");
 		const total = this.rooms.get(id)!.getPlayers().length + this.rooms.get(id)!.getSpectators().length;
 		if (total >= 1) return this.rooms.get(id);
 		this.rooms.delete(id);

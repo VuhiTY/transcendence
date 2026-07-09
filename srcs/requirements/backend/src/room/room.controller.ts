@@ -17,8 +17,6 @@ export class RoomController {
 	createRoom(@Req() req: Request) {
 		const user = this.getMe(req);
 		if (!user) throw new NotFoundException(`Can't find requesting user`);
-		console.log(user);
-		//const groupId = this.groupService.new(user.id, null)?.id;
 		return this.roomService.new(user.id, 2);
 	}
 	@Get('join/:id')

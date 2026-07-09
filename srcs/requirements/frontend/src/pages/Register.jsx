@@ -24,7 +24,6 @@ function Register()
 			body: JSON.stringify({ username, email, password }),
 		});
 		if (res.ok) {
-			console.log('NEW USER IN THE FCKIN DATABASE LETS GOOOOO');
 			window.location.href = "/";
 		}
 		else

@@ -25,15 +25,15 @@ export class GameGateway {
     ) {
         console.log('GameGateway created');
 		eventBus.on("user deleted", (data: any) => {
-			console.log("gateway detected a room leave:", data.userId);
+			//console.log("gateway detected a room leave:", data.userId);
 			this.leaveRoom(data.roomId, data.userId);
 		});
 		eventBus.on("emit room", (data: any) => {
-			console.log("gateway detected a room emit:", data.roomId);
+			//console.log("gateway detected a room emit:", data.roomId);
 			this.emitRoom(data.roomId);
 		});
 		eventBus.on("achievement", (data: any) => {
-			console.log("EMIT ACHIEVEMENT");
+			//console.log("gateway detected an achievement");
 			this.server.to(`user:${data.userId}`).emit('banner', {
 				payload: {
 					message: data.message
@@ -66,7 +66,6 @@ export class GameGateway {
 			settings: Settings
 		}
 	) {
-		console.log(data.userId, ' attempts to create room');
 		if (!data.userId) return ;
 		const user = this.userService.findOne(data.userId);
 		if (user === undefined) return ;
@@ -105,7 +104,6 @@ export class GameGateway {
 				spectators: room.getSpectators()
 			}
 		});
-		console.log("successfull room emit");
 	}
 	@SubscribeMessage("joinRoom")
 	joinRoom(
@@ -116,7 +114,7 @@ export class GameGateway {
 		}
 	) {
 		const roomId = data.roomId;
-		console.log(data.userId, ' attempts to join ', roomId);
+		//console.log(data.userId, ' attempts to join ', roomId);
 		const user = this.userService.findOne(data.userId);
 		if (user === undefined) return ;
 		if (!roomId) return ;
@@ -131,14 +129,13 @@ export class GameGateway {
 
 	leaveRoom(roomId: string, userId: string) {
 		const room = this.roomService.findOne(roomId);
-		if (room === undefined) return console.log("room to leave not found:", roomId, typeof roomId);
+		if (room === undefined) return console.log("room to leave not found:", roomId);
 		if (userId !== null) {
 			this.roomService.leave(roomId, userId);
 			const user = this.userService.findOne(userId);
 			if (user !== undefined) user.roomId = null;
-			console.log(userId, ' left room ', roomId);
 		}
-		else console.log("user to leave not found:", userId, typeof userId);
+		else console.log("user to leave not found:", userId);
 		this.server.to(roomId).emit('message', {
 			type: 'notification',
 			payload: {
@@ -148,7 +145,6 @@ export class GameGateway {
 				spectators: room.getSpectators()
 			}
 		});
-		console.log("urgency leave success");
 	}
 	@SubscribeMessage("leaveRoom")
 	leaveRoomSocket(
@@ -157,11 +153,10 @@ export class GameGateway {
 			userId: string
 		}
 	) {
-		console.log(data.userId, ' attempts to leave ', socket.data.roomId);
+		//console.log(data.userId, ' attempts to leave ', socket.data.roomId);
 		if (!socket.data.roomId) return ;
 		this.leaveRoom(socket.data.roomId, data.userId);
 		socket.leave(socket.data.roomId);
-		console.log(data.userId, ' left socket room ', socket.data.roomId);
 		socket.data.roomId = null;
 	}
 
@@ -176,7 +171,6 @@ export class GameGateway {
 		if (room === undefined) return ;
 		const players = room.getPlayers();
 		if (room.gameMode === 'local') {
-			// local means both ws and ud come from the same user and control the right player
 			if (players[0] === data.id) {
 				room.keys = data.keys;
 			}
@@ -210,7 +204,6 @@ export class GameGateway {
 		const room = this.roomService.findOne(socket.data.roomId);
 		if (room === undefined) return ;
 		const players = room.getPlayers();
-		console.log("yay", players.length);
 		if (players[0] === data.id || (players.length > 1 && players[1] === data.id)) {
 			room.gameState.paused = !room.gameState.paused;
 		}
@@ -235,7 +228,6 @@ export class GameGateway {
 		const now = Date.now();
 		if (socket.data.lastChat && now - socket.data.lastChat < 500) return ;
 		socket.data.lastChat = now;
-		// resolve username server-side
 		const user = await this.dbUser.findById(Number(data.userId));
 		this.server.to(socket.data.roomId).emit('chatMessage', {
 			username: user?.username ?? 'Unknown',

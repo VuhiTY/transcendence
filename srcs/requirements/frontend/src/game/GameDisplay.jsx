@@ -25,9 +25,9 @@ function GameDisplay({ onScoreUpdate, gameModeRO }) {
 
 	useEffect(() => {
 		if (!socket.connected) socket.connect();
-		socket.on('connect', () => {
+		/*socket.on('connect', () => {
 			console.log('connecté au backend', socket.id);
-		});
+		});*/
 
 		socket.on('SFX', (data) => {
 				const audio = new Audio(`/Audio/${data.sound}.mp3`);
@@ -46,11 +46,8 @@ function GameDisplay({ onScoreUpdate, gameModeRO }) {
 		const canvas = canvasRef.current;
 		if (!canvas) return;
 		const ctx = canvas.getContext("2d");
-		console.log('Game mounted');
 
 		render(ctx, ball, leftPaddle, rightPaddle, gameModeRO, 2);
-		/*if (!gameStarted) return;
-		socket.emit("startGame", { mode: gameMode, settings: settings });*/
 
 		// recevoir l'état du jeu et dessiner
 		socket.on('gameState', (state) => {
@@ -70,7 +67,6 @@ function GameDisplay({ onScoreUpdate, gameModeRO }) {
 		});
 
 		return () => {
-			console.log('Game unmounted')
 			socket.off('gameState'); // juste supprimer les listeners
 			socket.off('gameOver');
 		};
