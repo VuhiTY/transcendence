@@ -14,8 +14,10 @@ function GameMenuJoinRoom({ room }) {
 			getAny(`/user/${room.players[0]}`).then(user => {
 				setUsername1(user.username);
 			});
+		} else {
+			setUsername1("...");
 		}
-	}, [JSON.stringify(room.players)]);
+	}, [JSON.stringify(room.players), room.players[0	]]);
 
 
 	useEffect(() => {
@@ -23,8 +25,10 @@ function GameMenuJoinRoom({ room }) {
 			getAny(`/user/${room.players[1]}`).then(user => {
 				setUsername2(user.username);
 			});
+		} else {
+			setUsername2("...");
 		}
-	}, [JSON.stringify(room.players)]);
+	}, [JSON.stringify(room.players), room.players[1]]);
 
 	useEffect(() => {
 

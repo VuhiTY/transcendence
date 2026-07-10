@@ -26,6 +26,9 @@ function GameHeader({ score, gameMode, players }) {
 				setUsername1(user.username);
 				setAvatar1(user.avatar);
 			});
+		} else {
+			setUsername1("...");
+			setAvatar1(null);
 		}
 	}, [JSON.stringify(players)]);
 
@@ -36,7 +39,11 @@ function GameHeader({ score, gameMode, players }) {
 				if (!user) return ;
 				setUsername2(user.username);
 				setAvatar2(user.avatar);
-			});		}
+			});
+		} else {
+			setUsername2("...");
+			setAvatar2(null);
+		}
 	}, [JSON.stringify(players)]);
 
 	return (

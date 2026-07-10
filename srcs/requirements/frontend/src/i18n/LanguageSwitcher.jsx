@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import "../styles/GamePage.css"
 
 const LANGS = [
   { code: 'fr', label: '🇫🇷' },
@@ -24,7 +25,7 @@ function LanguageSwitcher() {
           key={code}
           onClick={() => i18n.changeLanguage(code)}
           disabled={i18n.language === code}
-          className={`lang-btn${i18n.language === code ? ' lang-btn--active' : ''}`}
+          className={`lang-btn${i18n.language === code ? ' lang-btn--active btn-game btn-start' : ' btn-game'}`}
           aria-label={`Switch language to ${code}`}
         >
           {label}
