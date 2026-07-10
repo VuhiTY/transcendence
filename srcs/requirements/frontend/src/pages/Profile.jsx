@@ -147,10 +147,10 @@ function Profile() {
 							<div
 								key={a.key}
 								className={`achievement-badge ${a.unlocked ? 'achievement-badge--unlocked' : 'achievement-badge--locked'}`}
-								title={a.unlocked ? a.description : t('profile.achievement_locked')}
+								title={a.unlocked ? t(`achievements.${a.key}.description`, a.description) : t('profile.achievement_locked')}
 							>
-								<span className="achievement-badge-name">{a.name}</span>
-								{a.unlocked && <span className="achievement-badge-description">{a.description}</span>}
+								<span className="achievement-badge-name">{t(`achievements.${a.key}.name`, a.name)}</span>
+								{a.unlocked && <span className="achievement-badge-description">{t(`achievements.${a.key}.description`, a.description)}</span>}
 							</div>
 						))}
 					</div>

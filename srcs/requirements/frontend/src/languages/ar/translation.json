@@ -67,6 +67,16 @@
     "achievement_locked": "إنجاز مغلق",
     "view_history": "عرض سجل المباريات"
   },
+  "achievements": {
+    "one_game": { "name": "أول نظرة", "description": "العب مباراتك الأولى" },
+    "one_win": { "name": "خطوات صغيرة", "description": "اربح مباراتك الأولى" },
+    "ten_games": { "name": "هل تأتي إلى هنا كثيرًا؟", "description": "العب 10 مباريات" },
+    "ten_wins": { "name": "محارب قديم", "description": "اربح 10 مباريات" },
+    "fifty_wins": { "name": "بطل", "description": "اربح 50 مباراة" },
+    "ten_score": { "name": "الحد الأدنى للأجور", "description": "احصل على مجموع نقاط 10" },
+    "fortytwo_score": { "name": "بطة مطاطية", "description": "احصل على مجموع نقاط 42" },
+    "hundred_score": { "name": "هيهي الرقم يرتفع", "description": "احصل على مجموع نقاط 100" }
+  },
   "friends": {
     "title": "الأصدقاء",
     "add_placeholder": "أدخل اسم المستخدم",

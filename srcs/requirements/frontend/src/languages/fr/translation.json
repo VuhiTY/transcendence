@@ -67,6 +67,16 @@
     "achievement_locked": "Succès verrouillé",
     "view_history": "Voir l'historique des matchs"
   },
+  "achievements": {
+    "one_game": { "name": "Premier coup d'œil", "description": "Joue ta première partie" },
+    "one_win": { "name": "Petits pas", "description": "Gagne ta première partie" },
+    "ten_games": { "name": "On se connaît, non ?", "description": "Joue 10 parties" },
+    "ten_wins": { "name": "Vétéran", "description": "Gagne 10 parties" },
+    "fifty_wins": { "name": "Champion", "description": "Gagne 50 parties" },
+    "ten_score": { "name": "Salaire minimum", "description": "Atteins un score total de 10" },
+    "fortytwo_score": { "name": "Canard en plastique", "description": "Atteins un score total de 42" },
+    "hundred_score": { "name": "héhé le chiffre monte", "description": "Atteins un score total de 100" }
+  },
   "friends": {
     "title": "Amis",
     "add_placeholder": "Entrer un pseudo",

@@ -67,6 +67,16 @@
     "achievement_locked": "Locked achievement",
     "view_history": "View match history"
   },
+  "achievements": {
+    "one_game": { "name": "First look", "description": "Play your first game" },
+    "one_win": { "name": "Baby steps", "description": "Win your first game" },
+    "ten_games": { "name": "So, you come here often?", "description": "Play 10 games" },
+    "ten_wins": { "name": "Veteran", "description": "Win 10 games" },
+    "fifty_wins": { "name": "Champion", "description": "Win 50 games" },
+    "ten_score": { "name": "Minimum wage", "description": "Reach a total score of 10" },
+    "fortytwo_score": { "name": "Rubber duck", "description": "Reach a total score of 42" },
+    "hundred_score": { "name": "hehe number go up", "description": "Reach a total score of 100" }
+  },
   "friends": {
     "title": "Friends",
     "add_placeholder": "Enter a username",

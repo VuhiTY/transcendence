@@ -67,6 +67,16 @@
     "achievement_locked": "Gesperrter Erfolg",
     "view_history": "Spielverlauf ansehen"
   },
+  "achievements": {
+    "one_game": { "name": "Erster Blick", "description": "Spiele dein erstes Spiel" },
+    "one_win": { "name": "Erste Schritte", "description": "Gewinne dein erstes Spiel" },
+    "ten_games": { "name": "Na, öfter hier?", "description": "Spiele 10 Partien" },
+    "ten_wins": { "name": "Veteran", "description": "Gewinne 10 Partien" },
+    "fifty_wins": { "name": "Champion", "description": "Gewinne 50 Partien" },
+    "ten_score": { "name": "Mindestlohn", "description": "Erreiche eine Gesamtpunktzahl von 10" },
+    "fortytwo_score": { "name": "Quietscheentchen", "description": "Erreiche eine Gesamtpunktzahl von 42" },
+    "hundred_score": { "name": "hehe Zahl geht hoch", "description": "Erreiche eine Gesamtpunktzahl von 100" }
+  },
   "friends": {
     "title": "Freunde",
     "add_placeholder": "Benutzername eingeben",
