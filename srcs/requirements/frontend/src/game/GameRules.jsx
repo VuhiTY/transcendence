@@ -1,12 +1,12 @@
-import "../styles/GamePage.css"
 import { useTranslation } from 'react-i18next'
+import "../styles/GamePage.css"
 
 function GameRules ({ settings, setSettings, validate }) {
 	const { t } = useTranslation();
 
 	return (
 		<div className="game-wrapper">
-			<p className="settings-label">{t('game.rules_ball_speed')}</p>
+			<p className="settings-label">{t('game.rules_bspeed')}</p>
 			<div className="settings-group">
 				<label>
 					<input 
@@ -16,7 +16,7 @@ function GameRules ({ settings, setSettings, validate }) {
 						checked={settings.ballSpeed === 60}
 						onChange={() => setSettings({...settings, ballSpeed: 60})}
 					/>
-					{t('game.rules_speed_very_slow')}
+					{t('game.rules_vslow')}
 				</label>
 				<label>
 					<input
@@ -26,7 +26,7 @@ function GameRules ({ settings, setSettings, validate }) {
 						checked={settings.ballSpeed === 90}
 						onChange={() => setSettings({...settings, ballSpeed: 90})}
 					/>
-					{t('game.rules_speed_slow')}
+					{t('game.rules_slow')}
 				</label>
 				<label>
 					<input
@@ -36,7 +36,7 @@ function GameRules ({ settings, setSettings, validate }) {
 						checked={settings.ballSpeed === 120}
 						onChange={() => setSettings({...settings, ballSpeed: 120})}
 					/>
-					{t('game.rules_speed_default')}
+					{t('game.rules_default')}
 				</label>
 				<label>
 					<input
@@ -46,7 +46,7 @@ function GameRules ({ settings, setSettings, validate }) {
 						checked={settings.ballSpeed === 150}
 						onChange={() => setSettings({...settings, ballSpeed: 150})}
 					/>
-					{t('game.rules_speed_fast')}
+					{t('game.rules_fast')}
 				</label>
 				<label>
 					<input
@@ -56,11 +56,11 @@ function GameRules ({ settings, setSettings, validate }) {
 						checked={settings.ballSpeed === 180}
 						onChange={() => setSettings({...settings, ballSpeed: 180})}
 					/>
-					{t('game.rules_speed_very_fast')}
+					{t('game.rules_vfast')}
 				</label>
 			</div>
 
-			<p className="settings-label">{t('game.rules_paddle_speed')}</p>
+			<p className="settings-label">{t('game.rules_pspeed')}</p>
 			<div className="settings-group">
 				<label>
 					<input 
@@ -70,7 +70,7 @@ function GameRules ({ settings, setSettings, validate }) {
 						checked={settings.paddleSpeed === 80}
 						onChange={() => setSettings({...settings, paddleSpeed: 80})}
 					/>
-					{t('game.rules_speed_snail')}
+					{t('game.rules_snail')}
 				</label>
 				<label>
 					<input
@@ -80,7 +80,7 @@ function GameRules ({ settings, setSettings, validate }) {
 						checked={settings.paddleSpeed === 240}
 						onChange={() => setSettings({...settings, paddleSpeed: 240})}
 					/>
-					{t('game.rules_speed_slow')}
+					{t('game.rules_slow')}
 				</label>
 				<label>
 					<input
@@ -90,7 +90,7 @@ function GameRules ({ settings, setSettings, validate }) {
 						checked={settings.paddleSpeed === 480}
 						onChange={() => setSettings({...settings, paddleSpeed: 480})}
 					/>
-					{t('game.rules_speed_default')}
+					{t('game.rules_default')}
 				</label>
 				<label>
 					<input
@@ -100,7 +100,7 @@ function GameRules ({ settings, setSettings, validate }) {
 						checked={settings.paddleSpeed === 720}
 						onChange={() => setSettings({...settings, paddleSpeed: 720})}
 					/>
-					{t('game.rules_speed_fast')}
+					{t('game.rules_fast')}
 				</label>
 			</div>
 
@@ -111,17 +111,17 @@ function GameRules ({ settings, setSettings, validate }) {
 						checked={settings.endlessMode || false}
 						onChange={(e) => setSettings({...settings, endlessMode: e.target.checked})}
 					/>
-					{t('game.rules_endless_mode')}: <span className={`toggle-value ${settings.endlessMode ? 'toggle-yes' : 'toggle-no'}`}>{t(settings.endlessMode ? 'common.yes' : 'common.no')}</span>
+					{t('game.rules_endless')} <span className={`toggle-value ${settings.endlessMode ? 'toggle-yes' : 'toggle-no'}`}>{settings.endlessMode ? t('game.rules_yes') : t('game.rules_no')}</span>
 				</label>
 			</div>
 			{!settings.endlessMode ? (
 				<div className="settings-group">
 					<label>
-						{t('game.rules_score_to_win')} :
-						<input
-							type="number"
-							min="1"
-							max="100"
+						{t('game.rules_stw')}
+						<input 
+							type="number" 
+							min="1" 
+							max="100" 
 							value={settings.scoreToWin}
 							onChange={(e) => setSettings({...settings, scoreToWin: Number(e.target.value)})}
 						/>

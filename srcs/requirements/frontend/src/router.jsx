@@ -29,19 +29,13 @@ function Router()
 				<Route path="/" element={<Home />} />
 				<Route path="/login" element={<Login />} />
 				<Route path="/register" element={<Register />} />
-				<Route path="/game" element={<GamePage />} />
-				<Route path="/menu" element={<GameMenu />} />
-				<Route path="/profile" element={<Profile />} />
-				<Route path="/friends" element={<Friends />} />
-				<Route path="/leaderboard" element={<Leaderboard />} />
 				<Route path="/history" element={<MatchHistory />} />
 				<Route path="/user/:username" element={<UserPage />} />
-				<Route path="/fetcher" element={<FetcherPage />} />
 				<Route path="/terms" element={<TermsOfService />} />
 				<Route path="/privacy" element={<PrivacyPolicy />} />
 				<Route path="*" element={<NotFound />} />
 			</Routes>
-				<LogoutButton />
+				{/* <LogoutButton /> */}
 			<footer style={{textAlign: 'center', padding: '1rem', marginTop: '2rem', display: 'flex', justifyContent: 'center', gap: '2rem'}}>
 				<Link to="/terms">{t('footer.terms')}</Link>
 				<Link to="/privacy">{t('footer.privacy')}</Link>

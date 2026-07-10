@@ -29,7 +29,6 @@ function Leaderboard() {
 
 	return (
 		<div className="page">
-			<Link to="/" className="profile-back">{t('common.back')}</Link>
 			<h1>{t('leaderboard.title')}</h1>
 
 			{rows.length === 0

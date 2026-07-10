@@ -11,6 +11,7 @@ let hue = 0;
 function GameDisplay({ onScoreUpdate, gameModeRO }) {
 	const { t } = useTranslation();
 	const { user } = useAuth();
+	const tRef = useRef(t);
 	const canvasRef = useRef(null);
 
 	const leftPaddle = useRef({ y: (CANVAS_HEIGHT / 2 - PADDLE_HEIGHT / 2) });
@@ -49,11 +50,17 @@ function GameDisplay({ onScoreUpdate, gameModeRO }) {
 	}, []);
 
 	useEffect(() => {
+		tRef.current = t;
+	}, [t]);
+
+	useEffect(() => {
 		const canvas = canvasRef.current;
 		if (!canvas) return;
 		const ctx = canvas.getContext("2d");
 		console.log('Game mounted');
 
+		if (!socket.connected) socket.connect();
+		
 		setInterval(() => {
 			hue = (hue + 1) % 360;
 		}, 10 / FRAMERATE);
@@ -88,10 +95,10 @@ function GameDisplay({ onScoreUpdate, gameModeRO }) {
 
 			const endInterval = setInterval(() => {
 				hue = (hue + 1) % 360;
-				console.log("left :", score.current.leftPlayer, "right :", score.current.rightPlayer)
-				state.score.leftPlayer > state.score.rightPlayer ?
-					renderEndScreen(ctx, hue, t('game.winner_left'), leftPaddle.current.y + (PADDLE_HEIGHT / 2), PADDLE_SPACING + 10, "left") :
-					renderEndScreen(ctx, hue, t('game.winner_right'), rightPaddle.current.y + (PADDLE_HEIGHT / 2), CANVAS_WIDTH - PADDLE_SPACING - 10, "right");
+				render(ctx, ball, leftPaddle, rightPaddle, state.mode, false);
+				state.score.leftPlayer > state.score.rightPlayer ? 
+					renderEndScreen(ctx, hue, "← " + tRef.current("game.winner"), leftPaddle.current.y + (PADDLE_HEIGHT / 2), PADDLE_SPACING + 10, "left") :
+					renderEndScreen(ctx, hue, tRef.current("game.winner") + " →", rightPaddle.current.y + (PADDLE_HEIGHT / 2), CANVAS_WIDTH - PADDLE_SPACING - 10, "right");
 			}, 1000 / FRAMERATE);
 
 			endIntervalRef.current = endInterval;
@@ -115,11 +122,9 @@ function GameDisplay({ onScoreUpdate, gameModeRO }) {
 		<div>
 			{started === false ? (
 			<button className='btn-game btn-start' onClick={() => startGame()}>{t('game.start')}</button>) : (
-			<button className='btn-game btn-neutral' onClick={() => socket.emit('pause', { id: user.id })}>{t(paused === true ? 'game.resume' : 'game.pause')}</button>
+			<button className='btn-game btn-neutral' onClick={() => socket.emit('pause', { id: user.id })}>{paused === true ? t('game.resume') : t('game.pause')}</button>
 			)}
 			<canvas ref={canvasRef} width={CANVAS_WIDTH} height={CANVAS_HEIGHT} />
-			<div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-			</div>
 		</div>
 	);
 }

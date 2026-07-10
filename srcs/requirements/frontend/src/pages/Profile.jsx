@@ -92,7 +92,7 @@ function Profile() {
 		: 0
 
 	if (loading) return <div className="page"><p>{t('common.loading')}</p></div>
-	if (error)   return <div className="page"><p className="profile-error">{t('errors.generic')}</p><Link to="/login">← {t('login.title')}</Link></div>
+	if (error)   return <div className="page"><p className="profile-error">{t('profile.error_occured')}</p><Link to="/login">← {t('login.title')}</Link></div>
 	if (!profile) return null
 
 	return (
@@ -187,7 +187,7 @@ function Profile() {
 				</div>
 			) : (
 				<div>
-					<button className="btn-profile btn-edit" onClick={() => { setEditing(true); setFeedback(null) }}>
+					<button className=" btn-profile btn-edit" onClick={() => { setEditing(true); setFeedback(null) }}>
 						{t('profile.edit')}
 					</button>
 					<LogoutButton />

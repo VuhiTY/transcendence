@@ -301,7 +301,7 @@ export class GameGateway {
 
 			// vérification après update, pas dans un else
 			if ((!room.settings.endlessMode && (room.score.leftPlayer >= room.settings.scoreToWin || room.score.rightPlayer >= room.settings.scoreToWin)) || (room.endGame && room.gameMode != "online")) {
-				this.server.to(room.id).emit('gameOver', { score: room.score });
+				this.server.to(room.id).emit('gameOver', { score: room.score, mode: room.gameMode });
 				const players = room.getPlayers();
 				if (players.length > 1) {
 					const p1Id = parseInt(players[0], 10);

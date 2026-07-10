@@ -6,6 +6,7 @@ import '../styles/pages.css'
 import LanguageSwitcher from '../i18n/LanguageSwitcher'
 import { useEffect, useState } from 'react'
 import 'bootstrap/dist/css/bootstrap.min.css'
+import '../styles/GamePage.css'
 import '../styles/Home.css'
 import Profile from './Profile.jsx'
 import Friends from './Friends.jsx'
@@ -114,7 +115,7 @@ function Home()
 								<th>
 									<input type="radio" name="user_info" id="user_info_leaderboard"
 									value="leaderboard" checked={userInfo === "leaderboard"}
-									onChange={() => setUserInfo("leaderboard")} hidden
+									onChange={() => setSetUserInfo("leaderboard")} hidden
 									/><label htmlFor="user_info_leaderboard" className="shiny-btn"
 									style={{ "--base": "var(--color8)" }}>
 										{t('home.leaderboard')}
