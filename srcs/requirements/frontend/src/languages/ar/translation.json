@@ -18,7 +18,7 @@
     "friends": "الأصدقاء",
     "settings": "الإعدادات",
     "dev_tools": "أدوات المطور",
-    "marquee": "★ !مرحباً بك في Transcendence ★ جارٍ تحميل بيانات اللاعب... ★ تم تحديث أعلى النتائج ★ تحدَّ صديقاً ★"
+    "marquee": "مرحبًا بكم في Transcendence ★ تحدَّ صديقًا ★ هيمنة بونغ"
   },
   "footer": {
     "terms": "شروط الخدمة",
@@ -67,6 +67,7 @@
 	"error_occured": "حدث خطأ",
     "achievements": "الإنجازات",
     "achievement_locked": "إنجاز مغلق",
+    "achievement_unlocked": "تم فتح الإنجاز",
     "view_history": "عرض سجل المباريات",
 	"online_status": "متصل",
 	"offline_status": "غير متصل"

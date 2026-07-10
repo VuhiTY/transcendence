@@ -1,23 +1,28 @@
 import { useState, useEffect, useRef } from "react";
 import { socket } from '../backend_communication/socket'
+import { useTranslation } from 'react-i18next'
 
 const DEFAULT_MESSAGES = [
-  "WELCOME TO TRANSCENDENCE",
-  "CHALLENGE A FRIEND",
-  "PONG SUPREMACY"
+  "home.marquee"
 ];
 
 function Banner() {
-  const [notifications, setNotifications] = useState([]);
-  const idRef = useRef(0);
-  const timeoutsRef = useRef(new Set());
+	const { t } = useTranslation();
+	const [notifications, setNotifications] = useState([]);
+	const idRef = useRef(0);
+	const timeoutsRef = useRef(new Set());
 
  	 useEffect(() => {
 		if (!socket.connected) socket.connect();
 
 		function handleBanner(data) {
-			const text = data?.payload?.message;
+			/*const text = data?.payload?.title;
 			if (!text) return ;
+			"achievements."*/
+			const title = data?.payload?.title;
+			if (!title) return;
+			console.log("'", title, "'");
+			const text = `achievements.${title}.name`;
 
 			const id = idRef.current++;
 			setNotifications((prev) => [...prev, { id, text }]);
@@ -52,7 +57,7 @@ function Banner() {
 			<div className="marquee-track">
 				<span>★ </span>
 				{messages && messages.map((msg, i) => (
-					<span key={i}>{msg} ★ </span>
+					<span key={i}>{hasNotifications ? (`${t('profile.achievement_unlocked')}: ${t(msg)}`) : t(msg)} ★ </span>
 				))}
 			</div>
 		</div>

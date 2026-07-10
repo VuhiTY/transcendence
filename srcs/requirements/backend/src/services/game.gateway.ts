@@ -36,6 +36,7 @@ export class GameGateway {
 			//console.log("gateway detected an achievement");
 			this.server.to(`user:${data.userId}`).emit('banner', {
 				payload: {
+					title: data.key,
 					message: data.message
 				}
 			});
@@ -245,6 +246,7 @@ export class GameGateway {
 		const room = this.roomService.findOne(socket.data.roomId);
 		if (room === undefined) return ;
 		if (room.gameInterval) return; // déjà lancé
+		if (room.getPlayers().length < room.getMaxPlayers()) return ; // pas assez de joueurs
 
 		if (room.resetTimeout) {
 			clearTimeout(room.resetTimeout);

@@ -19,6 +19,7 @@ export class AchievementsService {
 			console.log(`achievement unlocked: ${achievement?.name}`);
 			eventBus.emit("achievement", {
 				userId: String(userId),
+				key: achievement?.key,
 				message: `Achievement unlocked: ${achievement?.name}`
 			});
 		}

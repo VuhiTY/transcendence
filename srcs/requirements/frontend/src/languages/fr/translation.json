@@ -18,7 +18,7 @@
     "friends": "Amis",
     "settings": "Paramètres",
     "dev_tools": "Outils Dev",
-    "marquee": "★ BIENVENUE SUR TRANSCENDENCE ★ CHARGEMENT DES DONNÉES JOUEUR... ★ MEILLEURS SCORES MIS À JOUR ★ DÉFIE UN AMI ★"
+    "marquee": "BIENVENUE SUR TRANSCENDENCE ★ DÉFIE UN AMI ★ SUPRÉMATIE PONG ★"
   },
   "footer": {
     "terms": "Conditions d'utilisation",
@@ -67,6 +67,7 @@
     "error_occured": "Une erreur est survenue.",
     "achievements": "Succès",
     "achievement_locked": "Succès verrouillé",
+    "achievement_unlocked": "Succès déverrouillé",
     "view_history": "Voir l'historique des matchs",
 	"online_status": "En Ligne",
 	"offline_status": "Hors Ligne"

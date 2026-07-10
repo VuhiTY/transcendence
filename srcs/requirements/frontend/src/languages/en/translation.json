@@ -18,7 +18,7 @@
     "friends": "Friends",
     "settings": "Settings",
     "dev_tools": "Dev Tools",
-    "marquee": "★ WELCOME TO TRANSCENDENCE ★ NOW LOADING PLAYER DATA... ★ HIGH SCORES UPDATED ★ CHALLENGE A FRIEND ★"
+    "marquee": "WELCOME TO TRANSCENDENCE ★ CHALLENGE A FRIEND ★ PONG SUPREMACY ★"
   },
   "footer": {
     "terms": "Terms of Service",
@@ -67,6 +67,7 @@
     "error_occured": "An Error has occured.",
     "achievements": "Achievements",
     "achievement_locked": "Locked achievement",
+    "achievement_unlocked": "Achievement unlocked",
     "view_history": "View match history",
 	"online_status": "Online",
 	"offline_status": "Offline"

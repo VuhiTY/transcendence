@@ -18,7 +18,7 @@
     "friends": "Freunde",
     "settings": "Einstellungen",
     "dev_tools": "Entwickler-Tools",
-    "marquee": "★ WILLKOMMEN BEI TRANSCENDENCE ★ SPIELERDATEN WERDEN GELADEN... ★ BESTENLISTE AKTUALISIERT ★ FORDERE EINEN FREUND HERAUS ★"
+    "marquee": "WILLKOMMEN BEI TRANSCENDENCE ★ FORDERE EINEN FREUND HERAUS ★ PONG-VORHERRSCHAFT ★"
   },
   "footer": {
     "terms": "Nutzungsbedingungen",
@@ -67,6 +67,7 @@
 	"error_occured": "Ein Fehler ist aufgetreten",
     "achievements": "Erfolge",
     "achievement_locked": "Gesperrter Erfolg",
+    "achievement_unlocked": "Erfolg freigeschaltet",
     "view_history": "Spielverlauf ansehen",
 	"online_status": "Online",
 	"offline_status": "Offline"
