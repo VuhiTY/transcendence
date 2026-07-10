@@ -29,7 +29,7 @@ function UserPage() {
 
 	return (
 		<div className="page">
-			<Link to="/friends" className="profile-back">{t('common.back')}</Link>
+			<Link to="/" className="profile-back">{t('common.back')}</Link>
 			<h1>{user.username}</h1>
 			<div className="profile-avatar-wrapper">
 				<img

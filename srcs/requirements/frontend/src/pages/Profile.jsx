@@ -92,7 +92,7 @@ function Profile() {
 		: 0
 
 	if (loading) return <div className="page"><p>{t('common.loading')}</p></div>
-	if (error)   return <div className="page"><p className="profile-error">An Error has occured</p><Link to="/login">← {t('login.title')}</Link></div>
+	if (error)   return <div className="page"><p className="profile-error">{t('profile.error_occured')}</p><Link to="/login">← {t('login.title')}</Link></div>
 	if (!profile) return null
 
 	return (
@@ -147,10 +147,10 @@ function Profile() {
 							<div
 								key={a.key}
 								className={`achievement-badge ${a.unlocked ? 'achievement-badge--unlocked' : 'achievement-badge--locked'}`}
-								title={a.unlocked ? a.description : t('profile.achievement_locked')}
+								title={a.unlocked ? t(`achievements.${a.key}.description`, a.description) : t('profile.achievement_locked')}
 							>
-								<span className="achievement-badge-name">{a.name}</span>
-								{a.unlocked && <span className="achievement-badge-description">{a.description}</span>}
+								<span className="achievement-badge-name">{t(`achievements.${a.key}.name`, a.name)}</span>
+								{a.unlocked && <span className="achievement-badge-description">{t(`achievements.${a.key}.description`, a.description)}</span>}
 							</div>
 						))}
 					</div>
@@ -187,7 +187,7 @@ function Profile() {
 				</div>
 			) : (
 				<div>
-					<button className="btn-profile btn-edit" onClick={() => { setEditing(true); setFeedback(null) }}>
+					<button className=" btn-profile btn-edit" onClick={() => { setEditing(true); setFeedback(null) }}>
 						{t('profile.edit')}
 					</button>
 					<LogoutButton />

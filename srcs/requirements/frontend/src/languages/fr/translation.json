@@ -3,7 +3,9 @@
     "back": "← Retour",
     "back_home": "← Retour à l'accueil",
     "loading": "Chargement...",
-    "coming_soon": "Bientôt disponible."
+    "coming_soon": "Bientôt disponible.",
+    "yes": "Oui",
+    "no": "Non"
   },
   "home": {
     "title": "Transcendence",
@@ -15,7 +17,12 @@
     "leaderboard": "Classement",
     "friends": "Amis",
     "settings": "Paramètres",
-    "dev_tools": "Outils Dev"
+    "dev_tools": "Outils Dev",
+    "marquee": "★ BIENVENUE SUR TRANSCENDENCE ★ CHARGEMENT DES DONNÉES JOUEUR... ★ MEILLEURS SCORES MIS À JOUR ★ DÉFIE UN AMI ★"
+  },
+  "footer": {
+    "terms": "Conditions d'utilisation",
+    "privacy": "Politique de confidentialité"
   },
   "login": {
     "title": "Connexion",
@@ -36,7 +43,8 @@
     "password_label": "Mot de passe",
     "submit": "S'inscrire",
     "already_account": "Déjà un compte ?",
-    "login_link": "Se connecter"
+    "login_link": "Se connecter",
+	"login_fail": "Nom d'utilisateur/adresse email déjà pris.e"
   },
   "profile": {
     "title": "Profil",
@@ -56,9 +64,22 @@
     "upload_avatar": "Changer l'avatar",
     "update_success": "Profil mis à jour !",
     "update_error": "Erreur lors de la mise à jour.",
+    "error_occured": "Une erreur est survenue.",
     "achievements": "Succès",
     "achievement_locked": "Succès verrouillé",
-    "view_history": "Voir l'historique des matchs"
+    "view_history": "Voir l'historique des matchs",
+	"online_status": "En Ligne",
+	"offline_status": "Hors Ligne"
+  },
+  "achievements": {
+    "one_game": { "name": "Premier coup d'œil", "description": "Joue ta première partie" },
+    "one_win": { "name": "Petits pas", "description": "Gagne ta première partie" },
+    "ten_games": { "name": "On se connaît, non ?", "description": "Joue 10 parties" },
+    "ten_wins": { "name": "Vétéran", "description": "Gagne 10 parties" },
+    "fifty_wins": { "name": "Champion", "description": "Gagne 50 parties" },
+    "ten_score": { "name": "Salaire minimum", "description": "Atteins un score total de 10" },
+    "fortytwo_score": { "name": "Canard en plastique", "description": "Atteins un score total de 42" },
+    "hundred_score": { "name": "héhé le chiffre monte", "description": "Atteins un score total de 100" }
   },
   "friends": {
     "title": "Amis",
@@ -72,7 +93,9 @@
     "your_friends": "Mes amis",
     "delete": "Supprimer",
     "no_pending": "Aucune demande en attente.",
-    "no_friends": "Aucun ami pour l'instant."
+    "no_friends": "Aucun ami pour l'instant.",
+    "status_online": "en ligne",
+    "status_offline": "hors ligne"
   },
   "user": {
     "games_played": "Parties jouées",
@@ -111,23 +134,45 @@
   "errors": {
     "not_found_title": "404",
     "not_found_message": "Page non trouvée.",
-    "back_home": "← Retour à l'accueil"
+    "not_found_tooltip": "Mais quelle horreur !",
+    "back_home": "← Retour à l'accueil",
+    "generic": "Une erreur est survenue."
   },
   "game": {
+	"login_required": "Connecte-toi avant de jouer",
     "mode_pppb": "Mode PPPB",
     "mode_training": "Mode Entraînement",
     "mode_local": "Mode Local",
     "mode_online": "Mode Online",
     "room_game_mode": "Mode de jeu",
     "room_create": "Créer",
+    "room_join": "Rejoindre",
     "room_refresh": "Actualiser",
     "room_leave": "Quitter",
     "room_label": "Room #{{index}} — {{count}}/2 joueurs",
+	"no_room_available": "Aucune room disponible",
     "start": "Démarrer la partie !",
     "pause": "Pause",
     "resume": "Reprendre",
+	"back": "Retour",
     "end_game": "Terminer la partie",
-    "leave": "Quitter"
+    "leave": "Quitter",
+	"press_space_clap": "Appuie sur « Espace » pour applaudir !",
+	"a_wall": "un mur.",
+	"winner": "IL GAGNE",
+	"rules_vslow": "Très Lent",
+	"rules_slow": "Lent",
+	"rules_default": "Par Défaut",
+	"rules_fast": "Rapide",
+	"rules_vfast": "Très Rapide",
+	"rules_snail": "Escargot",
+	"rules_endless": "Mode Infini",
+	"rules_stw": "Score Pour Gagner",
+	"rules_validate": "Valider",
+	"rules_pspeed": "Vitesse de la Raquette",
+	"rules_bspeed": "Vitesse de la Balle",
+	"rules_yes": "Oui",
+	"rules_no": "Non"
   },
   "chat": {
     "placeholder": "Message...",

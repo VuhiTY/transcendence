@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import { socket } from '../backend_communication/socket'
 import { useAuth } from '../AuthContext.jsx'
 import '../styles/GamePage.css'
@@ -7,6 +8,7 @@ const MAX_HISTORY = 1000;
 const BOTTOM_THRESHOLD = 4;
 
 function GameChat({ roomId }) {
+	const { t } = useTranslation();
 	const { user } = useAuth();
 	const [messages, setMessages] = useState([]);
 	const [input, setInput] = useState('');
@@ -14,6 +16,7 @@ function GameChat({ roomId }) {
 	const wasAtBottomRef = useRef(true);
 
 	useEffect(() => {
+		if (!socket.connected) socket.connect();
 		const handler = (msg) => {
 			if (msg.roomId !== roomId) return;
 			const el = containerRef.current;
@@ -57,10 +60,10 @@ function GameChat({ roomId }) {
 					value={input}
 					onChange={(e) => setInput(e.target.value)}
 					onKeyDown={handleKey}
-					placeholder="Message..."
+					placeholder={t('chat.placeholder')}
 					maxLength={200}
 				/>
-				<button onClick={handleSend} disabled={!input.trim()}>Send</button>
+				<button onClick={handleSend} disabled={!input.trim()}>{t('chat.send')}</button>
 			</div>
 		</div>
 	);

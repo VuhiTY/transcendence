@@ -3,7 +3,9 @@
     "back": "← Zurück",
     "back_home": "← Zurück zur Startseite",
     "loading": "Wird geladen...",
-    "coming_soon": "Demnächst verfügbar."
+    "coming_soon": "Demnächst verfügbar.",
+    "yes": "Ja",
+    "no": "Nein"
   },
   "home": {
     "title": "Transcendence",
@@ -15,7 +17,12 @@
     "leaderboard": "Bestenliste",
     "friends": "Freunde",
     "settings": "Einstellungen",
-    "dev_tools": "Entwickler-Tools"
+    "dev_tools": "Entwickler-Tools",
+    "marquee": "★ WILLKOMMEN BEI TRANSCENDENCE ★ SPIELERDATEN WERDEN GELADEN... ★ BESTENLISTE AKTUALISIERT ★ FORDERE EINEN FREUND HERAUS ★"
+  },
+  "footer": {
+    "terms": "Nutzungsbedingungen",
+    "privacy": "Datenschutzrichtlinie"
   },
   "login": {
     "title": "Anmelden",
@@ -36,7 +43,8 @@
     "password_label": "Passwort",
     "submit": "Registrieren",
     "already_account": "Bereits ein Konto?",
-    "login_link": "Anmelden"
+    "login_link": "Anmelden",
+	"login_fail": "Benutzername/E-Mail besetzt"
   },
   "profile": {
     "title": "Profil",
@@ -56,9 +64,22 @@
     "upload_avatar": "Avatar ändern",
     "update_success": "Profil aktualisiert!",
     "update_error": "Aktualisierung fehlgeschlagen.",
+	"error_occured": "Ein Fehler ist aufgetreten",
     "achievements": "Erfolge",
     "achievement_locked": "Gesperrter Erfolg",
-    "view_history": "Spielverlauf ansehen"
+    "view_history": "Spielverlauf ansehen",
+	"online_status": "Online",
+	"offline_status": "Offline"
+  },
+  "achievements": {
+    "one_game": { "name": "Erster Blick", "description": "Spiele dein erstes Spiel" },
+    "one_win": { "name": "Erste Schritte", "description": "Gewinne dein erstes Spiel" },
+    "ten_games": { "name": "Na, öfter hier?", "description": "Spiele 10 Partien" },
+    "ten_wins": { "name": "Veteran", "description": "Gewinne 10 Partien" },
+    "fifty_wins": { "name": "Champion", "description": "Gewinne 50 Partien" },
+    "ten_score": { "name": "Mindestlohn", "description": "Erreiche eine Gesamtpunktzahl von 10" },
+    "fortytwo_score": { "name": "Quietscheentchen", "description": "Erreiche eine Gesamtpunktzahl von 42" },
+    "hundred_score": { "name": "hehe Zahl geht hoch", "description": "Erreiche eine Gesamtpunktzahl von 100" }
   },
   "friends": {
     "title": "Freunde",
@@ -72,7 +93,9 @@
     "your_friends": "Meine Freunde",
     "delete": "Entfernen",
     "no_pending": "Keine ausstehenden Anfragen.",
-    "no_friends": "Noch keine Freunde."
+    "no_friends": "Noch keine Freunde.",
+    "status_online": "online",
+    "status_offline": "offline"
   },
   "user": {
     "games_played": "Gespielte Partien",
@@ -111,23 +134,45 @@
   "errors": {
     "not_found_title": "404",
     "not_found_message": "Seite nicht gefunden.",
-    "back_home": "← Zurück zur Startseite"
+    "not_found_tooltip": "Wie nervig!",
+    "back_home": "← Zurück zur Startseite",
+    "generic": "Ein Fehler ist aufgetreten."
   },
   "game": {
+	"login_required": "Bitte melde dich an, bevor du spielst",
     "mode_pppb": "PPPB-Modus",
     "mode_training": "Trainingsmodus",
     "mode_local": "Lokaler Modus",
     "mode_online": "Online-Modus",
     "room_game_mode": "Spielmodus",
     "room_create": "Erstellen",
+    "room_join": "Beitreten",
     "room_refresh": "Aktualisieren",
     "room_leave": "Verlassen",
     "room_label": "Raum #{{index}} — {{count}}/2 Spieler",
+	"no_room_available": "Kein Raum verfügbar",
     "start": "Spiel starten!",
     "pause": "Pause",
     "resume": "Fortsetzen",
+	"back": "Zurück",
     "end_game": "Spiel beenden",
-    "leave": "Verlassen"
+    "leave": "Verlassen",
+    "press_space_clap": "Drücke „Leertaste“ zum Klatschen!",
+	"a_wall": "Eine Wand.",
+	"winner": "GEWINNNER",
+	"rules_vslow": "Sehr Langsam",
+	"rules_slow": "Langsam",
+	"rules_default": "Standard",
+	"rules_fast": "Schnell",
+	"rules_vfast": "Sehr Schnell",
+	"rules_snail": "Schnecke",
+	"rules_endless": "Endlosmodus",
+	"rules_stw": "Siegespunkte",
+	"rules_validate": "Bestätigen",
+	"rules_pspeed": "Schlägergeschwindigkeit",
+	"rules_bspeed": "Ballgeschwindigkeit",
+	"rules_yes": "Ja",
+	"rules_no": "Nein"
   },
   "chat": {
     "placeholder": "Nachricht...",

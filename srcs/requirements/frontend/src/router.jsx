@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
@@ -16,10 +17,11 @@ import PrivacyPolicy from './pages/PrivacyPolicy.jsx'
 import { LogoutButton } from './LoginPage.jsx'
 import { initSocket } from './backend_communication/socket'
 
-// App router — maps URL paths to page components
+// App router, maps URL paths to page components
 function Router()
 {
 	initSocket();
+	const { t } = useTranslation();
 
 	return (
 		<BrowserRouter>
@@ -27,22 +29,16 @@ function Router()
 				<Route path="/" element={<Home />} />
 				<Route path="/login" element={<Login />} />
 				<Route path="/register" element={<Register />} />
-				<Route path="/game" element={<GamePage />} />
-				<Route path="/menu" element={<GameMenu />} />
-				<Route path="/profile" element={<Profile />} />
-				<Route path="/friends" element={<Friends />} />
-				<Route path="/leaderboard" element={<Leaderboard />} />
 				<Route path="/history" element={<MatchHistory />} />
 				<Route path="/user/:username" element={<UserPage />} />
-				<Route path="/fetcher" element={<FetcherPage />} />
 				<Route path="/terms" element={<TermsOfService />} />
 				<Route path="/privacy" element={<PrivacyPolicy />} />
 				<Route path="*" element={<NotFound />} />
 			</Routes>
-				<LogoutButton />
+				{/* <LogoutButton /> */}
 			<footer style={{textAlign: 'center', padding: '1rem', marginTop: '2rem', display: 'flex', justifyContent: 'center', gap: '2rem'}}>
-				<Link to="/terms">Terms of Service</Link>
-				<Link to="/privacy">Privacy Policy</Link>
+				<Link to="/terms">{t('footer.terms')}</Link>
+				<Link to="/privacy">{t('footer.privacy')}</Link>
 			</footer>
 		</BrowserRouter>
 	);

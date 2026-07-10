@@ -13,6 +13,7 @@ function Register()
 	const [username, setUsername] = useState('');
 	const [email, setEmail] = useState('');
 	const [password, setPassword] = useState('');
+	const [taken, setTaken] = useState(false);
 
 	// Placeholder for the mmoent
 	async function handleSubmit(event)
@@ -27,7 +28,10 @@ function Register()
 			window.location.href = "/";
 		}
 		else
+		{
 			console.log('no new user :(', await res.json());
+			setTaken(true);
+		}
 	}
 
 	return (
@@ -61,8 +65,10 @@ function Register()
 					required
 				/>
 				<br /><br />
-				<button type="submit" className="btn">{t('register.submit')}</button>
+				<button type="submit" className="btn shiny-btn" style={{ "--base": "var(--color3)" }}>{t('register.submit')}</button>
 			</form>
+			{taken ? (<h4>{t('register.login_fail')}</h4>) : (null)}
+			{/* {taken ? (<h4>Username/Email taken</h4>) : (null)} */}
 			<p>{t('register.already_account')} <Link to="/login">{t('register.login_link')}</Link></p>
 			<Link to="/">{t('common.back')}</Link>
 		</div>

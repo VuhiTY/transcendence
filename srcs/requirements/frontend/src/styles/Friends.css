@@ -27,7 +27,6 @@
 
 .friends-name {
 	flex: 1;
-	color: var(--text-h);
 }
 
 .friends-empty {

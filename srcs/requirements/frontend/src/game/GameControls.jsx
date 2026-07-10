@@ -8,6 +8,7 @@ function GameControls() {
 
 	const keysBE = useRef({ w: false, s: false, up: false, down: false });
 	const { user } = useAuth();
+	if (!socket.connected) socket.connect();	
 
 	/*useEffect(() => {
 		const handleKeyDown = (e) => {

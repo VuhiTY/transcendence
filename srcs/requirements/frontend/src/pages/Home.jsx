@@ -6,6 +6,7 @@ import '../styles/pages.css'
 import LanguageSwitcher from '../i18n/LanguageSwitcher'
 import { useEffect, useState } from 'react'
 import 'bootstrap/dist/css/bootstrap.min.css'
+import '../styles/GamePage.css'
 import '../styles/Home.css'
 import Profile from './Profile.jsx'
 import Friends from './Friends.jsx'
@@ -66,7 +67,7 @@ function Home()
 			<span className="screw bl" /><span className="screw br" />
 			{/*<div className="marquee-bar">
 				<div className="marquee-track">
-					★ WELCOME TO TRANSCENDENCE ★ NOW LOADING PLAYER DATA... ★ HIGH SCORES UPDATED ★ CHALLENGE A FRIEND ★
+					{t('home.marquee')}
 				</div>
 			</div>*/}
 			<Banner />
@@ -81,7 +82,7 @@ function Home()
 					<h1 className="portal-title">{t('home.title')}</h1>
 					{!user ?
 						<div className="play-btn-wrapper">
-							<button className="play-btn" onClick={() => HandleButton()} aria-label="Play">
+							<button className="play-btn" onClick={() => HandleButton()} aria-label={t('home.play')}>
 								{/*<span className="badge-new">Play</span>*/}
 								<span className="play-btn__ring"></span>
 								<svg className="play-btn__icon" viewBox="0 0 24 24" fill="currentColor">
@@ -99,7 +100,7 @@ function Home()
 									onChange={() => setSetUserInfo("profile")} hidden
 									/><label htmlFor="user_info_profile" className="shiny-btn"
 									style={{ "--base": "var(--color5)" }}>
-										Profile
+										{t('home.profile')}
 									</label>
 								</th>
 								<th>
@@ -108,7 +109,7 @@ function Home()
 									onChange={() => setSetUserInfo("play")} hidden
 									/><label htmlFor="user_info_play" className="shiny-btn"
 									style={{ "--base": "var(--color6)" }}>
-										Play
+										{t('home.play')}
 									</label>
 								</th>
 								<th>
@@ -117,13 +118,13 @@ function Home()
 									onChange={() => setSetUserInfo("friends")} hidden
 									/><label htmlFor="user_info_friends" className="shiny-btn"
 									style={{ "--base": "var(--color7)" }}>
-										Friends
+										{t('home.friends')}
 									</label>
 								</th>
 								<th>
 									<input type="radio" name="user_info" id="user_info_leaderboard"
 									value="leaderboard" checked={userInfo === "leaderboard"}
-									onChange={() => setUserInfo("leaderboard")} hidden
+									onChange={() => setSetUserInfo("leaderboard")} hidden
 									/><label htmlFor="user_info_leaderboard" className="shiny-btn"
 									style={{ "--base": "var(--color8)" }}>
 										{t('home.leaderboard')}
