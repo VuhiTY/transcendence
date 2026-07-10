@@ -16,6 +16,7 @@ function GameChat({ roomId }) {
 	const wasAtBottomRef = useRef(true);
 
 	useEffect(() => {
+		if (!socket.connected) socket.connect();
 		const handler = (msg) => {
 			if (msg.roomId !== roomId) return;
 			const el = containerRef.current;

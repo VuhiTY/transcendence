@@ -1,11 +1,14 @@
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 // TermsOfService.jsx
 // Last updated: July 2026
 
 function TermsOfService() {
+	const { t } = useTranslation()
+
     return (
         <div style={{ maxWidth: '800px', margin: '0 auto', padding: '2rem', lineHeight: '1.7' }}>
-    		<Link to="/">Back to menu</Link>
+			<Link to="/" className="profile-back">{t('common.back')}</Link>
 			<h1>Terms of Service</h1>
             <p><em>Last updated: July 2026</em></p>
 

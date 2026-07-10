@@ -1,6 +1,4 @@
-import { socket } from "../backend_communication/socket";
-
-let done1 = false;
+let done = false;
 const buffer1 = { current: [] };
 const buffer2 = { current: [] };
 const buffer3 = { current: [] };
@@ -32,7 +30,7 @@ function checkSequence(e, sequence, buffer, done, sfx, onComplete) {
 }
 
 export function easter_egg(e) {
-	if (checkSequence(e, ["D","E","L","T","A","R","U","N","E"], buffer1, done1, '/Audio/SFX_interesting.ogg', () => {
+	if (checkSequence(e, ["D","E","L","T","A","R","U","N","E"], buffer1, done, '/Audio/SFX_interesting.ogg', () => {
 		churchAudio = new Audio('/Audio/SFX_eastereggfound.ogg');
 		churchAudio.volume = 0.1;
 		churchAudio.onended = () => {
@@ -45,6 +43,7 @@ export function easter_egg(e) {
 			churchAudio.play();
 		};
 		churchAudio.play();
+		done = true;
 	})) return;
 	
 	checkSequence(e, ["e","g","g"], buffer2, false, null, () => {
