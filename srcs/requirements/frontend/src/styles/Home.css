@@ -85,6 +85,8 @@ body {
 .portal-frame {
 	position: relative;
 	max-width: 1100px;
+	/* floor for the whole card, not just the game -> stays glued below this width */
+	min-width: 800px;
 	width: 100%;
 	background: linear-gradient(180deg, #3a4a52 0%, #232f36 100%);
 	border-radius: 18px;

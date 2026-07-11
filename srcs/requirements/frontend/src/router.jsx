@@ -36,7 +36,7 @@ function Router()
 				<Route path="*" element={<NotFound />} />
 			</Routes>
 				{/* <LogoutButton /> */}
-			<footer style={{textAlign: 'center', padding: '1rem', marginTop: '2rem', display: 'flex', justifyContent: 'center', gap: '2rem'}}>
+			<footer className="site-footer" style={{textAlign: 'center', padding: '1rem', marginTop: '2rem', display: 'flex', justifyContent: 'center', gap: '2rem'}}>
 				<Link to="/terms">{t('footer.terms')}</Link>
 				<Link to="/privacy">{t('footer.privacy')}</Link>
 			</footer>
