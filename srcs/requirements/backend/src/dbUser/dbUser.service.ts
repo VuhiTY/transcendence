@@ -55,7 +55,7 @@ export class dbUserService {
 
 	// create or modify user
 	async create(username: string, email: string, password: string) {
-		const hash = await bcrypt.hash(password, 10);
+		const hash = await bcrypt.hash(password, 11);
 		return this.prisma.user.create({ data: { username, email, password: hash } })
 	}
 
@@ -212,6 +212,7 @@ export class dbUserService {
 		if (await this.isFriendship(receiverId, senderId)) // if sender has received request from receiver before, accept request
 			return this.acceptFriendship(receiverId, senderId);
 
+		console.log('LETS GET THEM FRIENDS WOWIE');
 		return this.prisma.friendship.create({
 			data: {
 				senderId: usend.id,
