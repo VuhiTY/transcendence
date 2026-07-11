@@ -1,11 +1,14 @@
 .game-page {
 	box-sizing: border-box;
-    /* margin: 0 auto; */
+	/* keeps it centered once max-width is smaller than the parent */
+	margin: 0 auto;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	width: 100%;
 	min-height: 100vh;
+	/* ceiling only, floor is on .portal-frame now (Home.css) -> header/canvas/etc just follow at 100% */
+	max-width: 800px;
 	/* padding: 2rem; */
 	background-color: var(--color-bg);
 	border-radius: 1rem;
@@ -194,14 +197,11 @@
 }
 
 .game-canvas-wrapper {
-    width: calc(100% + 2rem);
-    margin-left: -2rem;
-    margin-right: -2rem;
+    width: 100%;
 }
 
 .game-canvas-wrapper canvas {
     width: 100%;
-    max-width: 800px; /*to remove if i wanna make it big*/
     height: auto;
 	border: 6px solid var(--color-bg-dark);
 	border-radius: 1rem;
