@@ -16,10 +16,10 @@ AI was used in this project as a tool to help with productivity, problem-solving
 
 # TEAM ROLES
 
-- Product Owner (PO) : psoulie
-- Project Manager (PM) / Scrum Master : nroussel
-- Technical Lead / Architect : grohr
-- Developers : squement and everyone above!
+# Product Owner (PO) : psoulie
+# Project Manager (PM) / Scrum Master : nroussel
+# Technical Lead / Architect : grohr
+# Developers : squement and everyone above!
 
 # TECHNICAL STACK
 

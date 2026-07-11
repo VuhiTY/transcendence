@@ -10,3 +10,4 @@ srcs/docker-compose.override.yml
 .test/
 srcs/requirements/backend/uploads/*
 tsconfig.build.tsbuildinfo
+.DS_Store
