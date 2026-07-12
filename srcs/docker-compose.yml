@@ -13,9 +13,9 @@ services:
       - net
     ports:
       - ${FRONT_PORT}
-    volumes: # DEV ONLY — comment out for prod
-      - FE_app:/app
-      - FE_node_modules:/app/node_modules
+    #volumes: # DEV ONLY — comment out for prod
+    #  - FE_app:/app
+    #  - FE_node_modules:/app/node_modules
 
   backend:
     restart: always
@@ -27,11 +27,12 @@ services:
       - net
     expose:
       - "3000"
-    volumes: # DEV ONLY — comment out for prod
-      - BE_app:/app
-      - BE_node_modules:/app/node_modules
+    #volumes: # DEV ONLY — comment out for prod
+    #  - BE_app:/app
+    #  - BE_node_modules:/app/node_modules
     environment:
       - DATABASE_URL=${DATABASE_URL}
+      - LINK=${LINK}
     depends_on:
       postgres:
         condition: service_healthy

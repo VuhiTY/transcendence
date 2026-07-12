@@ -9,8 +9,9 @@ import { matchService } from '../match/match.service';
 import { Ball, Paddle, Score, Keys, GameState, Settings } from '../game/game_types';
 import { CANVAS_WIDTH, CANVAS_HEIGHT, PADDLE_HEIGHT, BALL_SPEED, FRAMERATE, SCORE_TO_WIN } from '../game/game_config';
 
-@WebSocketGateway({ 
-    cors: { origin: 'http://localhost:5173' },
+console.log('[GameGateway] CORS origin (LINK):', process.env.LINK);
+@WebSocketGateway({
+    cors: { origin: process.env.LINK },
     path: '/socket.io',
 })
 export class GameGateway {
