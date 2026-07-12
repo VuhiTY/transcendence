@@ -2,12 +2,22 @@
 
 # DESCRIPTION
 
-
+This project, Transcendence, is the last project of the 42 common core. The goal is to create a dynamic website, with the features of our choice (see 'claimed modules'). Our version of Transcendence features a Pong video game, and all other features revolve around it. For example, our account system that allows users to safely connect to the game, keeps track of their match history and makes them compete for the top of the leaderboard. They can also Add friends, join rooms created by other players (offline) and chat while playing or spectating someone else's game. The game is accessible in 4 languages, including English, French, German and Arabic.
 
 # INSTRUCTIONS
+This project requires 2 .env files, one at the root of the project, on in srcs/requirement/backend.\
+Once the .env are filled the project can be compiled from the root with 'make'.\
+```make```:
+Quick make down and compilation\
+```make down```
+Cleans containers\
+```make sclean```
+Wipeout database\
+```make re```
+Wipeout database and recompile
 
 This project can be compiled with 2 modes, dev (for debugging) or prod (for a better final product)
-dev	: requires .env TARGET and PORTS to be changed, in docker-compose all the volumes must be active.
+dev: requires .env TARGET and PORTS to be changed, in docker-compose all the volumes must be active.
 prod: requires .env TARGET and PORTS to be changed, in docker-compose volumes in the front and the back must be deactivated.
 
 # RESOURCES
