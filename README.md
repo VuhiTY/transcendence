@@ -73,6 +73,52 @@ Code clean, easy to use assets and document them.
 
 # DATABASE SCHEMA
 
+```prisma
+model User {
+  id          Int      @id @default(autoincrement())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  username    String   @unique
+  email       String   @unique
+  password    String
+  avatarPath  String?
+  gamesPlayed Int       @default(0)
+  gamesWon    Int       @default(0)
+  totalScore  Int       @default(0)
+  achievements String[] @default([])
+  sentFriendships     Friendship[] @relation("friendshipSender")
+  receivedFriendships Friendship[] @relation("friendshipReceiver")
+  matchesAsPlayer1    Match[]        @relation("matchesAsPlayer1")
+  matchesAsPlayer2    Match[]        @relation("matchesAsPlayer2")
+  matchesWon          Match[]        @relation("matchesWon")
+}
+
+model Friendship {
+  id          Int    @id @default(autoincrement())
+  senderId    Int
+  receiverId  Int
+  sender      User   @relation("friendshipSender", fields: [senderId], references: [id])
+  receiver    User   @relation("friendshipReceiver", fields: [receiverId], references: [id])
+  status      String @default("pending")
+
+  @@unique([senderId, receiverId])
+}
+
+model Match {
+  id            Int       @id @default(autoincrement())
+  overAt        DateTime  @default(now())
+  gameMode      String
+  player1Id     Int
+  player2Id     Int
+  player1Score  Int
+  player2Score  Int
+  winnerId      Int
+  player1       User      @relation("matchesAsPlayer1", fields: [player1Id], references: [id])
+  player2       User      @relation("matchesAsPlayer2", fields: [player2Id], references: [id])
+  winner        User      @relation("matchesWon", fields: [winnerId], references: [id])
+}
+```
+
 # FEATURES LIST
 
 This project launches a web Pong Game.
