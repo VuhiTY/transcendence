@@ -140,9 +140,9 @@ Each room contains a chat.
 - Who: nroussel
 - How: 
 ### Major: Allow users to interact with other users. 
-- Why: 
+- Why: Play games together, chat in game, add some friends
 - Who: Everyone worked on this module
-- How: 
+- How: We used a room system to add users in game rooms, JWT sessions, some chat interactions between users in game, and a friendlist
 ### Minor: Use an ORM for the database. (Prisma) 
 - Why: 
 - Who: psoulie
@@ -151,13 +151,13 @@ Each room contains a chat.
 ## Accessibility and Internationalization
 
 ### Minor: Support for multiple languages (at least 3 languages). (English, French, German and Arabic) 
-- Why: 
+- Why: We wanted to translate the game in English, German and French
 - Who: Mainly grohr but everyone contributed
-- How: 
+- How: Using i18next, with its language switcher on click
 ### Minor: Right-to-left (RTL) language support. (Arabic)
-- Why: 
+- Why: We love mirroring CSS
 - Who: grohr
-- How: 
+- How: We when RTL detected, mirroring CSS (text algin), padding-inline-start: -> padding-inline-end 
 ### Minor: Support for additional browsers. (Firefox, Safari) 
 - Why: 
 - Who: Each member used a different browser when working on this project
