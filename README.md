@@ -43,7 +43,7 @@ prod: requires .env TARGET and PORTS to be changed, in docker-compose volumes in
 
 # AI USAGE
 
-AI was used in this project as a tool to help with productivity, problem-solving and debugging. It was never used to generate entire parts of the project, and no code suggested by AI was implemented unchecked or untested.
+AI was used in this project as a tool to help with productivity, problem-solving and debugging. No code suggested by AI was implemented unchecked or untested.
 
 # TEAM ROLES
 
