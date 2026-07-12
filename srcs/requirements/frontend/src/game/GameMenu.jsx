@@ -100,8 +100,7 @@ function GameMenu() {
 	}
 
 	return (
-		<div> {/* gotta add smt to check if the user is logged!!! */}
-		{/*<Link to="/">← Back to menu</Link>*/}
+		<div className="page bg-color" style={{background: 'linear-gradient(180deg, var(--block-neutral-color) 0%, var(--block-dark-color) 100%)'}}>
 		{user ? (
 			<div>
 				<GameControls />

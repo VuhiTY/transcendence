@@ -96,7 +96,7 @@ function Profile() {
 	if (!profile) return null
 
 	return (
-		<div className="page">
+		<div className="page bg-color">
 			{/*<Link to="/" className="profile-back">{t('common.back')}</Link>*/}
 
 			<h1>{t('profile.title')}</h1>

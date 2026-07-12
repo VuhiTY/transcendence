@@ -29,7 +29,7 @@ function MatchHistory() {
 	if (error)   return <div className="page"><p className="profile-error">{error}</p><Link to="/">{t('common.back')}</Link></div>
 
 	return (
-		<div className="page">
+		<div className="page bg-color">
 			<Link to="/" className="profile-back">{t('common.back')}</Link>
 			<h1>{t('history.title')}</h1>
 

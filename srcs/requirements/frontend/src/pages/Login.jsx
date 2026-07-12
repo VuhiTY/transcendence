@@ -35,7 +35,7 @@ function Login()
 	}
 
 	return (
-		<div className="page">
+		<div className="page bg-color" style={{background: 'linear-gradient(180deg, var(--block-neutral-color) 0%, var(--block-neutral-color) 100%)', color: 'white'}}>
 			<h1>{t('login.title')}</h1>
 			<form onSubmit={handleSubmit}>
 				<label>{t('login.identifier_label')}</label>

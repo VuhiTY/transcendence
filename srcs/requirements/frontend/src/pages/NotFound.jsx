@@ -8,7 +8,7 @@ function NotFound()
 	const { t } = useTranslation();
 
 	return (
-		<div className="page">
+		<div className="page bg-color">
 			<h1>{t('errors.not_found_title')}</h1>
 			<img className="dog" src="/dog-sleep.gif" alt="arf arf" title={t('errors.not_found_tooltip')} />
 			<p>{t('errors.not_found_message')}</p>

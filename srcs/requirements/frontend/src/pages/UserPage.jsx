@@ -28,7 +28,7 @@ function UserPage() {
 		: 0
 
 	return (
-		<div className="page">
+		<div className="page bg-color">
 			<Link to="/" className="profile-back">{t('common.back')}</Link>
 			<h1>{user.username}</h1>
 			<div className="profile-avatar-wrapper">

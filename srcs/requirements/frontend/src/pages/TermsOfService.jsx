@@ -7,7 +7,7 @@ function TermsOfService() {
 	const { t } = useTranslation()
 
     return (
-        <div style={{ maxWidth: '800px', margin: '0 auto', padding: '2rem', lineHeight: '1.7' }}>
+        <div className="page bg-color" style={{ maxWidth: '800px', margin: '0 auto', padding: '2rem', lineHeight: '1.7', background: 'linear-gradient(180deg, var(--block-neutral-color) 0%, var(--block-neutral-color) 100%)' }}>
 			<Link to="/" className="profile-back">{t('common.back')}</Link>
 			<h1>Terms of Service</h1>
             <p><em>Last updated: July 2026</em></p>

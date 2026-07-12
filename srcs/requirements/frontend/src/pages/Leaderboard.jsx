@@ -28,7 +28,7 @@ function Leaderboard() {
 	if (error)   return <div className="page"><p className="profile-error">{error}</p><Link to="/">{t('common.back')}</Link></div>
 
 	return (
-		<div className="page">
+		<div className="page bg-color">
 			<h1>{t('leaderboard.title')}</h1>
 
 			{rows.length === 0

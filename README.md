@@ -6,6 +6,17 @@
 
 # INSTRUCTIONS
 
+This project requires 2 .env files, one at the root of the project, on in srcs/requirement/backend.
+Once the .env are filled the project can be compiled from the root with 'make'.
+'make':
+Quick make down and compilation
+'make down'
+Cleans containers
+'make sclean'
+Wipeout database
+'make re'
+Wipeout database and recompile
+
 This project can be compiled with 2 modes, dev (for debugging) or prod (for a better final product)
 dev	: requires .env TARGET and PORTS to be changed, in docker-compose all the volumes must be active.
 prod: requires .env TARGET and PORTS to be changed, in docker-compose volumes in the front and the back must be deactivated.
