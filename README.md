@@ -33,8 +33,7 @@ prod: requires .env TARGET and PORTS to be changed, in docker-compose volumes in
 - https://docs.docker.com/build/building/best-practices/
 - https://docs.docker.com/get-started/workshop/
 - https://www.hostinger.com/fr/tutoriels/docker-compose-cest-quoi/
-- https://www.theserverside.com/blog/Coffee-Talk-Java-News-Stories-and-Opinions
-- Docker-Nginx-reverse-proxy-setup-example
+- https://www.theserverside.com/blog/Coffee-Talk-Java-News-Stories-and-Opinions/Docker-Nginx-reverse-proxy-setup-example
 
 ### site design inspiration:
 - https://youtu.be/KTwmmUEwqjo?si=oZpsgaJEW7L_Pni9
