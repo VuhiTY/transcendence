@@ -33,15 +33,15 @@ function GameMenu() {
 		else sessionStorage.setItem('roomStatus', status);
 	}
 
-	// 
-	// function findUsername(id) {
-	// 	return (getAny(`/user/${players[0]}`).then(user => setUsername2(user.username)));
-	// }
-
 	function handleGameMode(mode) {
 		setGameMode(mode);
 		sessionStorage.setItem('gameMode', mode);
-		// else sessionStorage.removeItem('gameMode');
+	};
+
+	function onValidate() {
+		if (settings.scoreToWin < 1) {setSettings({...settings, scoreToWin: 1}); return;}
+		if (settings.scoreToWin > 100) {setSettings({...settings, scoreToWin: 100}); return}
+		onCreate(gameMode, settings);
 	};
 
 	function JoinRoom() {
@@ -86,7 +86,7 @@ function GameMenu() {
 					<button className='btn-game btn-neutral' onClick={() => handleGameMode("online")}>{t('game.mode_online')}</button>
 				</div>) : (<div>
 					<button className='btn-game btn-neutral' onClick={() => handleGameMode(null)}>{t('game.back')}</button>
-					<GameRules settings={settings} setSettings={setSettings} validate={() => onCreate(gameMode, settings)} />
+					<GameRules settings={settings} setSettings={setSettings} validate={() => onValidate()} />
 				</div>)
 			} </div>
 		);
