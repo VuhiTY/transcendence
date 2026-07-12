@@ -4,8 +4,9 @@ import { eventBus } from "../app.events";
 import { UserService } from '../user/user.service';
 import { JwtService } from '@nestjs/jwt';
 
-@WebSocketGateway({ cors: { 
-	origin: 'http://localhost:5173'
+console.log('[EventsGateway] CORS origin (LINK):', process.env.LINK);
+@WebSocketGateway({ cors: {
+	origin: process.env.LINK
 },
 	path: '/socket.io',
 })

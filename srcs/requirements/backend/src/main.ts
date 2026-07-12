@@ -11,8 +11,9 @@ async function bootstrap() {
   // serves dir uploads/  static -> access in /uploads/<filename>
   app.use('/uploads', serveStatic(join(process.cwd(), 'uploads')));
 
+  console.log('[main] CORS origin (LINK):', process.env.LINK);
   app.enableCors({
-	origin: "http://localhost:5173",
+	origin: process.env.LINK,
 	credentials: true,
   });
   await app.listen(process.env.PORT ?? 3000, '0.0.0.0');
