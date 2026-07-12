@@ -2,6 +2,8 @@
 
 # DESCRIPTION
 
+
+
 # INSTRUCTIONS
 
 This project can be compiled with 2 modes, dev (for debugging) or prod (for a better final product)
@@ -70,6 +72,19 @@ Code clean, easy to use assets and document them.
 
 
 # TECHNICAL STACK
+
+### Languages: JavaScript and TypeScript
+We used JavaScript and TypeScript because they are the best-optimised languages for web applications, with most web frameworks being compatible with JS. We also used JSX to implement XML in the code with React.
+### Frontend: React
+We used React because it is simple to use with reusable components, and it is a well-used and documented framework so easy to pick up and implement.
+### CSS: Bootstrap
+We used Bootstrap because it was the CSS framework that was most compatible with our code and our needs, through all browsers.
+### Backend: NestJS
+We used NestJS as our backend framework because it allows us to create services and modules that are easily accessible throughout the backend and communicate them with the front.
+### Database: PostgreSQL
+We used Postgres because it is a powerful and well-used open-source relational database, which allows us to store advanced models with complex relations.
+### ORM: Prisma
+We used Prisma ORM because it is compatible with our whole backend-database stack, and allows us to easily implement complex database models as a service in the backend, with OOP elements.
 
 # DATABASE SCHEMA
 
@@ -144,9 +159,9 @@ Each room contains a chat.
 - Who: Everyone worked on this module
 - How: We used a room system to add users in game rooms, JWT sessions, some chat interactions between users in game, and a friendlist
 ### Minor: Use an ORM for the database. (Prisma) 
-- Why: 
+- Why: To simplify interactions in the database through OOP-style code, instead of plain SQL queries.
 - Who: psoulie
-- How: 
+- How: By implementing prisma as a NestJS service in the backend
 
 ## Accessibility and Internationalization
 
