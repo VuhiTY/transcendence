@@ -75,6 +75,8 @@ Code clean, easy to use assets and document them.
 
 ### Languages: JavaScript and TypeScript
 We used JavaScript and TypeScript because they are the best-optimised languages for web applications, with most web frameworks being compatible with JS. We also used JSX to implement XML in the code with React.
+### Containerization: Docker
+We used Docker to allow us to have compatible versions of the code despite running different OSs, and make all services communicate seemlessly.
 ### Frontend: React
 We used React because it is simple to use with reusable components, and it is a well-used and documented framework so easy to pick up and implement.
 ### CSS: Bootstrap
